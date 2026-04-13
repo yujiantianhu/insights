@@ -1,0 +1,408 @@
+<!DOCTYPE html><html><head>
+      <title>18_Linux内核启动流程</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:////home/heavenfox/.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.8.22/crossnote/dependencies/katex/katex.min.css">
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script>
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<h1 align="center">第18章 Linux内核启动流程</h1>
+<p align="center">作者：杨雨俊（Night-Rain.Yang）</p>
+<hr>
+<p><strong><a href="00_%E7%9B%AE%E5%BD%95.html"># 点击此处回到上层目录</a></strong></p>
+<hr>
+<p><strong>目录</strong></p>
+<ul>
+<li><a href="#1-%E5%86%85%E6%A0%B8%E5%BC%95%E5%AF%BC">1. 内核引导</a></li>
+<li><a href="#2-start_kernel">2. start_kernel</a>
+<ul>
+<li><a href="#21-set_task_stack_end_magic">2.1. set_task_stack_end_magic</a></li>
+<li><a href="#22-smp_setup_processor_id">2.2. smp_setup_processor_id</a></li>
+<li><a href="#23-boot_init_stack_canary">2.3. boot_init_stack_canary</a></li>
+<li><a href="#24-cgroup_init_early">2.4. cgroup_init_early</a></li>
+<li><a href="#25-boot_cpu_init">2.5. boot_cpu_init</a></li>
+<li><a href="#26-page_address_init">2.6. page_address_init</a></li>
+<li><a href="#27-setup_arch">2.7. setup_arch</a></li>
+<li><a href="#28-mm_init_cpumask">2.8. mm_init_cpumask</a></li>
+<li><a href="#29-setup_command_line">2.9. setup_command_line</a></li>
+<li><a href="#210-setup_nr_cpu_ids">2.10. setup_nr_cpu_ids</a></li>
+<li><a href="#211-setup_per_cpu_areas">2.11. setup_per_cpu_areas</a></li>
+<li><a href="#212-boot_cpu_state_init">2.12. boot_cpu_state_init</a></li>
+<li><a href="#213-smp_prepare_boot_cpu">2.13. smp_prepare_boot_cpu</a></li>
+</ul>
+</li>
+<li><a href="#3-reset_init">3. reset_init</a>
+<ul>
+<li><a href="#31-kernel_init">3.1. kernel_init</a></li>
+<li><a href="#32-kthreadd">3.2. kthreadd</a></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h4 id="1-内核引导">1. 内核引导 </h4>
+<p>上一章uboot的代码最后，调用kernel_entry函数，跳转到Linux镜像在内存中的起始地址，此后uboot的使命结束，Linux镜像开始启动。</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token function">kernel_entry</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> machid<span class="token punctuation">,</span> r2<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>r2变量保存着uboot环境变量参数gd-&gt;bd-&gt;bi_boot_params，虽然uboot结束了，但它的数据需要保留并传递给Linux内核，毕竟它也不是一个只启动内核的角色。machid则是机器id。<br>
+从vmlinux.lds可知，内核相关启动文件为：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>arch/arm/kernel/head.S
+arch/arm/kernel/head-common.S
+arch/arm/mm/proc-xxx.S               <span class="token comment"># such as "proc-arm920.S"</span>
+</code></pre><ul>
+<li>1）内核引导阶段（汇编代码）</li>
+</ul>
+<p>判断是否支持本处理器，判断是否支持本单板，创建页表，使能mmu，跳转到start_kernel。</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code>b<span class="token punctuation">.</span> 确定内核是否支持该单板<span class="token operator">:</span> __lookup_machine_type
+c<span class="token punctuation">.</span> 建立一级页表<span class="token operator">:</span> __create_page_tables
+d<span class="token punctuation">.</span> 设置CPU<span class="token punctuation">,</span> 禁止i<span class="token operator">-</span>cache和d<span class="token operator">-</span>cache<span class="token operator">:</span> <span class="token function">xxxx_setup</span> <span class="token punctuation">(</span>如arm920_setup<span class="token punctuation">)</span>
+e<span class="token punctuation">.</span> 使能mmu<span class="token operator">:</span> __enable_mmu <span class="token operator">--</span><span class="token operator">-&gt;</span> __turn_mmu_on <span class="token operator">--</span><span class="token operator">-&gt;</span> __mmap_switched
+f<span class="token punctuation">.</span> 复制数据段<span class="token punctuation">,</span> 清除bss段<span class="token punctuation">(</span>初始化<span class="token punctuation">)</span><span class="token punctuation">,</span> 设置栈指针<span class="token punctuation">,</span> 保存cpu id到processor_id变量<span class="token punctuation">,</span> 保存机器类型id到__machine_arch_type变量<span class="token punctuation">,</span> 调用start_kernel<span class="token operator">:</span> __mmap_switched
+</code></pre><ul>
+<li>2）内核启动第二阶段</li>
+</ul>
+<p>汇编的工作完成后，跳转到start_kernel，这是一个C函数，定义在“init/main.c”，系统初始化由它来完成。承接uboot和内核开头的汇编，start_kernel会先完成这两件事情：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>a. 输出Linux版本信息: printk(linux_banner)
+b. 设置与体系结构相关的环境, 处理uboot传入的参数: setup_arch(&amp;command_line), setup_commandline(command_line). 
+    宏MACHINE_START(_type, _name) ===&gt; static const struct machine_desc __mach_desc_##_type, machine_desc的成员之一即boot_params (= gd-&gt;bd-&gt;bi_boot_params = CONFIG_SYS_SDRAM_BASE + 0x100);
+    在BootLoader一章中, 有一个结构体叫struct tag, 它采用模仿链表的方式对uboot参数进行了分类存储, 并且存在了DRAM的CONFIG_SYS_SDRAM_BASE + 0x100地址开始处; 但实际上, tag结构体是linux的一员, uboot之所以使用tag来存储, 就是为了linux能够正确解析.
+c. 各种初始化
+d. 初始化控制台: console_init
+e. 启动init过程: rest_init
+</code></pre><p>其中：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">MACHINE_START</span><span class="token expression"><span class="token punctuation">(</span>_type<span class="token punctuation">,</span> _name<span class="token punctuation">)</span> </span><span class="token punctuation">\</span>
+<span class="token expression"><span class="token keyword keyword-static">static</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">machine_desc</span> __mach_desc_</span><span class="token punctuation">##</span><span class="token expression">_type </span><span class="token punctuation">\</span>
+<span class="token expression">__used  </span><span class="token punctuation">\</span>
+<span class="token expression"><span class="token function">__attribute_</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token function">__section__</span><span class="token punctuation">(</span></span><span class="token string">".arch.info.init"</span><span class="token expression"><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">=</span>    </span><span class="token punctuation">\</span>
+<span class="token expression"><span class="token punctuation">{</span>   </span><span class="token punctuation">\</span>
+    <span class="token expression"><span class="token punctuation">.</span>nr   <span class="token operator">=</span> MACH_TYPE_</span><span class="token punctuation">##</span><span class="token expression">_type<span class="token punctuation">,</span>  </span><span class="token punctuation">\</span>
+    <span class="token expression"><span class="token punctuation">.</span>name <span class="token operator">=</span> _name<span class="token punctuation">,</span></span></span>
+    
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MACHINE_END</span> <span class="token punctuation">\</span>
+<span class="token expression"><span class="token punctuation">}</span><span class="token punctuation">;</span></span></span>
+</code></pre><p>“.arch.info.init”的内存段用于保存架构相关的初始化信息，宏MACHINE_START已将所有machine_desc结构体关联到此处，采用的是虚拟的地址。在链接脚本vmlinux.lds中有：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+__arch_info_begin <span class="token operator">=</span> <span class="token punctuation">.</span><span class="token punctuation">;</span>
+<span class="token operator">*</span><span class="token punctuation">(</span><span class="token punctuation">.</span>arch<span class="token punctuation">.</span>info<span class="token punctuation">.</span>init<span class="token punctuation">)</span>
+__arch_info_end <span class="token operator">=</span> <span class="token punctuation">.</span><span class="token punctuation">;</span>
+</code></pre><p>在head.S的__lookup_machine_type入口中处理它们：</p>
+<pre data-role="codeBlock" data-info="nasm" class="language-nasm nasm"><code><span class="token number">3</span>:
+    .long .
+    .long __arch_info_begin
+    .long __arch_info_end
+    
+<span class="token label function">__lookup_machine_type:</span>
+    <span class="token operator">/</span><span class="token operator">*</span> 令<span class="token register variable">r3</span> <span class="token operator">=</span> 3b这个标号的地址(mmu未初始化, 此处为物理地址) <span class="token operator">*</span><span class="token operator">/</span>
+    adr <span class="token register variable">r3</span>, 3b                          
+    <span class="token operator">/</span><span class="token operator">*</span> 以<span class="token register variable">r3</span>为起始存放的值依次赋给<span class="token register variable">r4</span>, <span class="token register variable">r5</span>, <span class="token register variable">r6</span><span class="token comment">; r4 ~ r6得到的是虚拟地址 */</span>
+    ldmia <span class="token register variable">r3</span>, {<span class="token register variable">r4</span>, <span class="token register variable">r5</span>, <span class="token register variable">r6</span>}              
+    <span class="token operator">/</span><span class="token operator">*</span> <span class="token register variable">r3</span>为物理地址, <span class="token register variable">r4</span>为虚拟地址, 做差后得到二者之间的偏移量 <span class="token operator">*</span><span class="token operator">/</span>
+    sub <span class="token register variable">r3</span>, <span class="token register variable">r3</span>, <span class="token register variable">r4</span>                      
+    <span class="token operator">/</span><span class="token operator">*</span> <span class="token register variable">r5</span>加上偏移量, 得到<span class="token register variable">r5</span>(__arch_info_begin)对应的物理地址 <span class="token operator">*</span><span class="token operator">/</span>
+    add <span class="token register variable">r5</span>, <span class="token register variable">r5</span>, <span class="token register variable">r3</span>                      
+    <span class="token operator">/</span><span class="token operator">*</span> <span class="token register variable">r6</span>加上偏移量, 得到<span class="token register variable">r6</span>(__arch_info_end)对应的物理地址 <span class="token operator">*</span><span class="token operator">/</span>
+    add <span class="token register variable">r6</span>, <span class="token register variable">r6</span>, <span class="token register variable">r3</span>      
+
+<span class="token number">1</span>:
+    <span class="token operator">/</span><span class="token operator">*</span> <span class="token register variable">r3</span> <span class="token operator">=</span> <span class="token operator">[</span><span class="token register variable">r5</span> <span class="token operator">+</span> MACHINFO_TYPE<span class="token operator">]</span>, 偏移到机器ID定义的位置, 获取机器ID <span class="token operator">*</span><span class="token operator">/</span>
+    ldr <span class="token register variable">r3</span>, <span class="token operator">[</span><span class="token register variable">r5</span>, #MACHINFO_TYPE<span class="token operator">]</span>
+    
+    <span class="token operator">/</span><span class="token operator">*</span> kernel_entry(<span class="token number">0</span>, machid, <span class="token register variable">r2</span>), <span class="token register variable">r1</span> <span class="token operator">=</span> machid<span class="token comment">; 此处比较r1是否等于r3, 若相等, 则机器ID匹配, 表示内核支持此单板 */</span>
+    teq <span class="token register variable">r3</span>, <span class="token register variable">r1</span>                          
+    beq 2f
+    add <span class="token register variable">r5</span>, <span class="token register variable">r5</span>, #SIZEOF_MACHINE_DESC
+    cmp <span class="token register variable">r5</span>, <span class="token register variable">r6</span>
+    blo <span class="token number">1b</span>
+    mov <span class="token register variable">r5</span>, #<span class="token number">0</span>
+
+<span class="token number">2</span>:
+    mov pc, lr
+</code></pre><hr>
+<h4 id="2-start_kernel">2. start_kernel </h4>
+<p>将start_kernel函数去掉所有的注释，全部内容如下：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code>asmlinkage __visible <span class="token keyword keyword-void">void</span> __init <span class="token function">start_kernel</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>command_line<span class="token punctuation">;</span>
+    <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>after_dashes<span class="token punctuation">;</span>
+
+    <span class="token function">set_task_stack_end_magic</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>init_task<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">smp_setup_processor_id</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">debug_objects_early_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">boot_init_stack_canary</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">cgroup_init_early</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">local_irq_disable</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    early_boot_irqs_disabled <span class="token operator">=</span> true<span class="token punctuation">;</span>
+
+    <span class="token function">boot_cpu_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">page_address_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">pr_notice</span><span class="token punctuation">(</span><span class="token string">"%s"</span><span class="token punctuation">,</span> linux_banner<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">setup_arch</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>command_line<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">mm_init_cpumask</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>init_mm<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">setup_command_line</span><span class="token punctuation">(</span>command_line<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">setup_nr_cpu_ids</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">setup_per_cpu_areas</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">smp_prepare_boot_cpu</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">build_all_zonelists</span><span class="token punctuation">(</span><span class="token constant">NULL</span><span class="token punctuation">,</span> <span class="token constant">NULL</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">page_alloc_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">pr_notice</span><span class="token punctuation">(</span><span class="token string">"Kernel command line: %s\n"</span><span class="token punctuation">,</span> boot_command_line<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">parse_early_param</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    after_dashes <span class="token operator">=</span> <span class="token function">parse_args</span><span class="token punctuation">(</span><span class="token string">"Booting kernel"</span><span class="token punctuation">,</span>
+                  static_command_line<span class="token punctuation">,</span> __start___param<span class="token punctuation">,</span>
+                  __stop___param <span class="token operator">-</span> __start___param<span class="token punctuation">,</span>
+                  <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token operator">&amp;</span>unknown_bootoption<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token function">IS_ERR_OR_NULL</span><span class="token punctuation">(</span>after_dashes<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token function">parse_args</span><span class="token punctuation">(</span><span class="token string">"Setting init args"</span><span class="token punctuation">,</span> after_dashes<span class="token punctuation">,</span> <span class="token constant">NULL</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">,</span>
+               set_init_arg<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">jump_label_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">setup_log_buf</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">pidhash_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">vfs_caches_init_early</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">sort_main_extable</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">trap_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">mm_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">sched_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">preempt_disable</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">WARN</span><span class="token punctuation">(</span><span class="token operator">!</span><span class="token function">irqs_disabled</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+         <span class="token string">"Interrupts were enabled *very* early, fixing it\n"</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token function">local_irq_disable</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">idr_init_cache</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">rcu_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">trace_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">context_tracking_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">radix_tree_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">early_irq_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">init_IRQ</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">tick_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">rcu_init_nohz</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">init_timers</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">hrtimers_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">softirq_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">timekeeping_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">time_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">sched_clock_postinit</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">perf_event_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">profile_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">call_function_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">WARN</span><span class="token punctuation">(</span><span class="token operator">!</span><span class="token function">irqs_disabled</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">"Interrupts were enabled early\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    early_boot_irqs_disabled <span class="token operator">=</span> false<span class="token punctuation">;</span>
+    <span class="token function">local_irq_enable</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">kmem_cache_init_late</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">console_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>panic_later<span class="token punctuation">)</span>
+        <span class="token function">panic</span><span class="token punctuation">(</span><span class="token string">"Too many boot %s vars at `%s'"</span><span class="token punctuation">,</span> panic_later<span class="token punctuation">,</span>
+              panic_param<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">lockdep_info</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">locking_selftest</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">ifdef</span> <span class="token expression">CONFIG_BLK_DEV_INITRD</span></span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>initrd_start <span class="token operator">&amp;&amp;</span> <span class="token operator">!</span>initrd_below_start_ok <span class="token operator">&amp;&amp;</span>
+        <span class="token function">page_to_pfn</span><span class="token punctuation">(</span><span class="token function">virt_to_page</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span> <span class="token operator">*</span><span class="token punctuation">)</span>initrd_start<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">&lt;</span> min_low_pfn<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">pr_crit</span><span class="token punctuation">(</span><span class="token string">"initrd overwritten (0x%08lx &lt; 0x%08lx) - disabling it.\n"</span><span class="token punctuation">,</span>
+            <span class="token function">page_to_pfn</span><span class="token punctuation">(</span><span class="token function">virt_to_page</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span> <span class="token operator">*</span><span class="token punctuation">)</span>initrd_start<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+            min_low_pfn<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        initrd_start <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span>
+
+    <span class="token function">page_ext_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">debug_objects_mem_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">kmemleak_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">setup_per_cpu_pageset</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">numa_policy_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>late_time_init<span class="token punctuation">)</span>
+        <span class="token function">late_time_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">sched_clock_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">calibrate_delay</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">pidmap_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">anon_vma_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">acpi_early_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">ifdef</span> <span class="token expression">CONFIG_X86</span></span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">efi_enabled</span><span class="token punctuation">(</span>EFI_RUNTIME_SERVICES<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token function">efi_enter_virtual_mode</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">ifdef</span> <span class="token expression">CONFIG_X86_ESPFIX64</span></span>
+    <span class="token function">init_espfix_bsp</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span>
+
+    <span class="token function">thread_info_cache_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">cred_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">fork_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">proc_caches_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">buffer_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">key_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">security_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">dbg_late_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">vfs_caches_init</span><span class="token punctuation">(</span>totalram_pages<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">signals_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">page_writeback_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">proc_root_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">nsfs_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">cpuset_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">cgroup_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">taskstats_init_early</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">delayacct_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">check_bugs</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">acpi_subsystem_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">sfi_init_late</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">efi_enabled</span><span class="token punctuation">(</span>EFI_RUNTIME_SERVICES<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">efi_late_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token function">efi_free_boot_services</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token function">ftrace_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">rest_init</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p>下文将基于start_kernel的各个初始化函数，分析各个入口所做的工作。</p>
+<h5 id="21-set_task_stack_end_magic">2.1. set_task_stack_end_magic </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<h5 id="22-smp_setup_processor_id">2.2. smp_setup_processor_id </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<h5 id="23-boot_init_stack_canary">2.3. boot_init_stack_canary </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<h5 id="24-cgroup_init_early">2.4. cgroup_init_early </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<h5 id="25-boot_cpu_init">2.5. boot_cpu_init </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<h5 id="26-page_address_init">2.6. page_address_init </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<h5 id="27-setup_arch">2.7. setup_arch </h5>
+<p>setup_arch的最大作用就是解析uboot传来的tag结构体：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-void">void</span> __init <span class="token function">setup_arch</span><span class="token punctuation">(</span><span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token operator">*</span>cmdline_p<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag</span> <span class="token operator">*</span>tags <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token operator">&amp;</span>init_tags<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">machine_desc</span> <span class="token operator">*</span>mdesc<span class="token punctuation">;</span>
+    <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>from <span class="token operator">=</span> default_command_line<span class="token punctuation">;</span>
+    
+    <span class="token function">setup_processor</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    mdesc <span class="token operator">=</span> <span class="token function">setup_machine</span><span class="token punctuation">(</span>machine_arch_type<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    machine_name <span class="token operator">=</span> mdesc<span class="token operator">-&gt;</span>name<span class="token punctuation">;</span>
+    
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>mdesc<span class="token operator">-&gt;</span>boot_params<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token comment">/* 将CONFIG_SYS_SDRAM_BASE + 0x100转成虚拟地址后, 将地址交给tags */</span>
+        tags <span class="token operator">=</span> <span class="token function">phys_to_virt</span><span class="token punctuation">(</span>mdesc<span class="token operator">-&gt;</span>boot_params<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+        
+    <span class="token comment">/* 解析tags内容 */</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>tags<span class="token operator">-&gt;</span>hdr<span class="token punctuation">.</span>tag <span class="token operator">!=</span> ATAG_CORE<span class="token punctuation">)</span>
+        <span class="token function">convert_to_tag_list</span><span class="token punctuation">(</span>tags<span class="token punctuation">)</span><span class="token punctuation">;</span>           
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>tags<span class="token operator">-&gt;</span>hdr<span class="token punctuation">.</span>tag <span class="token operator">==</span> ATAG_CORE<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token punctuation">}</span>
+    
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+<span class="token punctuation">}</span>
+</code></pre><h5 id="28-mm_init_cpumask">2.8. mm_init_cpumask </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<h5 id="29-setup_command_line">2.9. setup_command_line </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<h5 id="210-setup_nr_cpu_ids">2.10. setup_nr_cpu_ids </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<h5 id="211-setup_per_cpu_areas">2.11. setup_per_cpu_areas </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<h5 id="212-boot_cpu_state_init">2.12. boot_cpu_state_init </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<h5 id="213-smp_prepare_boot_cpu">2.13. smp_prepare_boot_cpu </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<hr>
+<h4 id="3-reset_init">3. reset_init </h4>
+<p>start_kernel最后一个调用的函数就是reset_init，如果是按照裸核/单片机的写法，一般都会以一个死循环结尾，然后各种要做的工作都在这个循环里面，轮回反复，永无休止，就像拉磨的骡子。但在系统内核中，原本的一个死循环被拆分为多个死循环，每个死循环称为一个进程或线程，各进程/线程共同瓜分CPU的资源和时间，以轮流或抢占的方式一个接一个执行。<br>
+reset_init用于创建内核的第一个进程：kernel_init，以及内核线程kthread。</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-static">static</span> <span class="token keyword keyword-void">void</span> noinline __init_refok <span class="token function">rest_init</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span> <span class="token function">__releases</span><span class="token punctuation">(</span>kernel_lock<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span> pid<span class="token punctuation">;</span>
+    
+    <span class="token comment">/*!
+     * 内核线程kernel_thread(以下缩进表示上下级调用)
+     * 调用kernel_init函数 \
+     *      调用prepare_namespace函数 \
+     *          调用mount_root函数
+     *           (挂载根文件系统, 通过宏__setup("root=", root_dev_setup),
+     *           保存uboot命令行传入的"root=/dev/mmcblk0p2"路径到saved_boot_name)
+     *      调用init_post函数(执行应用程序, 内核启动完毕) \
+     *          run_init_process("/sbin/init");
+     *          run_init_process("/etc/init");
+     *          run_init_process("/bin/init");
+     *          run_init_process("/bin/sh");
+     */</span>
+    <span class="token function">kernel_thread</span><span class="token punctuation">(</span>kernel_init<span class="token punctuation">,</span> <span class="token constant">NULL</span><span class="token punctuation">,</span> CLONE_FS <span class="token operator">|</span> CLONE_STGHAND<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">numa_default_policy</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    pid <span class="token operator">=</span> <span class="token function">kernel_thread</span><span class="token punctuation">(</span>kthreadd<span class="token punctuation">,</span> <span class="token constant">NULL</span><span class="token punctuation">,</span> CLONE_FS <span class="token operator">|</span> CLONE_STGHAND<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    kthread_task <span class="token operator">=</span> <span class="token function">find_task_by_pid</span><span class="token punctuation">(</span>pid<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">unlock_kernel</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+<span class="token punctuation">}</span>
+</code></pre><h5 id="31-kernel_init">3.1. kernel_init </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<h5 id="32-kthreadd">3.2. kthreadd </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>

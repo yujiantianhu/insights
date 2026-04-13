@@ -1,0 +1,1210 @@
+<!DOCTYPE html><html><head>
+      <title>12_存储设备</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:////home/heavenfox/.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.8.22/crossnote/dependencies/katex/katex.min.css">
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script>
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<h1 align="center">第12章 存储设备</h1>
+<p align="center">作者：杨雨俊（Night-Rain.Yang）</p>
+<hr>
+<p><strong><a href="00_%E7%9B%AE%E5%BD%95.html"># 点击此处回到上层目录</a></strong></p>
+<hr>
+<p><strong>目录</strong></p>
+<ul>
+<li><a href="#1-linux%E5%9D%97%E8%AE%BE%E5%A4%87">1. Linux块设备</a>
+<ul>
+<li><a href="#11-io%E8%AF%B7%E6%B1%82">1.1. IO请求</a></li>
+<li><a href="#12-gendisk">1.2. gendisk</a></li>
+<li><a href="#13-block_device">1.3. block_device</a></li>
+</ul>
+</li>
+<li><a href="#2-linux-mmc%E6%80%BB%E7%BA%BF">2. Linux MMC总线</a>
+<ul>
+<li><a href="#21-mmc_bus_type">2.1. mmc_bus_type</a></li>
+<li><a href="#22-mmc_driver">2.2. mmc_driver</a></li>
+<li><a href="#23-mmc_host">2.3. mmc_host</a></li>
+<li><a href="#24-mmc_card">2.4. mmc_card</a></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h4 id="1-linux块设备">1. Linux块设备 </h4>
+<p>关于块设备，特点是可以一次性读写多个字节的数据，不需要按顺序一个一个字节读写；相当于增加了一块缓冲区，数据读写（I/O请求）先经过缓冲区进行暂存，最后一次性取出操作。<br>
+数据一般按512字节、1024字节或更多字节数组成“块”，而每个块又可以拆分成多个“扇区”；扇区是块设备中最小的寻址单元，常见的大小为512字节。一些通用的叫法为“硬扇区”，“设备块”。块是文件系统中最小的寻址单元，由多个扇区组成，一些通用的叫法为“文件块”，“I/O块”，一个块的大小不能超过一个页面（4K）。</p>
+<h5 id="11-io请求">1.1. IO请求 </h5>
+<p>对块设备的读写会被内核视为一个个I/O请求，每个请求简化为一个struct bio结构体：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* &lt;inlcude/linux/blk_types.h&gt; */</span>
+
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">bio</span> <span class="token punctuation">{</span>
+    <span class="token comment">/* I/O请求链表: 下一个bio */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">bio</span>          <span class="token operator">*</span>bi_next<span class="token punctuation">;</span>
+    <span class="token comment">/* 属于哪个块设备 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">block_device</span> <span class="token operator">*</span>bi_bdev<span class="token punctuation">;</span>
+    <span class="token comment">/* status, command, etc */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span>       bi_flags<span class="token punctuation">;</span>
+    <span class="token comment">/* 读或写: READ/WRITE, 表示当前请求的目的 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span>       bi_rw<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">bvec_iter</span> bi_iter<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> bi_phys_segments<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> bi_seg_front_size<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> bi_seg_back_size<span class="token punctuation">;</span>
+
+    <span class="token class-name">atomic_t</span>     bi_remaining<span class="token punctuation">;</span>
+    <span class="token class-name">bio_end_io_t</span> <span class="token operator">*</span>bi_end_io<span class="token punctuation">;</span>
+    <span class="token keyword keyword-void">void</span>         <span class="token operator">*</span>bi_private<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* bio_vec个数 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-short">short</span> bi_vcnt<span class="token punctuation">;</span>
+
+    <span class="token comment">/* Everything starting with bi_max_vecs will be preserved by bio_reset() */</span>
+    <span class="token comment">/* max bvl_vecs we can hold */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-short">short</span>  bi_max_vecs<span class="token punctuation">;</span>
+    <span class="token comment">/* 当前bio的引用次数 */</span>
+    <span class="token class-name">atomic_t</span>        bi_cnt<span class="token punctuation">;</span>
+
+    <span class="token comment">/* the actual vec list */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">bio_vec</span> <span class="token operator">*</span>bi_io_vec<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">bio_set</span> <span class="token operator">*</span>bi_pool<span class="token punctuation">;</span>
+
+     <span class="token comment">/* 内嵌bio_vec, 柔性数组, 便于扩展 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">bio_vec</span> bi_inline_vecs<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>其中：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-struct">struct</span> <span class="token class-name">bvec_iter</span> <span class="token punctuation">{</span>
+    <span class="token comment">/* 扇区地址, 第几个扇区; 表示待读写的数据在硬盘/flash的存储位置 */</span>
+    <span class="token class-name">sector_t</span>     bi_sector<span class="token punctuation">;</span>
+    <span class="token comment">/* 本次I/O请求剩余未处理的数据大小 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> bi_size<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 当前正在读写哪个页面, bi_io_vec数组的下标, 表示第几个bio_vec */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> bi_idx<span class="token punctuation">;</span>
+    <span class="token comment">/* 当前bi_vec已经处理完的字节数 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> bi_bvec_done<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">bio_vec</span> <span class="token punctuation">{</span>
+    <span class="token comment">/* 一片连续内存页的基页地址 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">page</span>  <span class="token operator">*</span>bv_page<span class="token punctuation">;</span>
+    <span class="token comment">/* 本页需读写的数据总量 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span>  bv_len<span class="token punctuation">;</span>
+    <span class="token comment">/* 数据在当前页的读写位置(页偏移) */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span>  bv_offset<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>事实上，即使bio已经代表一个I/O请求，但并不表示该请求只读写某个特定的页面，它可能会操作多个不同的页；每个被操作的连续内存页用bio_vec表示，组成了bi_io_vec向量表。<br>
+bio::bi_io_vec是一个bio_vec数组，表示不同的页；而bio::bi_vcnt表示数组的大小；<br>
+每一个bio_vec有3个成员，构成[bv_page，bv_len，bv_offset]三要素，表示数据要读写到哪个页，该页的哪个位置（偏移量），以及长度。<br>
+还有一个重要的成员，bio::bi_iter，表示数据在硬盘的存储位置，以及目前I/O请求完成的进度：正在操作哪个bio_vec（由bi_idx表示），剩余多少未完成（bi_size，bi_bvec_done）。<br>
+注意：bi_sector也会一直变化，假设已读写了i个字节，则bi_sector +=（i &gt;&gt; 9）；bi_size -= i；bi_bvec_done += i。<br>
+到这里也能看出一些端倪，其实所谓块设备I/O请求，即内存 &lt;---&gt; flash之间的数据交互，由硬盘的某个位置写数据到内存，或从内存的某个位置读数据到硬盘。<br>
+一个bio表示一次I/O请求，但也可能有多个请求，多个请求将组合成一个bio链表。在内核中采用电梯算法来对这些请求进行合并，即读写位置连续的bio放到一起，构成一个struct request结构体：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* &lt;include/linux/blkdev.h&gt; */</span>
+
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">request</span> <span class="token punctuation">{</span>
+    <span class="token comment">/* 各个request形成链表, 插入到request_queue中 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">list_head</span> queuelist<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* 所属的请求队列 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">request_queue</span> <span class="token operator">*</span>q<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">blk_mq_ctx</span> <span class="token operator">*</span>mq_ctx<span class="token punctuation">;</span>
+
+    u64 cmd_flags<span class="token punctuation">;</span>
+    <span class="token keyword keyword-enum">enum</span> <span class="token class-name">rq_cmd_type_bits</span> cmd_type<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span> atomic_flags<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-int">int</span> cpu<span class="token punctuation">;</span>
+
+    <span class="token comment">/* the following two fields are internal, NEVER access directly */</span>
+    <span class="token comment">/* 数据总长度 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> __data_len<span class="token punctuation">;</span>
+    <span class="token comment">/* 扇区游标 */</span>
+    <span class="token class-name">sector_t</span> __sector<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 每个bio组成链表, 由bio-&gt;bi_next连接 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">bio</span> <span class="token operator">*</span>bio<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">bio</span> <span class="token operator">*</span>biotail<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">gendisk</span> <span class="token operator">*</span>rq_disk<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">hd_struct</span> <span class="token operator">*</span>part<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span> start_time<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span> deadline<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">list_head</span> timeout_list<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> timeout<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> retries<span class="token punctuation">;</span>
+
+    <span class="token comment">/* completion callback. */</span>
+    rq_end_io_fn <span class="token operator">*</span>end_io<span class="token punctuation">;</span>
+    <span class="token keyword keyword-void">void</span> <span class="token operator">*</span>end_io_data<span class="token punctuation">;</span>
+
+    <span class="token comment">/* for bidi */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">request</span> <span class="token operator">*</span>next_rq<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>将所有request组合起来，又构成了一个struct request_queue结构体：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-struct">struct</span> <span class="token class-name">request_queue</span> <span class="token punctuation">{</span>
+    <span class="token comment">/* 每个request组成链表, 这里是链表头 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">list_head</span>        queue_head<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">request</span>          <span class="token operator">*</span>last_merge<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">elevator_queue</span>   <span class="token operator">*</span>elevator<span class="token punctuation">;</span>
+
+    <span class="token comment">/* # allocated [a]sync rqs */</span>
+    <span class="token keyword keyword-int">int</span>                     nr_rqs<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token comment">/* # allocated rqs w/ elvpriv */</span>
+    <span class="token keyword keyword-int">int</span>                     nr_rqs_elvpriv<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* 调度请求处理函数, 配合blk_init_queue使用 */</span>
+    request_fn_proc         <span class="token operator">*</span>request_fn<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 制造请求处理函数, 配合blk_queue_make_request使用 */</span>
+    make_request_fn         <span class="token operator">*</span>make_request_fn<span class="token punctuation">;</span>
+
+    prep_rq_fn              <span class="token operator">*</span>prep_rq_fn<span class="token punctuation">;</span>
+    unprep_rq_fn            <span class="token operator">*</span>unprep_rq_fn<span class="token punctuation">;</span>
+    merge_bvec_fn           <span class="token operator">*</span>merge_bvec_fn<span class="token punctuation">;</span>
+    softirq_done_fn         <span class="token operator">*</span>softirq_done_fn<span class="token punctuation">;</span>
+    rq_timed_out_fn         <span class="token operator">*</span>rq_timed_out_fn<span class="token punctuation">;</span>
+    dma_drain_needed_fn     <span class="token operator">*</span>dma_drain_needed<span class="token punctuation">;</span>
+    lld_busy_fn             <span class="token operator">*</span>lld_busy_fn<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">blk_mq_ops</span> <span class="token operator">*</span>mq_ops<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> <span class="token operator">*</span>mq_map<span class="token punctuation">;</span>
+    <span class="token comment">/* sw queues */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">blk_mq_ctx</span> __percpu <span class="token operator">*</span>queue_ctx<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> nr_queues<span class="token punctuation">;</span>
+    <span class="token comment">/* hw dispatch queues */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">blk_mq_hw_ctx</span> <span class="token operator">*</span><span class="token operator">*</span>queue_hw_ctx<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> nr_hw_queues<span class="token punctuation">;</span>
+
+    <span class="token comment">/* Dispatch queue sorting */</span>
+    <span class="token class-name">sector_t</span>        end_sector<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">request</span> <span class="token operator">*</span>boundary_rq<span class="token punctuation">;</span>
+
+    <span class="token comment">/* Delayed queue handling */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">delayed_work</span> delay_work<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">backing_dev_info</span> backing_dev_info<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-void">void</span>            <span class="token operator">*</span>queuedata<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span>   queue_flags<span class="token punctuation">;</span>
+
+    <span class="token comment">/* ida allocated id for this queue.  Used to index queues from ioctx */</span>
+    <span class="token keyword keyword-int">int</span>             id<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token class-name">spinlock_t</span>     <span class="token operator">*</span>queue_lock<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* Max # of requests */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span> nr_requests<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> nr_congestion_on<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> nr_congestion_off<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> nr_batching<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> request_fn_active<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> rq_timeout<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">timer_list</span>   timeout<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">list_head</span>    timeout_list<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">list_head</span> requeue_list<span class="token punctuation">;</span>
+    <span class="token class-name">spinlock_t</span>          requeue_lock<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">work_struct</span>  requeue_work<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">blk_mq_tag_set</span> <span class="token operator">*</span>tag_set<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">list_head</span> tag_set_list<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>request_queue用于管理各个请求，即构成如下框架：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>request_queue   ---&gt; request_1  ---&gt; bio_1  ---&gt; bio_io_vec[n]
+                                ---&gt; bio_2  ---&gt; ...
+                                ---&gt; ...    ---&gt; ...
+                                ---&gt; bio_n  ---&gt; ...
+                 ---&gt; request_2
+                 ---&gt; ...
+                 ---&gt; request_n
+</code></pre><p>即：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code>一个request_queue包括多个request<span class="token punctuation">,</span> 由q<span class="token operator">-&gt;</span>queue_head连接各个request<span class="token operator">:</span>
+    rq <span class="token operator">=</span> <span class="token function">list_entry_rq</span><span class="token punctuation">(</span>q<span class="token operator">-&gt;</span>queue_head<span class="token punctuation">.</span>next<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span> 
+
+一个request包括多个bio<span class="token punctuation">,</span> 由rq<span class="token operator">-&gt;</span>bio连接各个<span class="token function">bio</span> <span class="token punctuation">(</span>bio <span class="token operator">=</span> rq<span class="token operator">-&gt;</span>bio<span class="token operator">-&gt;</span>bi_next<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+一个bio表示一个I<span class="token operator">/</span>O请求<span class="token punctuation">,</span> 每个请求可能操作多个不同的页面<span class="token punctuation">(</span>bio_io_vec<span class="token punctuation">[</span><span class="token punctuation">]</span>数组<span class="token punctuation">)</span>
+</code></pre><p>request_queue、request和bio的创建与获取，可使用内核提供的函数接口：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* block/blk-core.c */</span>
+
+<span class="token comment">/*!
+ * @brief   分配一个request_queue, 并完成初始化
+ * @param   rfn: q-&gt;request_fn = rfn, request_queue处理函数
+ * @param   lock: q-&gt;queue_lock = lock
+ * @note    初始化时会绑定q-&gt;make_request_fn = blk_queue_bio; 
+ *          并配置电梯调度算法elevator
+ *              uninit_q = blk_alloc_queue_node(GFP_KERNEL, NUMA_NO_NODE)
+ *              q = blk_init_allocated_queue(uninit_q, rfn, lock);
+ *                  ---&gt; blk_queue_make_request(q, blk_queue_bio)
+ *                  ---&gt; elevator_init(q, NULL)
+ */</span>
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">request_queue</span> <span class="token operator">*</span><span class="token function">blk_init_queue</span><span class="token punctuation">(</span>request_fn_proc <span class="token operator">*</span>rfn<span class="token punctuation">,</span> <span class="token class-name">spinlock_t</span> <span class="token operator">*</span>lock<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 销毁requet_queue */</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">blk_cleanup_queue</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">request_queue</span> <span class="token operator">*</span>q<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 设置q-&gt;make_request_fn = mfn */</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">blk_queue_make_request</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">request_queue</span> <span class="token operator">*</span>q<span class="token punctuation">,</span> make_request_fn <span class="token operator">*</span>mfn<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 简单分配一个request_queue:仅调用blk_alloc_queue_node(gfp_mask,NUMA_NO_NODE) */</span>
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">request_queue</span> <span class="token operator">*</span><span class="token function">blk_alloc_queue</span><span class="token punctuation">(</span><span class="token class-name">gfp_t</span> gfp_mask<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 获取request: rq = list_entry_rq(q-&gt;queue_head.next); */</span>
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">request</span> <span class="token operator">*</span><span class="token function">blk_peek_request</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">request_queue</span> <span class="token operator">*</span>q<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 移除掉已经处理的旧请求: blk_dequeue_request(q); 并启动请求 */</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">blk_start_request</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">request</span> <span class="token operator">*</span>req<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* blk_peek_request + blk_start_request */</span>
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">request</span> <span class="token operator">*</span><span class="token function">blk_fetch_request</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">request_queue</span> <span class="token operator">*</span>q<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 报告完成: 所有request均已处理完毕; 无错误时error填0 */</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">__blk_end_request_all</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">request</span> <span class="token operator">*</span>rq<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> error<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/*!
+ * 效果同__blk_end_request_all; 
+ * 注意, 若使用此函数, rq-&gt;q-&gt;queue_lock不可为NULL; 无错误时error填0 
+ */</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">blk_end_request_all</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">request</span> <span class="token operator">*</span>rq<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> error<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 结束所有bio; 无错误时error填0 */</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">bio_endio</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">bio</span> <span class="token operator">*</span>bio<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> error<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 结束bio, 但有错 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">bio_io_error</span><span class="token expression"><span class="token punctuation">(</span>bio<span class="token punctuation">)</span>       <span class="token function">bio_endio</span><span class="token punctuation">(</span><span class="token punctuation">(</span>bio<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token operator">-</span>EIO<span class="token punctuation">)</span><span class="token punctuation">;</span></span></span>
+
+<span class="token comment">/* 判断当前request是否已处理完: 返回0: 已完成; 返回1: 未完成; 无错误时error填0 */</span>
+bool <span class="token function">__blk_end_request_cur</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">request</span> <span class="token operator">*</span>rq<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> error<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 效果同__blk_end_request_cur; 但rq-&gt;q-&gt;queue_lock不可为NULL */</span>
+bool <span class="token function">blk_end_request_cur</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">request</span> <span class="token operator">*</span>rq<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> error<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/*!
+ * 返回当前页要读写的起始地址: 
+ * return (page_address(bio-&gt;bi_io_vec[iter-&gt;bi_idx].bv_page) + 
+ *                          bio-&gt;bi_io_vec[iter-&gt;bi_idx].bv_offset) 
+ */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-inline">inline</span> <span class="token keyword keyword-void">void</span> <span class="token operator">*</span><span class="token function">bio_data</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">bio</span> <span class="token operator">*</span>bio<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/*!
+ * 更新iter的值: 
+ *  iter-&gt;bi_sector += (bytes &gt;&gt; 9); 
+ *  iter-&gt;bi_size -= bytes; 
+ *  iter-&gt;bi_vec_done += bytes;
+ *  if (iter-&gt;bi_vec_done == bio-&gt;bi_io_vec[iter-&gt;bi_idx].bv_len) {
+ *      iter-&gt;bi_vec_done = 0;
+ *      iter-&gt;bi_idx++;
+ *  }
+ */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-inline">inline</span> <span class="token keyword keyword-void">void</span> <span class="token function">bio_advance_iter</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">bio</span> <span class="token operator">*</span>bio<span class="token punctuation">,</span> 
+                                <span class="token keyword keyword-struct">struct</span> <span class="token class-name">bvec_iter</span> <span class="token operator">*</span>iter<span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> bytes<span class="token punctuation">)</span>
+
+<span class="token comment">/*!
+ * 获取当前的bio_vec: 
+ *  bv_page   = bvec[iter-&gt;bi_idx].bv_page;
+ *  bv_len    = bvec[iter-&gt;bi_idx].bv_len;
+ *  bv_offset = bvec[iter-&gt;bi_idx].bv_offset;
+ */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">bvec_iter_bvec</span><span class="token expression"><span class="token punctuation">(</span>bvec<span class="token punctuation">,</span> iter<span class="token punctuation">)</span>    </span><span class="token punctuation">\</span>
+<span class="token expression"><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">bio_vec</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>    </span><span class="token punctuation">\</span>
+    <span class="token expression"><span class="token punctuation">.</span>bv_page    <span class="token operator">=</span> <span class="token function">bvec_iter_page</span><span class="token punctuation">(</span><span class="token punctuation">(</span>bvec<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">(</span>iter<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>    </span><span class="token punctuation">\</span>
+    <span class="token expression"><span class="token punctuation">.</span>bv_len     <span class="token operator">=</span> <span class="token function">bvec_iter_len</span><span class="token punctuation">(</span><span class="token punctuation">(</span>bvec<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">(</span>iter<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>    </span><span class="token punctuation">\</span>
+    <span class="token expression"><span class="token punctuation">.</span>bv_offset  <span class="token operator">=</span> <span class="token function">bvec_iter_offset</span><span class="token punctuation">(</span><span class="token punctuation">(</span>bvec<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">(</span>iter<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>    </span><span class="token punctuation">\</span>
+<span class="token expression"><span class="token punctuation">}</span><span class="token punctuation">)</span></span></span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">bio_iter_iovec</span><span class="token expression"><span class="token punctuation">(</span>bio<span class="token punctuation">,</span> iter<span class="token punctuation">)</span>   </span><span class="token punctuation">\</span>
+                    <span class="token expression"><span class="token function">bvec_iter_bvec</span><span class="token punctuation">(</span><span class="token punctuation">(</span>bio<span class="token punctuation">)</span><span class="token operator">-&gt;</span>bi_io_vec<span class="token punctuation">,</span> <span class="token punctuation">(</span>iter<span class="token punctuation">)</span><span class="token punctuation">)</span></span></span>
+
+<span class="token comment">/* 获取下一个bio: 逐个取出bi_next */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">__rq_for_each_bio</span><span class="token expression"><span class="token punctuation">(</span>_bio<span class="token punctuation">,</span> rq<span class="token punctuation">)</span>    </span><span class="token punctuation">\</span>
+    <span class="token expression"><span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>rq<span class="token operator">-&gt;</span>bio<span class="token punctuation">)</span><span class="token punctuation">)</span>    </span><span class="token punctuation">\</span>
+        <span class="token expression"><span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span>_bio <span class="token operator">=</span> <span class="token punctuation">(</span>rq<span class="token punctuation">)</span><span class="token operator">-&gt;</span>bio<span class="token punctuation">;</span> _bio<span class="token punctuation">;</span> _bio <span class="token operator">=</span> _bio<span class="token operator">-&gt;</span>bi_next<span class="token punctuation">)</span></span></span>
+
+<span class="token comment">/* 获取下一个bio_vec (注: bvl和iter不可定义为指针) */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">__bio_for_each_segment</span><span class="token expression"><span class="token punctuation">(</span>bvl<span class="token punctuation">,</span> bio<span class="token punctuation">,</span> iter<span class="token punctuation">,</span> start<span class="token punctuation">)</span>    </span><span class="token punctuation">\</span>
+    <span class="token expression"><span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span>iter <span class="token operator">=</span> <span class="token punctuation">(</span>start<span class="token punctuation">)</span><span class="token punctuation">;</span>    </span><span class="token punctuation">\</span>
+         <span class="token expression"><span class="token punctuation">(</span>iter<span class="token punctuation">)</span><span class="token punctuation">.</span>bi_size <span class="token operator">&amp;&amp;</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>bvl <span class="token operator">=</span> <span class="token function">bio_iter_iovec</span><span class="token punctuation">(</span><span class="token punctuation">(</span>bio<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">(</span>iter<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>    </span><span class="token punctuation">\</span>
+         <span class="token expression"><span class="token function">bio_advance_iter</span><span class="token punctuation">(</span><span class="token punctuation">(</span>bio<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token operator">&amp;</span><span class="token punctuation">(</span>iter<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token punctuation">(</span>bvl<span class="token punctuation">)</span><span class="token punctuation">.</span>bv_len<span class="token punctuation">)</span><span class="token punctuation">)</span></span></span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">bio_for_each_segment</span><span class="token expression"><span class="token punctuation">(</span>bvl<span class="token punctuation">,</span> bio<span class="token punctuation">,</span> iter<span class="token punctuation">)</span>    </span></span>
+                        <span class="token function">__bio_for_each_segment</span><span class="token punctuation">(</span>bvl<span class="token punctuation">,</span> bio<span class="token punctuation">,</span> iter<span class="token punctuation">,</span> <span class="token punctuation">(</span>bio<span class="token punctuation">)</span><span class="token operator">-&gt;</span>bi_iter<span class="token punctuation">)</span>
+
+<span class="token comment">/* 合并以上操作 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">rq_for_each_segment</span><span class="token expression"><span class="token punctuation">(</span>bvl<span class="token punctuation">,</span> _rq<span class="token punctuation">,</span> _iter<span class="token punctuation">)</span>    </span><span class="token punctuation">\</span>
+    <span class="token expression"><span class="token function">__rq_for_each_bio</span><span class="token punctuation">(</span>_iter<span class="token punctuation">.</span>bio<span class="token punctuation">,</span> _rq<span class="token punctuation">)</span>   </span><span class="token punctuation">\</span>
+        <span class="token expression"><span class="token function">bio_for_each_segment</span><span class="token punctuation">(</span>bvl<span class="token punctuation">,</span> _iter<span class="token punctuation">.</span>bio<span class="token punctuation">,</span> _iter<span class="token punctuation">.</span>iter<span class="token punctuation">)</span></span></span>
+</code></pre><h5 id="12-gendisk">1.2. gendisk </h5>
+<p>字符设备通过cdev来描述，网络设备通过net_device来描述，而块设备，对应的是gendisk：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-struct">struct</span> <span class="token class-name">gendisk</span> <span class="token punctuation">{</span>
+    <span class="token comment">/* 主设备号 */</span>
+    <span class="token keyword keyword-int">int</span> major<span class="token punctuation">;</span>
+    <span class="token comment">/* 次设备号base */</span>
+    <span class="token keyword keyword-int">int</span> first_minor<span class="token punctuation">;</span>
+    <span class="token comment">/* 次设备号个数, =1 for disks that can't be partitioned. */</span>
+    <span class="token keyword keyword-int">int</span> minors<span class="token punctuation">;</span>
+
+    <span class="token comment">/* name of major driver */</span>
+    <span class="token keyword keyword-char">char</span> disk_name<span class="token punctuation">[</span>DISK_NAME_LEN<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token punctuation">(</span><span class="token operator">*</span>devnode<span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">gendisk</span> <span class="token operator">*</span>gd<span class="token punctuation">,</span> <span class="token class-name">umode_t</span> <span class="token operator">*</span>mode<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* supported events */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> events<span class="token punctuation">;</span>
+    <span class="token comment">/* async events, subset of all */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> async_events<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">disk_part_tbl</span> __rcu <span class="token operator">*</span>part_tbl<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">hd_struct</span> part0<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 块设备操作函数 */</span>
+    <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">block_device_operations</span> <span class="token operator">*</span>fops<span class="token punctuation">;</span>
+    <span class="token comment">/* 请求队列 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">request_queue</span> <span class="token operator">*</span>queue<span class="token punctuation">;</span>
+    <span class="token comment">/* 私有数据 */</span>
+    <span class="token keyword keyword-void">void</span> <span class="token operator">*</span>private_data<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-int">int</span> flags<span class="token punctuation">;</span>
+    <span class="token comment">/* FIXME: remove */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">device</span> <span class="token operator">*</span>driverfs_dev<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">kobject</span> <span class="token operator">*</span>slave_dir<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">timer_rand_state</span> <span class="token operator">*</span>random<span class="token punctuation">;</span>
+    <span class="token comment">/* RAID */</span>
+    <span class="token class-name">atomic_t</span> sync_io<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">disk_events</span> <span class="token operator">*</span>ev<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> node_id<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>fops为块设备的操作函数集，对标字符设备驱动的file_operations结构体。它的定义在“字符设备驱动”一节中出现过，这里再看一次，回忆回忆：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-struct">struct</span> <span class="token class-name">block_device_operations</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span>   <span class="token punctuation">(</span><span class="token operator">*</span>open<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">block_device</span> <span class="token operator">*</span><span class="token punctuation">,</span> <span class="token class-name">fmode_t</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-void">void</span>  <span class="token punctuation">(</span><span class="token operator">*</span>release<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">gendisk</span> <span class="token operator">*</span><span class="token punctuation">,</span> <span class="token class-name">fmode_t</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span>   <span class="token punctuation">(</span><span class="token operator">*</span>ioctl<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">block_device</span> <span class="token operator">*</span><span class="token punctuation">,</span> <span class="token class-name">fmode_t</span><span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span><span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span>   <span class="token punctuation">(</span><span class="token operator">*</span>compat_ioctl<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">block_device</span> <span class="token operator">*</span><span class="token punctuation">,</span> <span class="token class-name">fmode_t</span><span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span><span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token comment">/* 获得驱动器信息 */</span>
+    <span class="token keyword keyword-int">int</span>   <span class="token punctuation">(</span><span class="token operator">*</span>getgeo<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">block_device</span> <span class="token operator">*</span><span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">hd_geometry</span><span class="token operator">*</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* THIS_MODULE */</span>
+    <span class="token keyword keyword-struct">struct</span>  <span class="token class-name">module</span> <span class="token operator">*</span>owner<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>内核使用如下函数注册/注销一个块设备：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* block/genhd.c */</span>
+
+<span class="token comment">/* 注册块设备 */</span>
+<span class="token keyword keyword-int">int</span> <span class="token function">register_blkdev</span><span class="token punctuation">(</span><span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> major<span class="token punctuation">,</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>name<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">/* 注销块设备 */</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">unregister_blkdev</span><span class="token punctuation">(</span><span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> major<span class="token punctuation">,</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>name<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>注册块设备，其实就是将major作为全局数组major_names[]的索引下标，分配一个新的blk_major_name结构体存放：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-static">static</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">blk_major_name</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">blk_major_name</span> <span class="token operator">*</span>next<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> major<span class="token punctuation">;</span>
+    <span class="token keyword keyword-char">char</span> name<span class="token punctuation">[</span><span class="token number">16</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span> <span class="token operator">*</span>major_names<span class="token punctuation">[</span>BLKDEV_MAJOR_HASH_SIZE<span class="token punctuation">]</span><span class="token punctuation">;</span>
+</code></pre><p>这种做法已然是老生长谈，和字符设备的chrdevs数组如出一辙。<br>
+类似于cdev，gendisk也有一系列接口用于分配和注册：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* 分配一个磁盘 */</span>
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">gendisk</span> <span class="token operator">*</span><span class="token function">alloc_disk</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> minors<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/*!
+ * 注册磁盘 ---&gt; 调用blk_register_region ---&gt; 
+ * 创建一个新probe结构体, 插入到bdev_map散列表中. 与cdev类似 
+ */</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">add_disk</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">gendisk</span> <span class="token operator">*</span>disk<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 注销磁盘, 从bdev_map散列表中分离 */</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">del_gendisk</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">gendisk</span> <span class="token operator">*</span>disk<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* disk-&gt;part0.__dev */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">disk_to_dev</span><span class="token expression"><span class="token punctuation">(</span>disk<span class="token punctuation">)</span>       <span class="token punctuation">(</span><span class="token operator">&amp;</span><span class="token punctuation">(</span>disk<span class="token punctuation">)</span><span class="token operator">-&gt;</span>part0<span class="token punctuation">.</span>__dev<span class="token punctuation">)</span></span></span>
+
+<span class="token comment">/* 增加disk引用计数: disk_to_dev(disk)-&gt;kobj.kref++ */</span>
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">kobject</span> <span class="token operator">*</span><span class="token function">get_disk</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">gendisk</span> <span class="token operator">*</span>disk<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">/* 减少disk引用计数: disk_to_dev(disk)-&gt;kobj.kref-- */</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">put_disk</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">gendisk</span> <span class="token operator">*</span>disk<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 设置扇区总数: disk-&gt;part0.nr_sects = size */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-inline">inline</span> <span class="token keyword keyword-void">void</span> <span class="token function">set_capacity</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">gendisk</span> <span class="token operator">*</span>disk<span class="token punctuation">,</span> <span class="token class-name">sector_t</span> size<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">/* 获取扇区总数 */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-inline">inline</span> <span class="token class-name">sector_t</span> <span class="token function">get_capacity</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">gendisk</span> <span class="token operator">*</span>disk<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><h5 id="13-block_device">1.3. block_device </h5>
+<p>不过，gendisk其实也只是另一个结构体，block_device的一员。block_device用于描述一个块设备，在block_device_operations的open，ioctl等函数中，会以block_device作为参数传递。</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-struct">struct</span> <span class="token class-name">block_device</span> <span class="token punctuation">{</span>
+    <span class="token comment">/* not a kdev_t - it's a search key */</span>
+    <span class="token class-name">dev_t</span>               bd_dev<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span>                 bd_openers<span class="token punctuation">;</span>
+    <span class="token comment">/* will die */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">inode</span>       <span class="token operator">*</span>bd_inode<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">super_block</span> <span class="token operator">*</span>bd_super<span class="token punctuation">;</span>
+    <span class="token comment">/* open/close mutex */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">mutex</span>        bd_mutex<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">list_head</span>    bd_inodes<span class="token punctuation">;</span>
+    <span class="token keyword keyword-void">void</span>               <span class="token operator">*</span>bd_claiming<span class="token punctuation">;</span>
+    <span class="token keyword keyword-void">void</span>               <span class="token operator">*</span>bd_holder<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span>                 bd_holders<span class="token punctuation">;</span>
+    bool                bd_write_holder<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">block_device</span> <span class="token operator">*</span>bd_contains<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span>            bd_block_size<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">hd_struct</span>    <span class="token operator">*</span>bd_part<span class="token punctuation">;</span>
+
+    <span class="token comment">/* number of times partitions within this device have been opened. */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span>            bd_part_count<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span>                 bd_invalidated<span class="token punctuation">;</span>
+    <span class="token comment">/* 一个具体的磁盘 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">gendisk</span>     <span class="token operator">*</span>bd_disk<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">request_queue</span> <span class="token operator">*</span>bd_queue<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">list_head</span>    bd_list<span class="token punctuation">;</span>
+
+    <span class="token comment">/* Private data. You must have bd_claim'ed the block_device to use this */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span>       bd_private<span class="token punctuation">;</span>
+    <span class="token comment">/* The counter of freeze processes */</span>
+    <span class="token keyword keyword-int">int</span>                 bd_fsfreeze_count<span class="token punctuation">;</span>
+    <span class="token comment">/* Mutex for freeze */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">mutex</span>        bd_fsfreeze_mutex<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>这个结构体看起来无比抽象，除了bd_disk成员之外，很难第一时间看出其他成员的作用。与其笔走龙蛇，瞎扯一番，不如直接看具体应用。<br>
+在看下面这些存储设备之前，先不必回忆bio、gendisk这些结构，因为十有八九你并不会立即用到。本章虽然先描述了Linux块设备，但也只是为了便于下文叙述和引例；况且，对于存储设备，知道设备的工作原理最为重要，至于是不是Linux的块设备架构，有什么关系呢？</p>
+<hr>
+<h4 id="2-linux-mmc总线">2. Linux MMC总线 </h4>
+<p>emmc、sd卡都是一种mmc卡，且有多种协议可控（spi、sdio、mmc）。和spi、i2c类似，mmc也构建了一条mmc总线，mmc设备需挂接于上。</p>
+<h5 id="21-mmc_bus_type">2.1. mmc_bus_type </h5>
+<p>mmc总线自然也是bus_type类型：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* drivers/mmc/core/bus.c */</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">bus_type</span> mmc_bus_type <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token punctuation">.</span>name       <span class="token operator">=</span> <span class="token string">"mmc"</span><span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>dev_groups <span class="token operator">=</span> mmc_dev_groups<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>match      <span class="token operator">=</span> mmc_bus_match<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>uevent     <span class="token operator">=</span> mmc_bus_uevent<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>probe      <span class="token operator">=</span> mmc_bus_probe<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>remove     <span class="token operator">=</span> mmc_bus_remove<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>shutdown   <span class="token operator">=</span> mmc_bus_shutdown<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>pm         <span class="token operator">=</span> <span class="token operator">&amp;</span>mmc_bus_pm_ops<span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>系统初始化时即注册该总线：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* drivers/mmc/core/core.c */</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> __init <span class="token function">mmc_init</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span> ret<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 注册mmc_bus_type总线 */</span>
+    ret <span class="token operator">=</span> <span class="token function">mmc_register_bus</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* class_register */</span>
+    ret <span class="token operator">=</span> <span class="token function">mmc_register_host_class</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* 注册sdio_bus_type总线 */</span>
+    ret <span class="token operator">=</span> <span class="token function">sdio_register_bus</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">subsys_initcall</span><span class="token punctuation">(</span>mmc_init<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>其中：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-int">int</span> <span class="token function">mmc_register_bus</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-return">return</span> <span class="token function">bus_register</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>mmc_bus_type<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p>根据以往的经验，肯定有mmc驱动程序和设备挂接在此总线上，匹配成功后执行probe函数。查看mmc_bus_type下的mmc_bus_match设备-驱动匹配函数：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> <span class="token function">mmc_bus_match</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">device</span> <span class="token operator">*</span>dev<span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">device_driver</span> <span class="token operator">*</span>drv<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-return">return</span> <span class="token number">1</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p>相比platform、spi、i2c，mmc总线完全不需要匹配条件，只要是个设备就可以和mmc驱动匹配成功。再看mmc_bus_probe：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* dev为card-&gt;dev, 只需drv不为NULL, 则match直接返回1, card-&gt;dev.driver = drv */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> <span class="token function">mmc_bus_probe</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">device</span> <span class="token operator">*</span>dev<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">/* 获取驱动 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_driver</span> <span class="token operator">*</span>drv <span class="token operator">=</span> <span class="token function">to_mmc_driver</span><span class="token punctuation">(</span>dev<span class="token operator">-&gt;</span>driver<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token comment">/* 获取设备 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_card</span> <span class="token operator">*</span>card  <span class="token operator">=</span> <span class="token function">mmc_dev_to_card</span><span class="token punctuation">(</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 不管是什么mmc设备, 都调用drv-&gt;probe */</span>
+    <span class="token keyword keyword-return">return</span> drv<span class="token operator">-&gt;</span><span class="token function">probe</span><span class="token punctuation">(</span>card<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><h5 id="22-mmc_driver">2.2. mmc_driver </h5>
+<p>mmc设备可能有很多，驱动程序却不多。与platform_driver类似，mmc使用mmc_driver结构体来表示一个驱动：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* &lt;linux/mmc/card.h&gt; */</span>
+
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_driver</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">device_driver</span> drv<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> <span class="token punctuation">(</span><span class="token operator">*</span>probe<span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_card</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-void">void</span> <span class="token punctuation">(</span><span class="token operator">*</span>remove<span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_card</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-void">void</span> <span class="token punctuation">(</span><span class="token operator">*</span>shutdown<span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_card</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>如果检索整个内核，会发现mc_driver只存在一个实例，也就是只存在一个mmc驱动程序，那就是位于“drivers/mmc/card”路径下的block.c：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-static">static</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_driver</span> mmc_driver <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token punctuation">.</span>drv <span class="token operator">=</span> <span class="token punctuation">{</span>
+        <span class="token punctuation">.</span>name   <span class="token operator">=</span> <span class="token string">"mmcblk"</span><span class="token punctuation">,</span>
+        <span class="token punctuation">.</span>pm     <span class="token operator">=</span> <span class="token operator">&amp;</span>mmc_blk_pm_ops<span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>probe      <span class="token operator">=</span> mmc_blk_probe<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>remove     <span class="token operator">=</span> mmc_blk_remove<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>shutdown   <span class="token operator">=</span> mmc_blk_shutdown<span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>所有的mmc设备均共用此驱动，且最终都是调用mmc_blk_probe函数。<br>
+mmc作为存储设备，也即本章所述的块设备，需使用块设备注册方法。内核在初始化时注册这个唯一的mmc驱动：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> __init <span class="token function">mmc_blk_init</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span> res<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/*!
+     * 注册块设备, 占用主设备号MMC_BLOCK_MAJOR(179); 
+     * shell输入"cat /proc/devices"可查看 
+     */</span>
+    res <span class="token operator">=</span> <span class="token function">register_blkdev</span><span class="token punctuation">(</span>MMC_BLOCK_MAJOR<span class="token punctuation">,</span> <span class="token string">"mmc"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* 注册mmc_driver */</span>
+    res <span class="token operator">=</span> <span class="token function">mmc_register_driver</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>mmc_driver<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">module_init</span><span class="token punctuation">(</span>mmc_blk_init<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>其中：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* drivers/mmc/core/bus.c */</span>
+
+<span class="token keyword keyword-int">int</span> <span class="token function">mmc_register_driver</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_driver</span> <span class="token operator">*</span>drv<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">/* 将mmc_driver挂接到mmc总线上 */</span>
+    drv<span class="token operator">-&gt;</span>drv<span class="token punctuation">.</span>bus <span class="token operator">=</span> <span class="token operator">&amp;</span>mmc_bus_type<span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span> <span class="token function">driver_register</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>drv<span class="token operator">-&gt;</span>drv<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><h5 id="23-mmc_host">2.3. mmc_host </h5>
+<p>内核中一个mmc控制器（mmc host）对应一个mmc设备，一对一，不像spi和i2c那样可以同时挂接多个设备；且mmc设备需支持热插拔（如sd卡），一般也不需要体现在设备树，由host注册后自动检测设备有无。<br>
+mmc_host是一个内容比较多的结构体，用来表示一个mmc控制器，地位等同于spi_master、i2c_client。下文将以imx6ull的mmc host驱动为例，分析sd卡的mmc设备注册过程，以及热插拔检测机制。<br>
+首先找到设备树中的sd卡控制器节点：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* arch/arm/boot/dts/imx6ull.dtsi */</span>
+
+usdhc1<span class="token operator">:</span> usdhc@<span class="token number">02190000</span> <span class="token punctuation">{</span>
+    compatible <span class="token operator">=</span> <span class="token string">"fsl,imx6ull-usdhc"</span><span class="token punctuation">,</span> <span class="token string">"fsl,imx6sx-usdhc"</span><span class="token punctuation">;</span>
+    reg <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token number">0x02190000</span> <span class="token number">0x4000</span><span class="token operator">&gt;</span><span class="token punctuation">;</span>
+    interrupts <span class="token operator">=</span> <span class="token operator">&lt;</span>GIC_SPI <span class="token number">22</span> IRQ_TYPE_LEVEL_HIGH<span class="token operator">&gt;</span><span class="token punctuation">;</span>
+    clocks <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token operator">&amp;</span>clks IMX6UL_CLK_USDHC1<span class="token operator">&gt;</span><span class="token punctuation">,</span>
+            <span class="token operator">&lt;</span><span class="token operator">&amp;</span>clks IMX6UL_CLK_USDHC1<span class="token operator">&gt;</span><span class="token punctuation">,</span>
+            <span class="token operator">&lt;</span><span class="token operator">&amp;</span>clks IMX6UL_CLK_USDHC1<span class="token operator">&gt;</span><span class="token punctuation">;</span>
+    clock<span class="token operator">-</span>names <span class="token operator">=</span> <span class="token string">"ipg"</span><span class="token punctuation">,</span> <span class="token string">"ahb"</span><span class="token punctuation">,</span> <span class="token string">"per"</span><span class="token punctuation">;</span>
+    assigned<span class="token operator">-</span>clocks <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token operator">&amp;</span>clks IMX6UL_CLK_USDHC1_SEL<span class="token operator">&gt;</span><span class="token punctuation">,</span> <span class="token operator">&lt;</span><span class="token operator">&amp;</span>clks IMX6UL_CLK_USDHC1<span class="token operator">&gt;</span><span class="token punctuation">;</span>
+    assigned<span class="token operator">-</span>clock<span class="token operator">-</span>parents <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token operator">&amp;</span>clks IMX6UL_CLK_PLL2_PFD2<span class="token operator">&gt;</span><span class="token punctuation">;</span>
+    assigned<span class="token operator">-</span>clock<span class="token operator">-</span>rates <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token number">0</span><span class="token operator">&gt;</span><span class="token punctuation">,</span> <span class="token operator">&lt;</span><span class="token number">132000000</span><span class="token operator">&gt;</span><span class="token punctuation">;</span>
+    bus<span class="token operator">-</span>width <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token number">4</span><span class="token operator">&gt;</span><span class="token punctuation">;</span>
+    fsl<span class="token punctuation">,</span>tuning<span class="token operator">-</span>step<span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token number">2</span><span class="token operator">&gt;</span><span class="token punctuation">;</span>
+    status <span class="token operator">=</span> <span class="token string">"disabled"</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* SD卡 */</span>
+<span class="token operator">&amp;</span>usdhc1 <span class="token punctuation">{</span>
+    pinctrl<span class="token operator">-</span>names <span class="token operator">=</span> <span class="token string">"default"</span><span class="token punctuation">,</span> <span class="token string">"state_100mhz"</span><span class="token punctuation">,</span> <span class="token string">"state_200mhz"</span><span class="token punctuation">;</span>
+    pinctrl<span class="token operator">-</span><span class="token number">0</span> <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token operator">&amp;</span>pinctrl_usdhc1<span class="token operator">&gt;</span><span class="token punctuation">;</span>
+    pinctrl<span class="token operator">-</span><span class="token number">1</span> <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token operator">&amp;</span>pinctrl_usdhc1_100mhz<span class="token operator">&gt;</span><span class="token punctuation">;</span>
+    pinctrl<span class="token operator">-</span><span class="token number">2</span> <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token operator">&amp;</span>pinctrl_usdhc1_200mhz<span class="token operator">&gt;</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 卡检测输入引脚 */</span>
+    cd<span class="token operator">-</span>gpios <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token operator">&amp;</span>gpio1 <span class="token number">19</span> GPIO_ACTIVE_LOW<span class="token operator">&gt;</span><span class="token punctuation">;</span>
+    keep<span class="token operator">-</span>power<span class="token operator">-</span>in<span class="token operator">-</span>suspend<span class="token punctuation">;</span>
+    enable<span class="token operator">-</span>sdio<span class="token operator">-</span>wakeup<span class="token punctuation">;</span>
+    vmmc<span class="token operator">-</span>supply <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token operator">&amp;</span>reg_sd1_vmmc<span class="token operator">&gt;</span><span class="token punctuation">;</span>
+    status <span class="token operator">=</span> <span class="token string">"okay"</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+reg_sd1_vmmc<span class="token operator">:</span> regulator@<span class="token number">1</span> <span class="token punctuation">{</span>
+    compatible <span class="token operator">=</span> <span class="token string">"regulator-fixed"</span><span class="token punctuation">;</span>
+    regulator<span class="token operator">-</span>name <span class="token operator">=</span> <span class="token string">"VSD_3V3"</span><span class="token punctuation">;</span>
+    regulator<span class="token operator">-</span>min<span class="token operator">-</span>microvolt <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token number">3300000</span><span class="token operator">&gt;</span><span class="token punctuation">;</span>
+    regulator<span class="token operator">-</span>max<span class="token operator">-</span>microvolt <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token number">3300000</span><span class="token operator">&gt;</span><span class="token punctuation">;</span>
+    enable<span class="token operator">-</span>active<span class="token operator">-</span>high<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+pinctrl_usdhc1<span class="token operator">:</span> usdhc1grp <span class="token punctuation">{</span>
+    fsl<span class="token punctuation">,</span>pins <span class="token operator">=</span> <span class="token operator">&lt;</span>
+        MX6UL_PAD_SD1_CMD__USDHC1_CMD           <span class="token number">0x17059</span>
+        MX6UL_PAD_SD1_CLK__USDHC1_CLK           <span class="token number">0x10071</span>
+        MX6UL_PAD_SD1_DATA0__USDHC1_DATA0       <span class="token number">0x17059</span>
+        MX6UL_PAD_SD1_DATA1__USDHC1_DATA1       <span class="token number">0x17059</span>
+        MX6UL_PAD_SD1_DATA2__USDHC1_DATA2       <span class="token number">0x17059</span>
+        MX6UL_PAD_SD1_DATA3__USDHC1_DATA3       <span class="token number">0x17059</span>
+    <span class="token operator">&gt;</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>根据compatible属性找到驱动程序：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* drivers/mmc/host/sdhci-esdhc-imx.c */</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">of_device_id</span> imx_esdhc_dt_ids<span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token punctuation">{</span> <span class="token punctuation">.</span>compatible <span class="token operator">=</span> <span class="token string">"fsl,imx6sx-usdhc"</span><span class="token punctuation">,</span> <span class="token punctuation">.</span>data <span class="token operator">=</span> <span class="token operator">&amp;</span>usdhc_imx6sx_data<span class="token punctuation">,</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token punctuation">.</span>compatible <span class="token operator">=</span> <span class="token string">"fsl,imx6sl-usdhc"</span><span class="token punctuation">,</span> <span class="token punctuation">.</span>data <span class="token operator">=</span> <span class="token operator">&amp;</span>usdhc_imx6sl_data<span class="token punctuation">,</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token punctuation">.</span>compatible <span class="token operator">=</span> <span class="token string">"fsl,imx6q-usdhc"</span><span class="token punctuation">,</span> <span class="token punctuation">.</span>data <span class="token operator">=</span> <span class="token operator">&amp;</span>usdhc_imx6q_data<span class="token punctuation">,</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token punctuation">.</span>compatible <span class="token operator">=</span> <span class="token string">"fsl,imx7d-usdhc"</span><span class="token punctuation">,</span> <span class="token punctuation">.</span>data <span class="token operator">=</span> <span class="token operator">&amp;</span>usdhc_imx7d_data<span class="token punctuation">,</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token comment">/* sentinel */</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token comment">/* 支持热插拔 */</span>
+<span class="token function">MODULE_DEVICE_TABLE</span><span class="token punctuation">(</span>of<span class="token punctuation">,</span> imx_esdhc_dt_ids<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">dev_pm_ops</span> sdhci_esdhc_pmops <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token function">SET_SYSTEM_SLEEP_PM_OPS</span><span class="token punctuation">(</span>sdhci_esdhc_suspend<span class="token punctuation">,</span> sdhci_esdhc_resume<span class="token punctuation">)</span>
+    <span class="token function">SET_RUNTIME_PM_OPS</span><span class="token punctuation">(</span>sdhci_esdhc_runtime_suspend<span class="token punctuation">,</span>
+                sdhci_esdhc_runtime_resume<span class="token punctuation">,</span> <span class="token constant">NULL</span><span class="token punctuation">)</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">platform_driver</span> sdhci_esdhc_imx_driver <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token punctuation">.</span>driver <span class="token operator">=</span> <span class="token punctuation">{</span>
+        <span class="token punctuation">.</span>name           <span class="token operator">=</span> <span class="token string">"sdhci-esdhc-imx"</span><span class="token punctuation">,</span>
+        <span class="token punctuation">.</span>of_match_table <span class="token operator">=</span> imx_esdhc_dt_ids<span class="token punctuation">,</span>
+        <span class="token punctuation">.</span>pm             <span class="token operator">=</span> <span class="token operator">&amp;</span>sdhci_esdhc_pmops<span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>id_table   <span class="token operator">=</span> imx_esdhc_devtype<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>probe      <span class="token operator">=</span> sdhci_esdhc_imx_probe<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>remove     <span class="token operator">=</span> sdhci_esdhc_imx_remove<span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token function">module_platform_driver</span><span class="token punctuation">(</span>sdhci_esdhc_imx_driver<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>usdhc控制器就是imx6ull中mmc控制器的名称，经platform总线匹配成功后，sdhci_esdhc_imx_probe将获取设备树时钟属性及寄存器的基地址，以便操作usdhc寄存器。代码不长，全贴于此，以做一观：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> <span class="token function">sdhci_esdhc_imx_probe</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">platform_device</span> <span class="token operator">*</span>pdev<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">/* 获取"fsl,imx6sx-usdhc"那一行 */</span>
+    <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">of_device_id</span> <span class="token operator">*</span>of_id <span class="token operator">=</span> <span class="token function">of_match_device</span><span class="token punctuation">(</span>imx_esdhc_dt_ids<span class="token punctuation">,</span> <span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sdhci_pltfm_host</span> <span class="token operator">*</span>pltfm_host<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sdhci_host</span> <span class="token operator">*</span>host<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> err<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">pltfm_imx_data</span> <span class="token operator">*</span>imx_data<span class="token punctuation">;</span>
+
+    <span class="token comment">/*!
+     * 1, 分配一个mmc_host, 大小为: 
+     *      sizeof(mmc_host) + sizeof(sdhci_host) + 
+     *      sizeof(sdhci_pltfm_host) + sizeof(pltfm_imx_data);
+     * 
+     *      绑定函数mmc_rescan为mmc_host工作队列的回调函数
+     * 
+     * 2, sdhci_host = mmc_host-&gt;private;
+     *      获取设备树的reg属性, irq属性, 填充到sdhci_host
+     * 
+     * 3, sdhci_pltfm_host = sdhci_host-&gt;private
+     *    pltfm_imx_data = sdhci_pltfm_host-&gt;private
+     * 
+     * host = mmc_host-&gt;private
+     */</span>
+    host <span class="token operator">=</span> <span class="token function">sdhci_pltfm_init</span><span class="token punctuation">(</span>pdev<span class="token punctuation">,</span> <span class="token operator">&amp;</span>sdhci_esdhc_imx_pdata<span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token operator">*</span>imx_data<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">IS_ERR</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token function">PTR_ERR</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* pltfm_host = host-&gt;private */</span>
+    pltfm_host <span class="token operator">=</span> <span class="token function">sdhci_priv</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token comment">/* imx_data = pltfm_host-&gt;private */</span>
+    imx_data <span class="token operator">=</span> <span class="token function">sdhci_pltfm_priv</span><span class="token punctuation">(</span>pltfm_host<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    imx_data<span class="token operator">-&gt;</span>socdata <span class="token operator">=</span> of_id <span class="token operator">?</span> of_id<span class="token operator">-&gt;</span>data <span class="token operator">:</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">esdhc_soc_data</span> <span class="token operator">*</span><span class="token punctuation">)</span>pdev<span class="token operator">-&gt;</span>id_entry<span class="token operator">-&gt;</span>driver_data<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 获取时钟 */</span>
+    imx_data<span class="token operator">-&gt;</span>clk_ipg <span class="token operator">=</span> <span class="token function">devm_clk_get</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">,</span> <span class="token string">"ipg"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">IS_ERR</span><span class="token punctuation">(</span>imx_data<span class="token operator">-&gt;</span>clk_ipg<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        err <span class="token operator">=</span> <span class="token function">PTR_ERR</span><span class="token punctuation">(</span>imx_data<span class="token operator">-&gt;</span>clk_ipg<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-goto">goto</span> free_sdhci<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    imx_data<span class="token operator">-&gt;</span>clk_ahb <span class="token operator">=</span> <span class="token function">devm_clk_get</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">,</span> <span class="token string">"ahb"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">IS_ERR</span><span class="token punctuation">(</span>imx_data<span class="token operator">-&gt;</span>clk_ahb<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        err <span class="token operator">=</span> <span class="token function">PTR_ERR</span><span class="token punctuation">(</span>imx_data<span class="token operator">-&gt;</span>clk_ahb<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-goto">goto</span> free_sdhci<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    imx_data<span class="token operator">-&gt;</span>clk_per <span class="token operator">=</span> <span class="token function">devm_clk_get</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">,</span> <span class="token string">"per"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">IS_ERR</span><span class="token punctuation">(</span>imx_data<span class="token operator">-&gt;</span>clk_per<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        err <span class="token operator">=</span> <span class="token function">PTR_ERR</span><span class="token punctuation">(</span>imx_data<span class="token operator">-&gt;</span>clk_per<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-goto">goto</span> free_sdhci<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    pltfm_host<span class="token operator">-&gt;</span>clk <span class="token operator">=</span> imx_data<span class="token operator">-&gt;</span>clk_per<span class="token punctuation">;</span>
+    pltfm_host<span class="token operator">-&gt;</span>clock <span class="token operator">=</span> <span class="token function">clk_get_rate</span><span class="token punctuation">(</span>pltfm_host<span class="token operator">-&gt;</span>clk<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">clk_prepare_enable</span><span class="token punctuation">(</span>imx_data<span class="token operator">-&gt;</span>clk_per<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">clk_prepare_enable</span><span class="token punctuation">(</span>imx_data<span class="token operator">-&gt;</span>clk_ipg<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">clk_prepare_enable</span><span class="token punctuation">(</span>imx_data<span class="token operator">-&gt;</span>clk_ahb<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    imx_data<span class="token operator">-&gt;</span>pinctrl <span class="token operator">=</span> <span class="token function">devm_pinctrl_get</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">IS_ERR</span><span class="token punctuation">(</span>imx_data<span class="token operator">-&gt;</span>pinctrl<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        err <span class="token operator">=</span> <span class="token function">PTR_ERR</span><span class="token punctuation">(</span>imx_data<span class="token operator">-&gt;</span>pinctrl<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-goto">goto</span> disable_clk<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    imx_data<span class="token operator">-&gt;</span>pins_default <span class="token operator">=</span> <span class="token function">pinctrl_lookup_state</span><span class="token punctuation">(</span>imx_data<span class="token operator">-&gt;</span>pinctrl<span class="token punctuation">,</span> PINCTRL_STATE_DEFAULT<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">IS_ERR</span><span class="token punctuation">(</span>imx_data<span class="token operator">-&gt;</span>pins_default<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token function">dev_warn</span><span class="token punctuation">(</span><span class="token function">mmc_dev</span><span class="token punctuation">(</span>host<span class="token operator">-&gt;</span>mmc<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">"could not get default state\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>of_id<span class="token punctuation">)</span>
+        err <span class="token operator">=</span> <span class="token function">sdhci_esdhc_imx_probe_dt</span><span class="token punctuation">(</span>pdev<span class="token punctuation">,</span> host<span class="token punctuation">,</span> imx_data<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-else">else</span>
+        err <span class="token operator">=</span> <span class="token function">sdhci_esdhc_imx_probe_nondt</span><span class="token punctuation">(</span>pdev<span class="token punctuation">,</span> host<span class="token punctuation">,</span> imx_data<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>err<span class="token punctuation">)</span>
+        <span class="token keyword keyword-goto">goto</span> disable_clk<span class="token punctuation">;</span>
+
+    <span class="token function">sdhci_esdhc_imx_hwinit</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/*!
+     * 1, 申请中断: 上半部sdhci_irq, 下半部sdhci_thread_irq;
+     * 2, 主动发起检测USDHC, 看看是否已经有卡插入;
+     *      若有, 调度工作队列, 执行mmc_rescan函数, 进行卡识别流程;
+     *      若无, 等待卡插入中断触发, 上半部启动下半部, 下半部调度工作队列
+     */</span>
+    err <span class="token operator">=</span> <span class="token function">sdhci_add_host</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>err<span class="token punctuation">)</span>
+        <span class="token keyword keyword-goto">goto</span> disable_clk<span class="token punctuation">;</span>
+
+    <span class="token function">pm_runtime_set_active</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">pm_runtime_set_autosuspend_delay</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">,</span> <span class="token number">50</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">pm_runtime_use_autosuspend</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">pm_suspend_ignore_children</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">pm_runtime_enable</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+disable_clk<span class="token operator">:</span>
+    <span class="token function">clk_disable_unprepare</span><span class="token punctuation">(</span>imx_data<span class="token operator">-&gt;</span>clk_per<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">clk_disable_unprepare</span><span class="token punctuation">(</span>imx_data<span class="token operator">-&gt;</span>clk_ipg<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">clk_disable_unprepare</span><span class="token punctuation">(</span>imx_data<span class="token operator">-&gt;</span>clk_ahb<span class="token punctuation">)</span><span class="token punctuation">;</span>
+free_sdhci<span class="token operator">:</span>
+    <span class="token function">sdhci_pltfm_free</span><span class="token punctuation">(</span>pdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span> err<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p>总结整个流程如下：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token function">sdhci_esdhc_imx_probe</span><span class="token punctuation">(</span>pdev<span class="token punctuation">)</span>
+    <span class="token operator">--</span><span class="token operator">-&gt;</span> host <span class="token operator">=</span> <span class="token function">sdhci_pltfm_init</span><span class="token punctuation">(</span>pdev<span class="token punctuation">,</span> <span class="token operator">&amp;</span>sdhci_esdhc_imx_pdata<span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token operator">*</span>imx_data<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token operator">--</span><span class="token operator">-&gt;</span> host <span class="token operator">=</span> <span class="token function">sdhci_alloc_host</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">sdhci_pltfm_host</span><span class="token punctuation">)</span> <span class="token operator">+</span> priv_size<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token operator">--</span><span class="token operator">-&gt;</span> mmc <span class="token operator">=</span> <span class="token function">mmc_alloc_host</span><span class="token punctuation">(</span><span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">sdhci_host</span><span class="token punctuation">)</span> <span class="token operator">+</span> priv_size<span class="token punctuation">,</span> dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token operator">--</span><span class="token operator">-&gt;</span> host <span class="token operator">=</span> <span class="token function">kzalloc</span><span class="token punctuation">(</span><span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_host</span><span class="token punctuation">)</span> <span class="token operator">+</span> extra<span class="token punctuation">,</span> GFP_KERNEL<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">INIT_DELAYED_WORK</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>host<span class="token operator">-&gt;</span>detect<span class="token punctuation">,</span> mmc_rescan<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token operator">--</span><span class="token operator">-&gt;</span> err <span class="token operator">=</span> <span class="token function">sdhci_add_host</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">__sdhci_add_host</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token operator">--</span><span class="token operator">-&gt;</span> ret <span class="token operator">=</span> <span class="token function">request_threaded_irq</span><span class="token punctuation">(</span>host<span class="token operator">-&gt;</span>irq<span class="token punctuation">,</span> sdhci_irq<span class="token punctuation">,</span> sdhci_thread_irq<span class="token punctuation">,</span> IRQF_SHARED<span class="token punctuation">,</span> <span class="token function">mmc_hostname</span><span class="token punctuation">(</span>mmc<span class="token punctuation">)</span><span class="token punctuation">,</span> host<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token operator">--</span><span class="token operator">-&gt;</span> ret <span class="token operator">=</span> <span class="token function">mmc_add_host</span><span class="token punctuation">(</span>mmc<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">mmc_start_host</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                    <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">_mmc_detect_change</span><span class="token punctuation">(</span>host<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> false<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                        <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">mmc_schedule_delayed_work</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>host<span class="token operator">-&gt;</span>detect<span class="token punctuation">,</span> delay<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>展开下半部中断sdhci_thread_irq：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-static">static</span> <span class="token class-name">irqreturn_t</span> <span class="token function">sdhci_thread_irq</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> irq<span class="token punctuation">,</span> <span class="token keyword keyword-void">void</span> <span class="token operator">*</span>dev_id<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sdhci_host</span> <span class="token operator">*</span>host <span class="token operator">=</span> dev_id<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span> flags<span class="token punctuation">;</span>
+    u32 isr<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 值由上半部更改 */</span>
+    isr <span class="token operator">=</span> host<span class="token operator">-&gt;</span>thread_isr<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 有卡插入或移除 */</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>isr <span class="token operator">&amp;</span> <span class="token punctuation">(</span>SDHCI_INT_CARD_INSERT <span class="token operator">|</span> SDHCI_INT_CARD_REMOVE<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_host</span> <span class="token operator">*</span>mmc <span class="token operator">=</span> host<span class="token operator">-&gt;</span>mmc<span class="token punctuation">;</span>
+
+        mmc<span class="token operator">-&gt;</span>ops<span class="token operator">-&gt;</span><span class="token function">card_event</span><span class="token punctuation">(</span>mmc<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token comment">/* 最终调用_mmc_detect_change ===&gt; mmc_schedule_delayed_work */</span>
+        <span class="token function">mmc_detect_change</span><span class="token punctuation">(</span>mmc<span class="token punctuation">,</span> <span class="token function">msecs_to_jiffies</span><span class="token punctuation">(</span><span class="token number">200</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token keyword keyword-return">return</span> isr <span class="token operator">?</span> IRQ_HANDLED <span class="token operator">:</span> IRQ_NONE<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p>即，注册新host时，经过层层调用执行到：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token function">mmc_schedule_delayed_work</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>host<span class="token operator">-&gt;</span>detect<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>下半部中断时, 最终也调用：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token function">mmc_schedule_delayed_work</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>host<span class="token operator">-&gt;</span>detect<span class="token punctuation">,</span> <span class="token function">msecs_to_jiffies</span><span class="token punctuation">(</span><span class="token number">200</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>前者用于host初始化时的卡插入检测（可能初始化之前卡已存在），后者为卡插拔时的输入中断，用于热插拔机制实现。卡检测被置于工作队列host-&gt;detect中，相当于下半部中断的下半部，在mmc_alloc_host中添加有工作队列处理函数mmc_rescan。原型如下：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-void">void</span> <span class="token function">mmc_rescan</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">work_struct</span> <span class="token operator">*</span>work<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_host</span> <span class="token operator">*</span>host <span class="token operator">=</span> <span class="token function">container_of</span><span class="token punctuation">(</span>work<span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_host</span><span class="token punctuation">,</span> detect<span class="token punctuation">.</span>work<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> i<span class="token punctuation">;</span>
+
+    <span class="token comment">/*!
+     * If there is a non-removable card registered, only scan once;
+     * 要求设备树含有"non-removable"属性, 表示设备不能热插拔, 
+     * emmc需配置此属性; sd卡则无
+     * 对于emmc, 若已经scan过, 第二次直接return
+     */</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token function">mmc_card_is_removable</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span> <span class="token operator">&amp;&amp;</span> host<span class="token operator">-&gt;</span>rescan_entered<span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span><span class="token punctuation">;</span>
+
+    host<span class="token operator">-&gt;</span>rescan_entered <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/*!
+     * 如果是热插拔(可移动)的卡, 可检测卡是否还存在
+     * 只有当卡检测成功后, 才能通过mmc_attach_bus(host, &amp;mmc_sd_ops)绑定bus_ops 
+     */</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>host<span class="token operator">-&gt;</span>bus_ops <span class="token operator">&amp;&amp;</span> <span class="token operator">!</span>host<span class="token operator">-&gt;</span>bus_dead <span class="token operator">&amp;&amp;</span> <span class="token function">mmc_card_is_removable</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        host<span class="token operator">-&gt;</span>bus_ops<span class="token operator">-&gt;</span><span class="token function">detect</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    host<span class="token operator">-&gt;</span>detect_change <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* 设备可热插拔 &amp;&amp; 检测不到卡CD电平, 检测失败(当前无卡插入), 直接退出 */</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token punctuation">(</span>host<span class="token operator">-&gt;</span>caps <span class="token operator">&amp;</span> MMC_CAP_NONREMOVABLE<span class="token punctuation">)</span> <span class="token operator">&amp;&amp;</span> 
+        host<span class="token operator">-&gt;</span>ops<span class="token operator">-&gt;</span>get_cd <span class="token operator">&amp;&amp;</span> host<span class="token operator">-&gt;</span>ops<span class="token operator">-&gt;</span><span class="token function">get_cd</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+        <span class="token keyword keyword-goto">goto</span> out<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span>i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> <span class="token function">ARRAY_SIZE</span><span class="token punctuation">(</span>freqs<span class="token punctuation">)</span><span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token function">mmc_rescan_try_freq</span><span class="token punctuation">(</span>host<span class="token punctuation">,</span> <span class="token function">max</span><span class="token punctuation">(</span>freqs<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">,</span> host<span class="token operator">-&gt;</span>f_min<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+            <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>freqs<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">&lt;=</span> host<span class="token operator">-&gt;</span>f_min<span class="token punctuation">)</span>
+            <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token function">mmc_release_host</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+ out<span class="token operator">:</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>host<span class="token operator">-&gt;</span>caps <span class="token operator">&amp;</span> MMC_CAP_NEEDS_POLL<span class="token punctuation">)</span>
+        <span class="token function">mmc_schedule_delayed_work</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>host<span class="token operator">-&gt;</span>detect<span class="token punctuation">,</span> HZ<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p>关键在于mmc_rescan_try_freq：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> <span class="token function">mmc_rescan_try_freq</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_host</span> <span class="token operator">*</span>host<span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> freq<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token function">mmc_hw_reset_for_init</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* SD卡, 发送CMD52 */</span>
+    <span class="token function">sdio_reset</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 复位(CMD0), 进入空闲模式 */</span>
+    <span class="token function">mmc_go_idle</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token comment">/* 发送CMD8, 检查响应帧返回的pattern字段是否为0xaa; 即电压是否支持 */</span>
+    <span class="token function">mmc_send_if_cond</span><span class="token punctuation">(</span>host<span class="token punctuation">,</span> host<span class="token operator">-&gt;</span>ocr_avail<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* sdio */</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token function">mmc_attach_sdio</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* sd */</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token function">mmc_attach_sd</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* mmc */</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token function">mmc_attach_mmc</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+    <span class="token function">mmc_power_off</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span> <span class="token operator">-</span>EIO<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p>卡检测最终将调用attach以分辨是何种类型的卡，对于sd卡，mmc_attach_sd(host)成立，sd卡检测检测成功。<br>
+显然，卡检测由host发起，主要由两个途径：</p>
+<ul>
+<li>1）host注册，直接调用工作队列检测函数，若当前无卡插入，直接返回；若已有卡, 直接调用mmc_rescan_try_freq；</li>
+<li>2）host申请检测中断，在卡插拔时，触发中断，延时调用工作队列检测函数，其余步骤同上。</li>
+</ul>
+<p>卡检测时会调用 host-&gt;ops-&gt;get_cd函数，其实就是一个手动读取gpio值的函数（gpio_get_value），用于主动判断是否有卡插入（卡CD检测引脚）。ops在sdhci_add_host时被赋值，其真身为sdhci_ops：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-static">static</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_host_ops</span> sdhci_ops <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token punctuation">.</span>request                        <span class="token operator">=</span> sdhci_request<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>post_req                       <span class="token operator">=</span> sdhci_post_req<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>pre_req                        <span class="token operator">=</span> sdhci_pre_req<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>set_ios                        <span class="token operator">=</span> sdhci_set_ios<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>get_cd                         <span class="token operator">=</span> sdhci_get_cd<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>get_ro                         <span class="token operator">=</span> sdhci_get_ro<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>hw_reset                       <span class="token operator">=</span> sdhci_hw_reset<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>enable_sdio_irq                <span class="token operator">=</span> sdhci_enable_sdio_irq<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>start_signal_voltage_switch    <span class="token operator">=</span> sdhci_start_signal_voltage_switch<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>prepare_hs400_tuning           <span class="token operator">=</span> sdhci_prepare_hs400_tuning<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>execute_tuning                 <span class="token operator">=</span> sdhci_execute_tuning<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>select_drive_strength          <span class="token operator">=</span> sdhci_select_drive_strength<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>card_event                     <span class="token operator">=</span> sdhci_card_event<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>card_busy                      <span class="token operator">=</span> sdhci_card_busy<span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><h5 id="24-mmc_card">2.4. mmc_card </h5>
+<p>mmc_rescan_try_freq函数是卡进入识别模式后的一系列处理过程，先后调用函数mmc_go_idle、mmc_send_if_cond和mmc_attach_sd。前两个函数显然对应命令索引CMD0（使卡进入空闲idle模式）和CMD8（查询卡是否支持某一个供电电压）；其实还有更多类似的函数：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code>CMD0<span class="token operator">:</span>   
+    <span class="token keyword keyword-int">int</span> <span class="token function">mmc_go_idle</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_host</span> <span class="token operator">*</span>host<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+CMD8<span class="token operator">:</span>   
+    <span class="token keyword keyword-int">int</span> <span class="token function">mmc_send_if_cond</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_host</span> <span class="token operator">*</span>host<span class="token punctuation">,</span> u32 ocr<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+CMD1<span class="token operator">:</span>   
+    <span class="token keyword keyword-int">int</span> <span class="token function">mmc_send_op_cond</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_host</span> <span class="token operator">*</span>host<span class="token punctuation">,</span> u32 ocr<span class="token punctuation">,</span> u32 <span class="token operator">*</span>rocr<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+CMD2<span class="token operator">:</span>   
+    <span class="token keyword keyword-int">int</span> <span class="token function">mmc_all_send_cid</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_host</span> <span class="token operator">*</span>host<span class="token punctuation">,</span> u32 <span class="token operator">*</span>cid<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+CMD3<span class="token operator">:</span>   
+    <span class="token keyword keyword-int">int</span> <span class="token function">mmc_set_relative_addr</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_card</span> <span class="token operator">*</span>card<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+CMD9<span class="token operator">:</span>   
+    <span class="token keyword keyword-int">int</span> <span class="token function">mmc_send_csd</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_card</span> <span class="token operator">*</span>card<span class="token punctuation">,</span> u32 <span class="token operator">*</span>csd<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+CMD7<span class="token operator">:</span>   
+    <span class="token keyword keyword-int">int</span> <span class="token function">mmc_select_card</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_card</span> <span class="token operator">*</span>card<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">_mmc_select_card</span><span class="token punctuation">(</span>card<span class="token operator">-&gt;</span>host<span class="token punctuation">,</span> card<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+CMD7<span class="token operator">:</span>   
+    <span class="token keyword keyword-int">int</span> <span class="token function">mmc_deselect_cards</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_host</span> <span class="token operator">*</span>host<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">_mmc_select_card</span><span class="token punctuation">(</span>card<span class="token operator">-&gt;</span>host<span class="token punctuation">,</span> <span class="token constant">NULL</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+CMD6<span class="token operator">:</span>   
+    <span class="token keyword keyword-int">int</span> <span class="token function">mmc_switch</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_card</span> <span class="token operator">*</span>card<span class="token punctuation">,</span> u8 set<span class="token punctuation">,</span> u8 index<span class="token punctuation">,</span> u8 value<span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> timeout_ms<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                                
+CMD10<span class="token operator">:</span>  
+    <span class="token keyword keyword-int">int</span> <span class="token function">mmc_send_cid</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_host</span> <span class="token operator">*</span>host<span class="token punctuation">,</span> u32 <span class="token operator">*</span>cid<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>卡检测及初始化流程：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* 发送CMD0, 使卡进入空闲状态 */</span>
+<span class="token function">mmc_go_idle</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">/* 发送CMD8, 检查pattern是否为0xaa; 即电压是否支持 */</span>
+<span class="token function">mmc_send_if_cond</span><span class="token punctuation">(</span>host<span class="token punctuation">,</span> host<span class="token operator">-&gt;</span>ocr_avail<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token function">mmc_attach_sd</span><span class="token punctuation">(</span>host<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token comment">/* ACMD41, 获取卡ocr寄存器内容(供电电压, 上电状态等) */</span>
+    <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">mmc_send_app_op_cond</span><span class="token punctuation">(</span>host<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token operator">&amp;</span>ocr<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token comment">/* host-&gt;bus_ops = &amp;mmc_sd_ops */</span>
+    <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">mmc_attach_bus</span><span class="token punctuation">(</span>host<span class="token punctuation">,</span> <span class="token operator">&amp;</span>mmc_sd_ops<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token comment">/* 设置为该电压供电 */</span>
+    <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">mmc_select_voltage</span><span class="token punctuation">(</span>host<span class="token punctuation">,</span> ocr<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token comment">/* 剩余操作, cid, rca, csd, ... */</span>
+    <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">mmc_sd_init_card</span><span class="token punctuation">(</span>host<span class="token punctuation">,</span> rocr<span class="token punctuation">,</span> <span class="token constant">NULL</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token comment">/* device_add(&amp;card-&gt;dev), 将card设备注册到mmc总线, 与mmc_driver匹配 */</span>
+    <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">mmc_add_card</span><span class="token punctuation">(</span>host<span class="token operator">-&gt;</span>card<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token comment">/* card-&gt;dev与mmc_driver匹配 */</span>
+        <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">mmc_bus_match</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>card<span class="token operator">-&gt;</span>dev<span class="token punctuation">,</span> drv<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">mmc_bus_probe</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>card<span class="token operator">-&gt;</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token comment">/* mmc_driver-&gt;probe */</span>
+            <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">mmc_blk_probe</span><span class="token punctuation">(</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token comment">/* md: struct mmc_blk_data, 驱动私有变量, 内含gendisk */</span>
+                <span class="token operator">--</span><span class="token operator">-&gt;</span> md <span class="token operator">=</span> <span class="token function">mmc_blk_alloc</span><span class="token punctuation">(</span>card<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token comment">/* 注册为磁盘 */</span>
+                <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">mmc_add_disk</span><span class="token punctuation">(</span>md<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token comment">/* 以及磁盘分区 */</span>
+                <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">mmc_add_disk</span><span class="token punctuation">(</span>part_md<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                    <span class="token comment">/* 注册gendisk */</span>
+                    <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">add_disk</span><span class="token punctuation">(</span>md<span class="token operator">-&gt;</span>disk<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>即，先完成卡的初始化流程，最终进入mmc_blk_probe。之前在此处已注册块设备，但尚未添加gendisk及I/O请求回调函数，将在probe中继续完成，将SD卡视为一个gendisk。<br>
+代码中的card变量是一个mmc_card结构体，用来表示一个mmc设备。即：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code>mmc总线<span class="token operator">:</span>    mmc_bus_type；
+mmc控制器<span class="token operator">:</span>  <span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_host</span>；
+mmc设备<span class="token operator">:</span>    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_card</span>；
+mmc驱动：   <span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_driver</span> <span class="token operator">--</span><span class="token operator">-&gt;</span> 实例为mmc_driver静态变量。
+</code></pre><p>看一下mmc_card：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_card</span> <span class="token punctuation">{</span>
+    <span class="token comment">/* the host this device belongs to */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_host</span> <span class="token operator">*</span>host<span class="token punctuation">;</span>
+    <span class="token comment">/* the device */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">device</span>   dev<span class="token punctuation">;</span>
+    <span class="token comment">/* the current OCR setting */</span>
+    u32             ocr<span class="token punctuation">;</span>
+    <span class="token comment">/* relative card address of device */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span>    rca<span class="token punctuation">;</span>
+    <span class="token comment">/* card type */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span>    type<span class="token punctuation">;</span>
+
+    <span class="token comment">/* (our) card state */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> state<span class="token punctuation">;</span>
+    <span class="token comment">/* card quirks */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> quirks<span class="token punctuation">;</span>
+
+    <span class="token comment">/* erase size in sectors */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> erase_size<span class="token punctuation">;</span>
+    <span class="token comment">/* if erase unit is power 2 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> erase_shift<span class="token punctuation">;</span>
+    <span class="token comment">/* in sectors */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> pref_erase<span class="token punctuation">;</span>
+    <span class="token comment">/* don't cross erase-group boundaries */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> eg_boundary<span class="token punctuation">;</span>
+    <span class="token comment">/* value of erased bytes */</span>
+    u8          erased_byte<span class="token punctuation">;</span>
+
+    <span class="token comment">/* raw card CID */</span>
+    u32         raw_cid<span class="token punctuation">[</span><span class="token number">4</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token comment">/* raw card CSD */</span>
+    u32         raw_csd<span class="token punctuation">[</span><span class="token number">4</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token comment">/* raw card SCR */</span>
+    u32         raw_scr<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token comment">/* card identification */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_cid</span> cid<span class="token punctuation">;</span>
+    <span class="token comment">/* card specific */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_csd</span> csd<span class="token punctuation">;</span>
+    <span class="token comment">/* mmc v4 extended card specific */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_ext_csd</span> ext_csd<span class="token punctuation">;</span>
+    <span class="token comment">/* extra SD information */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sd_scr</span> scr<span class="token punctuation">;</span>
+    <span class="token comment">/* yet more SD information */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sd_ssr</span> ssr<span class="token punctuation">;</span>
+    <span class="token comment">/* switch (CMD6) caps */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sd_switch_caps</span> sw_caps<span class="token punctuation">;</span>
+
+    <span class="token comment">/* number of SDIO functions */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> sdio_funcs<span class="token punctuation">;</span>
+    <span class="token comment">/* common card info */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sdio_cccr</span> cccr<span class="token punctuation">;</span>
+    <span class="token comment">/* common tuple info */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sdio_cis</span> cis<span class="token punctuation">;</span>
+    <span class="token comment">/* SDIO functions (devices) */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sdio_func</span> <span class="token operator">*</span>sdio_func<span class="token punctuation">[</span>SDIO_MAX_FUNCS<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token comment">/* SDIO function when only one IRQ active */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sdio_func</span> <span class="token operator">*</span>sdio_single_irq<span class="token punctuation">;</span>
+    <span class="token comment">/* number of info strings */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> num_info<span class="token punctuation">;</span>
+    <span class="token comment">/* info strings */</span>
+    <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token operator">*</span>info<span class="token punctuation">;</span>
+    <span class="token comment">/* unknown common tuples */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sdio_func_tuple</span> <span class="token operator">*</span>tuples<span class="token punctuation">;</span>
+
+    <span class="token comment">/* Bus Speed Mode set for the card */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> sd_bus_speed<span class="token punctuation">;</span>
+    <span class="token comment">/* supported device type by both host and card */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> mmc_avail_type<span class="token punctuation">;</span>
+    <span class="token comment">/* for UHS-I, HS200 or HS400 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> drive_strength<span class="token punctuation">;</span>
+
+    <span class="token comment">/* physical partitions */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">dentry</span> <span class="token operator">*</span>debugfs_root<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_part</span> part<span class="token punctuation">[</span>MMC_NUM_PHY_PARTITION<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> nr_parts<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>对于type成员：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* MMC card */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_TYPE_MMC</span>                    <span class="token expression"><span class="token number">0</span></span></span>
+<span class="token comment">/* SD card */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_TYPE_SD</span>                     <span class="token expression"><span class="token number">1</span></span></span>
+<span class="token comment">/* SDIO card */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_TYPE_SDIO</span>                   <span class="token expression"><span class="token number">2</span></span></span>
+<span class="token comment">/* SD combo (IO+mem) card */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_TYPE_SD_COMBO</span>               <span class="token expression"><span class="token number">3</span></span></span>
+</code></pre><p>对于state成员：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* present in sysfs */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_STATE_PRESENT</span>               <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* card is read-only */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_STATE_READONLY</span>              <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token number">1</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* card uses block-addressing */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_STATE_BLOCKADDR</span>             <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token number">2</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* card is SDXC */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_CARD_SDXC</span>                   <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token number">3</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* card has been removed */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_CARD_REMOVED</span>                <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token number">4</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* card is doing BKOPS */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_STATE_DOING_BKOPS</span>           <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token number">5</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* card is suspended */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_STATE_SUSPENDED</span>             <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token number">6</span><span class="token punctuation">)</span></span></span>
+</code></pre><p>对于quirks成员：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* allow SDIO FN0 writes outside of the VS CCCR range */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_QUIRK_LENIENT_FN0</span>           <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* use func-&gt;cur_blksize */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_QUIRK_BLKSZ_FOR_BYTE_MODE</span>   <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token number">1</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* non-standard SDIO card attached */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_QUIRK_NONSTD_SDIO</span>           <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token number">2</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* clock gating the sdio bus will make card fail */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_QUIRK_BROKEN_CLK_GATING</span>     <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token number">3</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* SDIO card has nonstd function interfaces */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_QUIRK_NONSTD_FUNC_IF</span>        <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token number">4</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* disconnect CD/DAT[3] resistor */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_QUIRK_DISABLE_CD</span>            <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token number">5</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* iNAND devices have broken CMD38 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_QUIRK_INAND_CMD38</span>           <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token number">6</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* Avoid CMD23 for regular multiblock */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_QUIRK_BLK_NO_CMD23</span>          <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token number">7</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* Avoid sending 512 bytes in */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_QUIRK_BROKEN_BYTE_MODE_512</span>  <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token number">8</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* Data read time &gt; CSD says */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_QUIRK_LONG_READ_TIME</span>        <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token number">9</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* Skip secure for erase/trim */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_QUIRK_SEC_ERASE_TRIM_BROKEN</span> <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token number">10</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* Polling SDIO_CCCR_INTx could create a fake interrupt */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">MMC_QUIRK_BROKEN_IRQ_POLLING</span>    <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">&lt;&lt;</span> <span class="token number">11</span><span class="token punctuation">)</span></span></span>
+</code></pre><p>回到mmc_add_card函数，当mmc_card与mmc_driver匹配成功后，调用mmc_blk_probe，继而往下调用mmc_blk_alloc(card)：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token function">mmc_blk_alloc</span><span class="token punctuation">(</span>card<span class="token punctuation">)</span> 
+    <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">mmc_blk_alloc_req</span><span class="token punctuation">(</span>card<span class="token punctuation">,</span> <span class="token operator">&amp;</span>card<span class="token operator">-&gt;</span>dev<span class="token punctuation">,</span> size<span class="token punctuation">,</span> false<span class="token punctuation">,</span> <span class="token constant">NULL</span><span class="token punctuation">,</span> MMC_BLK_DATA_AREA_MAIN<span class="token punctuation">)</span>
+</code></pre><p>不妨看一下mmc_blk_alloc_req函数的内容：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-static">static</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_blk_data</span> <span class="token operator">*</span><span class="token function">mmc_blk_alloc_req</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_card</span> <span class="token operator">*</span>card<span class="token punctuation">,</span> 
+                        <span class="token keyword keyword-struct">struct</span> <span class="token class-name">device</span> <span class="token operator">*</span>parent<span class="token punctuation">,</span> <span class="token class-name">sector_t</span> size<span class="token punctuation">,</span> bool default_ro<span class="token punctuation">,</span> 
+                        <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>subname<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> area_type<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_blk_data</span> <span class="token operator">*</span>md<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    md <span class="token operator">=</span> <span class="token function">kzalloc</span><span class="token punctuation">(</span><span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_blk_data</span><span class="token punctuation">)</span><span class="token punctuation">,</span> GFP_KERNEL<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* 分配一个gendisk */</span>
+    md<span class="token operator">-&gt;</span>disk <span class="token operator">=</span> <span class="token function">alloc_disk</span><span class="token punctuation">(</span>perdev_minors<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* md-&gt;queue-&gt;queue = blk_init_queue(mmc_request_fn, &amp;md-&gt;lock); */</span>
+    ret <span class="token operator">=</span> <span class="token function">mmc_init_queue</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>md<span class="token operator">-&gt;</span>queue<span class="token punctuation">,</span> card<span class="token punctuation">,</span> <span class="token operator">&amp;</span>md<span class="token operator">-&gt;</span>lock<span class="token punctuation">,</span> subname<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    md<span class="token operator">-&gt;</span>queue<span class="token punctuation">.</span>issue_fn <span class="token operator">=</span> mmc_blk_issue_rq<span class="token punctuation">;</span>
+    md<span class="token operator">-&gt;</span>queue<span class="token punctuation">.</span>data <span class="token operator">=</span> md<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 初始化gendisk: 主次设备号 */</span>
+    md<span class="token operator">-&gt;</span>disk<span class="token operator">-&gt;</span>major <span class="token operator">=</span> MMC_BLOCK_MAJOR<span class="token punctuation">;</span>
+    md<span class="token operator">-&gt;</span>disk<span class="token operator">-&gt;</span>first_minor <span class="token operator">=</span> devidx <span class="token operator">*</span> perdev_minors<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 块设备操作函数: struct block_device_operations mmc_bdops */</span>
+    md<span class="token operator">-&gt;</span>disk<span class="token operator">-&gt;</span>fops <span class="token operator">=</span> <span class="token operator">&amp;</span>mmc_bdops<span class="token punctuation">;</span>
+    md<span class="token operator">-&gt;</span>disk<span class="token operator">-&gt;</span>private_data <span class="token operator">=</span> md<span class="token punctuation">;</span>
+    md<span class="token operator">-&gt;</span>disk<span class="token operator">-&gt;</span>queue <span class="token operator">=</span> md<span class="token operator">-&gt;</span>queue<span class="token punctuation">.</span>queue<span class="token punctuation">;</span>
+    md<span class="token operator">-&gt;</span>disk<span class="token operator">-&gt;</span>driverfs_dev <span class="token operator">=</span> parent<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* 设置容量 */</span>
+    <span class="token function">set_capacity</span><span class="token punctuation">(</span>md<span class="token operator">-&gt;</span>disk<span class="token punctuation">,</span> size<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+<span class="token punctuation">}</span>
+</code></pre><p>这里不但构建了gendisk，也分配并初始化了一个请求队列request_queue，并保存到私有资源mmc_blk_data中；由于mmc_init_queue函数本身使用的是blk_init_queue，即mmc也是采用默认的制造请求函数——电梯算法（blk_queue_bio）的。<br>
+展开看mmc_init_queue：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-int">int</span> <span class="token function">mmc_init_queue</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_queue</span> <span class="token operator">*</span>mq<span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">mmc_card</span> <span class="token operator">*</span>card<span class="token punctuation">,</span> 
+                            <span class="token class-name">spinlock_t</span> <span class="token operator">*</span>lock<span class="token punctuation">,</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>subname<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* 保存mmc_card到mmc_queue */</span>
+    mq<span class="token operator">-&gt;</span>card <span class="token operator">=</span> card<span class="token punctuation">;</span>
+    <span class="token comment">/* 分配并初始化一个request_queue结构体, 并设置请求处理回调函数 */</span>
+    mq<span class="token operator">-&gt;</span>queue <span class="token operator">=</span> <span class="token function">blk_init_queue</span><span class="token punctuation">(</span>mmc_request_fn<span class="token punctuation">,</span> lock<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token function">sema_init</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>mq<span class="token operator">-&gt;</span>thread_sem<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 单独创建一个内核线程来处理mmc的IO请求 */</span>
+    mq<span class="token operator">-&gt;</span>thread <span class="token operator">=</span> <span class="token function">kthread_run</span><span class="token punctuation">(</span>mmc_queue_thread<span class="token punctuation">,</span> mq<span class="token punctuation">,</span> <span class="token string">"mmcqd/%d%s"</span><span class="token punctuation">,</span>
+                               host<span class="token operator">-&gt;</span>index<span class="token punctuation">,</span> subname <span class="token operator">?</span> subname <span class="token operator">:</span> <span class="token string">""</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+<span class="token punctuation">}</span>
+</code></pre><p>这里的mmc_request_fn为请求回调函数，当应用层有I/O请求时，将调用此函数处理（内存 &lt;---&gt; SD卡）；函数中将唤醒mmc_queue_thread线程，由线程代替后续工作。</p>
+
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>

@@ -1,0 +1,841 @@
+<!DOCTYPE html><html><head>
+      <title>09_Linux固件配置</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:////home/heavenfox/.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.8.22/crossnote/dependencies/katex/katex.min.css">
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script>
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<h1 align="center">第9章 Linux固件配置</h1>
+<p align="center">作者：杨雨俊（Night-Rain.Yang）</p>
+<hr>
+<p><strong><a href="00_%E7%9B%AE%E5%BD%95.html"># 点击此处回到上层目录</a></strong></p>
+<hr>
+<p><strong>目录</strong></p>
+<ul>
+<li><a href="#1-%E5%9B%BA%E4%BB%B6%E7%BB%93%E6%9E%84">1. 固件结构</a>
+<ul>
+<li><a href="#11-am4378">1.1. am4378</a></li>
+<li><a href="#12-zynq7010">1.2. zynq7010</a></li>
+<li><a href="#13-rk3588s">1.3. rk3588s</a></li>
+</ul>
+</li>
+<li><a href="#2-kconfig">2. Kconfig</a></li>
+<li><a href="#3-%E9%95%9C%E5%83%8F%E5%88%B6%E4%BD%9C">3. 镜像制作</a>
+<ul>
+<li><a href="#31-rootfs">3.1. rootfs</a></li>
+<li><a href="#32-kernel">3.2. kernel</a></li>
+<li><a href="#33-dtb">3.3. dtb</a></li>
+<li><a href="#34-uboot">3.4. uboot</a></li>
+<li><a href="#35-%E5%85%B6%E4%BB%96">3.5. 其他</a>
+<ul>
+<li><a href="#351-petalinux">3.5.1. PetaLinux</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#4-%E7%B3%BB%E7%BB%9F%E7%83%A7%E5%BD%95%E4%B8%8E%E5%90%AF%E5%8A%A8">4. 系统烧录与启动</a>
+<ul>
+<li><a href="#41-sd%E5%90%AF%E5%8A%A8%E5%8D%A1%E5%88%B6%E4%BD%9C">4.1. SD启动卡制作</a></li>
+<li><a href="#42-uboot%E5%90%AF%E5%8A%A8">4.2. uboot启动</a></li>
+<li><a href="#43-%E9%95%9C%E5%83%8F%E6%9B%B4%E6%96%B0flash">4.3. 镜像更新：flash</a></li>
+<li><a href="#44-%E9%95%9C%E5%83%8F%E6%9B%B4%E6%96%B0mmc">4.4. 镜像更新：mmc</a></li>
+</ul>
+</li>
+</ul>
+<hr>
+<p>从本章开始，我们进入到Linux的研究和应用阶段，事先在此声明，全文内所引用的Linux内核，如无特殊说明，默认版本均为4.1.15，现在大多数功能出现在4.2之后，或4.1之前的，可能存在函数名称、使用上的差异，而与本文所引用的代码产生矛盾。如要保证引用代码与内核源码一致，请使用Linux4.1.15。部分代码可能引用其他版本的源码，文中会做特别标注。<br>
+本文关于Linux源码的研究不针对任何任何芯片和单板，如要对某一芯片（寄存器地址、电气特性等）做进一步了解，请移步该芯片数据手册；如要对某一型号单板（外设资源、引脚分布等）有专门应用场合，需联系板厂提供硬件资料。</p>
+<hr>
+<h4 id="1-固件结构">1. 固件结构 </h4>
+<h5 id="11-am4378">1.1. am4378 </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<h5 id="12-zynq7010">1.2. zynq7010 </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<h5 id="13-rk3588s">1.3. rk3588s </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<hr>
+<h4 id="2-kconfig">2. Kconfig </h4>
+<p>buildroot、uboot、linux，乃至rt-thread都可以通过menuconfig进行配置，但我们之前并未细细追究，只是配置完后编译镜像就草草了事，却不曾关注最终配置的是什么，对我们的代码又有什么妙用。<br>
+menuconfig只是一个界面，它各个菜单和选项都来自于本章的主角——Kconfig。<br>
+先来个示例开开眼（“#”表示注释）：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>mainmenu <span class="token string">"U-Boot <span class="token variable">$UBOOTVERSION</span> Configuration"</span>
+
+config UBOOTVERSION
+    string
+    option <span class="token assign-left variable">env</span><span class="token operator">=</span><span class="token string">"UBOOTVERSION"</span>
+
+<span class="token comment"># Allow defaults in arch-specific code to override any given here</span>
+<span class="token builtin class-name">source</span> <span class="token string">"arch/Kconfig"</span>
+
+menu <span class="token string">"General setup"</span>
+
+config LOCALVERSION
+    string <span class="token string">"Local version - append to U-Boot release"</span>
+    <span class="token builtin class-name">help</span>
+      Append an extra string to the end of your U-Boot version.
+
+config LOCALVERSION_AUTO
+    bool <span class="token string">"Automatically append version information to the version string"</span>
+    default y
+    <span class="token builtin class-name">help</span>
+      This will try to automatically determine <span class="token keyword keyword-if">if</span> the current tree is a
+      release tree by looking <span class="token keyword keyword-for">for</span> Git tags that belong to the current
+      <span class="token function">top</span> of tree revision.
+
+config SYS_MALLOC_F
+    bool <span class="token string">"Enable malloc() pool before relocation"</span>
+    default y <span class="token keyword keyword-if">if</span> DM
+    <span class="token builtin class-name">help</span>
+      Before relocation, memory is very limited on mf needed.
+
+config SYS_MALLOC_F_LEN
+    hex <span class="token string">"Size of malloc() pool before relocation"</span>
+    depends on SYS_MALLOC_F
+    default 0x400
+    <span class="token builtin class-name">help</span>
+      Before relocation, memory is very limited on many platforms. 
+
+menuconfig EXPERT
+    bool <span class="token string">"Configure standard U-Boot features (expert users)"</span>
+    default y
+    <span class="token builtin class-name">help</span>
+      This option allows certain base U-Boot options and settings
+      to be disabled or tweaked. 
+
+<span class="token keyword keyword-if">if</span> EXPERT
+    config SYS_MALLOC_CLEAR_ON_INIT
+    bool <span class="token string">"Init with zeros the memory reserved for malloc (slow)"</span>
+    default y
+    <span class="token builtin class-name">help</span>
+      This setting is enabled by default.
+endif
+endmenu    <span class="token comment"># General setup</span>
+
+menu <span class="token string">"Boot images"</span>
+
+config SUPPORT_SPL
+    bool
+
+config SPL
+    bool
+    depends on SUPPORT_SPL
+    prompt <span class="token string">"Enable SPL"</span>
+    <span class="token builtin class-name">help</span>
+      If you want to build SPL as well as the normal image, say Y.
+
+menu <span class="token string">"SPL Media Loading Support"</span>
+    depends on SPL
+
+<span class="token builtin class-name">source</span> <span class="token string">"common/spl/Kconfig"</span>
+
+endmenu
+
+config SPL_DFU_SUPPORT
+    bool <span class="token string">"Enable SPL with DFU to load binaries to memory device"</span>
+    depends on USB
+    <span class="token builtin class-name">help</span>
+      Currently the SPL does not have capability to load the
+      binaries or boot images to boot devices like ram,eMMC,SPI,etc.
+
+choice
+    bool <span class="token string">"DFU device selection"</span>
+    depends on SPL_DFU_SUPPORT
+
+config SPL_DFU_RAM
+    bool <span class="token string">"RAM device"</span>
+    depends on SPL_DFU_SUPPORT
+    <span class="token builtin class-name">help</span>
+     <span class="token keyword keyword-select">select</span> RAM/DDR memory device <span class="token keyword keyword-for">for</span> loading binary images
+     <span class="token punctuation">(</span>u-boot/kernel<span class="token punctuation">)</span> to the selected device partition using
+     DFU and execute the u-boot/kernel from RAM.
+
+endchoice
+
+config SYS_CLK_FREQ
+    depends on ARC <span class="token operator">||</span> ARCH_SUNXI
+    int <span class="token string">"CPU clock frequency"</span>
+    <span class="token builtin class-name">help</span>
+      TODO: Move CONFIG_SYS_CLK_FREQ <span class="token keyword keyword-for">for</span> all the architecture
+
+endmenu    <span class="token comment"># Boot images</span>
+</code></pre><p>help是帮助信息，在menuconfig界面敲“/”可以查看它们；忽略掉这些帮助信息，不需要管它们写了什么，反正对我们的源代码用处不大。<br>
+前面这段代码最终生成如下菜单（假设uboot版本为2016.05，则UBOOTVERSION将被解析为：2016.05）：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>                            U-Boot <span class="token number">2016.05</span> Configuration
+                    
+    Architecture <span class="token keyword keyword-select">select</span> <span class="token punctuation">(</span>ARM architecture<span class="token punctuation">)</span> ---<span class="token operator">&gt;</span>
+
+    ARM architecture ---<span class="token operator">&gt;</span>
+        ---<span class="token operator">&gt;</span> <span class="token punctuation">..</span>.
+        ---<span class="token operator">&gt;</span> Target <span class="token keyword keyword-select">select</span> <span class="token punctuation">(</span>AM43XX SOC<span class="token punctuation">)</span>
+        ---<span class="token operator">&gt;</span> Support rain_am437x
+        ---<span class="token operator">&gt;</span> <span class="token punctuation">..</span>.
+
+    General setup ---<span class="token operator">&gt;</span>
+        ---<span class="token operator">&gt;</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> Local version - append to U-Boot release
+        ---<span class="token operator">&gt;</span> <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Automatically append version information to the version string
+        ---<span class="token operator">&gt;</span> <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Enable malloc<span class="token punctuation">(</span><span class="token punctuation">)</span> pool before relocation
+        ---<span class="token operator">&gt;</span> <span class="token punctuation">(</span>0x400<span class="token punctuation">)</span> Size of malloc<span class="token punctuation">(</span><span class="token punctuation">)</span> pool before relocation
+        ---<span class="token operator">&gt;</span> <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Configure standard U-Boot features <span class="token punctuation">(</span>expert <span class="token function">users</span><span class="token punctuation">)</span>
+            ---<span class="token operator">&gt;</span> <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Init with zeros the memory reserved <span class="token keyword keyword-for">for</span> malloc <span class="token punctuation">(</span>slow<span class="token punctuation">)</span>
+
+    Boot images ---<span class="token operator">&gt;</span>
+        ---<span class="token operator">&gt;</span> <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Enable SPL
+        ---<span class="token operator">&gt;</span> SPL Media Loading Support
+            ---<span class="token operator">&gt;</span> <span class="token punctuation">[</span> <span class="token punctuation">]</span> SPL Support <span class="token keyword keyword-for">for</span> loading next stage from UART
+            ---<span class="token operator">&gt;</span> <span class="token punctuation">[</span> <span class="token punctuation">]</span> SPL Support <span class="token keyword keyword-for">for</span> loading next stage from SD/MMC/eMMC
+            ---<span class="token operator">&gt;</span> <span class="token punctuation">..</span>.
+        ---<span class="token operator">&gt;</span> <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Enable SPL with DFU to load binaries to memory device
+            ---<span class="token operator">&gt;</span> DFU device selection <span class="token punctuation">(</span>RAW device<span class="token punctuation">)</span>
+</code></pre><p>逐个拆解一下。<br>
+1）mainmenu<br>
+主菜单，大标题名称。如：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>mainmenu <span class="token string">"U-Boot 2016.05 Configuration"</span>
+</code></pre><p>2）source<br>
+调用其它Kconfig，如：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token builtin class-name">source</span> <span class="token string">"arch/Kconfig"</span>
+</code></pre><p>如果被调用的Kconfig也有菜单项，也将一并显示，如“Architecture select”、“ARM architecture”，都来源于arch/Kconfig。</p>
+<p>3）变量类型</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>类型            作用
+------------------------------------
+string      可输入字符串数据
+bool        二值变量, 只能为y和n
+tristate    值只能为y, m, n
+</code></pre><p>4）help</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>显示帮助信息。在menuconfig界面敲下“/”可查看当前config的help。
+</code></pre><p>5）comment<br>
+插入注释，如：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>comment <span class="token string">"Generic NAND options"</span>
+</code></pre><p>6）menu/endmenu<br>
+menu用于生成菜单，endmenu表示菜单结束。如：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>menu <span class="token string">"General setup"</span>
+</code></pre><p>将创建一个菜单项“General setup”，由于没有上级菜单，该菜单项显示在主界面，即大标题mainmenu之下。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>                            U-Boot <span class="token number">2016.05</span> Configuration
+
+    Architecture <span class="token keyword keyword-select">select</span> <span class="token punctuation">(</span>ARM architecture<span class="token punctuation">)</span> ---<span class="token operator">&gt;</span>
+    ARM architecture ---<span class="token operator">&gt;</span>
+    General setup ---<span class="token operator">&gt;</span>
+    Boot images ---<span class="token operator">&gt;</span>
+    <span class="token punctuation">..</span>.
+</code></pre><p>7）config<br>
+表示配置项，同时也作为“.config”文件的配置宏名称，如:</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>menu <span class="token string">"General setup"</span>
+
+config LOCALVERSION
+    string <span class="token string">"Local version - append to U-Boot release"</span>
+
+endmenu
+</code></pre><p>配置项位于menu “General setup”下方，是它的子菜单项。可用于输入字符串，作为uboot的版本。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>                        General setup
+    <span class="token punctuation">(</span><span class="token punctuation">)</span> Local version - append to U-Boot release
+</code></pre><p>假设输入v1.01，则相当于：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">CONFIG_LOCALVERSION</span>         <span class="token string">"v1.01"</span></span>
+</code></pre><p>8）defualt<br>
+默认值，如“default y”表示默认值为y。如：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>config SYS_MALLOC_F
+    bool <span class="token string">"Enable malloc() pool before relocation"</span>
+    default y
+
+config SYS_MALLOC_F_LEN
+    hex <span class="token string">"Size of malloc() pool before relocation"</span>
+    default 0x400
+</code></pre><p>相当于：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">CONFIG_SYS_MALLOC_F</span>        <span class="token expression"><span class="token number">1</span></span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">CONFIG_SYS_MALLOC_F_LEN</span>    <span class="token expression"><span class="token number">0x400</span></span></span>
+</code></pre><p>如果是在Makefile：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code>CONFIG_SYS_MALLOC_F<span class="token operator">=</span>y
+CONFIG_SYS_MALLOC_F_LEN<span class="token operator">=</span>0x400
+</code></pre><p>9）menuconfig<br>
+带选项的菜单：既是菜单，亦是配置项，是menu和config的合体。比如：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>menuconfig EXPERT
+    bool <span class="token string">"Configure standard U-Boot features (expert users)"</span>
+    default y
+</code></pre><p>界面显示时就会带上选项[*]，可选“y”或“n”。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>    <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Configure standard U-Boot features <span class="token punctuation">(</span>expert <span class="token function">users</span><span class="token punctuation">)</span> ---<span class="token operator">&gt;</span>
+</code></pre><p>10）if/endif<br>
+设置隐藏菜单。还是前面那个菜单配置项EXPERT，它的子配置项为：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>menuconfig EXPERT
+    bool <span class="token string">"Configure standard U-Boot features (expert users)"</span>
+    default y
+
+<span class="token keyword keyword-if">if</span> EXPERT
+    config SYS_MALLOC_CLEAR_ON_INIT
+    bool <span class="token string">"Init with zeros the memory reserved for malloc (slow)"</span>
+    default y
+endif
+</code></pre><p>当EXPERT未配置时，if条件不满足，配置项SYS_MALLOC_CLEAR_ON_INIT被隐藏；仅EXPERT配置时才开放。<br>
+即，如果EXPERT设置成“y”，菜单显示是这样的：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>    --- Configure standard U-Boot features <span class="token punctuation">(</span>expert <span class="token function">users</span><span class="token punctuation">)</span>
+    <span class="token punctuation">[</span>*<span class="token punctuation">]</span>     Init with zeros the memory reserved <span class="token keyword keyword-for">for</span> malloc <span class="token punctuation">(</span>slow<span class="token punctuation">)</span>
+</code></pre><p>但如果设置成“n”，子配置项“Init with zeros ……”就会消失：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>    --- Configure standard U-Boot features <span class="token punctuation">(</span>expert <span class="token function">users</span><span class="token punctuation">)</span>
+
+</code></pre><p>11）choice<br>
+bool和trisate，只能用键盘敲“y”、“m”、“n”，可以用来做判断题；string和hex，只能用键盘输入字符串和数字，可以做填空题；至于menu，顶多菜单一层套一层，实际充当的是“试卷题目”这个角色，而我们的第一大题：选择题却还没有登场。<br>
+看看界面中的一套选择题，架构选择：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>    <span class="token punctuation">(</span> <span class="token punctuation">)</span> ARC architecture
+    <span class="token punctuation">(</span>X<span class="token punctuation">)</span> ARM architecture
+    <span class="token punctuation">(</span> <span class="token punctuation">)</span> AVR32 architecture
+    <span class="token punctuation">..</span>.
+</code></pre><p>Kconfig使用choice来生成选项，比如前面这个选架构，到了代码就变成了：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>choice
+    prompt <span class="token string">"Architecture select"</span>
+    default SANDBOX
+    
+config ARC
+    bool <span class="token string">"ARC architecture"</span>
+    <span class="token punctuation">..</span>.
+    
+config ARM
+    bool <span class="token string">"ARM architecture"</span>
+    <span class="token punctuation">..</span>.
+    
+endchoice
+</code></pre><p>choice下的所有config，最终只能选择一个。</p>
+<p>12）select、depends on<br>
+下面这个例子：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>config SUPPORT_SPL
+    bool
+
+config SPL
+    bool
+    depends on SUPPORT_SPL
+    prompt <span class="token string">"Enable SPL"</span>
+    <span class="token builtin class-name">help</span>
+      If you want to build SPL as well as the normal image, say Y.
+
+menu <span class="token string">"SPL Media Loading Support"</span>
+    depends on SPL
+</code></pre><p>SUPPORT_SPL是一个配置项，但它没有prompt属性，无法在界面上显示，也就是不可配置，即固定投入。SPL是一个bool可选的配置，它这里使用了一句:</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>depends on SUPPORT_SPL
+</code></pre><p>表示依赖于SUPPORT_SPL，只有SUPPORT_SPL配置的情况下，SPL才允许被配置。这跟前面的if隐藏菜单的功能十分像。还有菜单“SPL Media Loading Support”，若SPL未配置，该菜单也将被直接隐藏。被隐藏的菜单或配置项，默认配置结果为“退出”。<br>
+换个例子：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>config HAVE_GENERIC_BOARD
+    bool
+
+config SYS_GENERIC_BOARD
+    bool
+    depends on HAVE_GENERIC_BOARD
+
+choice
+    prompt <span class="token string">"Architecture select"</span>
+    default SANDBOX
+
+config ARM
+    bool <span class="token string">"ARM architecture"</span>
+    <span class="token keyword keyword-select">select</span> CREATE_ARCH_SYMLINK
+    <span class="token keyword keyword-select">select</span> HAVE_PRIVATE_LIBGCC <span class="token keyword keyword-if">if</span> <span class="token operator">!</span>ARM64
+    <span class="token keyword keyword-select">select</span> HAVE_GENERIC_BOARD
+    <span class="token keyword keyword-select">select</span> SYS_GENERIC_BOARD
+    <span class="token keyword keyword-select">select</span> SUPPORT_OF_CONTROL
+
+endchoice
+</code></pre><p>你会发现SYS_GENERIC_BOARD依赖于HAVE_GENERIC_BOARD，当后者退出时，配置项HAVE_GENERIC_BOARD是会被直接隐藏，用户无法配置的；但下面的ARM却不需要依赖谁，可以被配置，其中有一条是：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>    <span class="token keyword keyword-select">select</span> HAVE_GENERIC_BOARD
+    <span class="token keyword keyword-select">select</span> SYS_GENERIC_BOARD
+</code></pre><p>select即“选择”，是“依赖于”的反义，它可以选择让某个配置项被动投入配置。一旦用户配置了ARM，将连带着HAVE_PRIVATE_LIBGCC、HAVE_GENERIC_BOARD、SYS_GENERIC_BOARD等一起投入配置。</p>
+<hr>
+<h4 id="3-镜像制作">3. 镜像制作 </h4>
+<h5 id="31-rootfs">3.1. rootfs </h5>
+<p>1）官网下载最新长期支持版本的buildroot源码：<a href="https://buildroot.org/%EF%BC%9B">https://buildroot.org/；</a><br>
+2）打开可视化界面：make menuconfig，选择需要的配置。以下给予参考。</p>
+<p>以am4378为例，ARM Cortex-A9架构（若是别的架构，那就修改一下架构和交叉编译器路径即可，根文件系统与硬件无关，配置完全可以通用）。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>   <span class="token number">1</span><span class="token punctuation">)</span> Target options
+            Target Architecture:                        ARM <span class="token punctuation">(</span>little endian<span class="token punctuation">)</span>
+            Target Binary Format:                       ELF
+            Target Architecture Variant:                cortex-A9
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Enable NEON SIMD extension support:     <span class="token punctuation">[</span>*<span class="token punctuation">]</span>
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Enable VFP extension support:           <span class="token punctuation">[</span>*<span class="token punctuation">]</span>                     <span class="token comment"># 若不勾选VFP, 则ABI无法选择EABIhf</span>
+            Target ABI:                                 EABIhf
+            Floating point strategy:                    VFPv3-D16               <span class="token comment"># 或者 NEON/VFPv4, ...</span>
+            ARM instruction set:                        ARM
+            
+   <span class="token number">2</span><span class="token punctuation">)</span> Build options
+            <span class="token punctuation">[</span>默认配置即可, 不必修改<span class="token punctuation">]</span>
+            
+   <span class="token number">3</span><span class="token punctuation">)</span> Toolchain
+            Toolchain type:                             External toolchain
+            Toolchain:                                  Custom toolchain
+            Toolchain origin:                           Pre-installed toolchain
+            Toolchain path:                             /usr/local/arm/gcc-linaro-5.3-2016.02-x86_64_arm-linux-gnueabihf
+            Toolchain prefix:                           <span class="token variable"><span class="token variable">$(</span>ARCH<span class="token variable">)</span></span>-linux-gnueabihf 
+            External toolchain gcc version:             <span class="token number">5</span>.x
+            External toolchain kernel headers series:   <span class="token number">4.1</span>.x
+            External toolchain C library:               glibc/eglibc
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Toolchain has SSP support? <span class="token punctuation">(</span>NEW<span class="token punctuation">)</span>        <span class="token punctuation">[</span>*<span class="token punctuation">]</span>
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Toolchain has RPC support? <span class="token punctuation">(</span>NEW<span class="token punctuation">)</span>        <span class="token punctuation">[</span>*<span class="token punctuation">]</span>
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Toolchain has C++ support?              <span class="token punctuation">[</span>*<span class="token punctuation">]</span>
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Enable MMU support <span class="token punctuation">(</span>NEW<span class="token punctuation">)</span>                <span class="token punctuation">[</span>*<span class="token punctuation">]</span>
+            
+    <span class="token number">4</span><span class="token punctuation">)</span> System configuration
+            System hostname:                            rain-linux-am437x
+            System banner:                              Welcome to Rain Linux System
+            Init system:                                BusyBox
+            /dev management:                            Dynamic using devtmpfs + mdev
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Enable root login with password <span class="token punctuation">(</span>NEW<span class="token punctuation">)</span>   <span class="token punctuation">[</span>*<span class="token punctuation">]</span>
+                    Root password:                      RainLinux1237
+                    
+    <span class="token number">5</span><span class="token punctuation">)</span> Filesystem images
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span> cpio the root filesystem<span class="token punctuation">(</span>for use <span class="token punctuation">..</span><span class="token punctuation">..</span><span class="token punctuation">)</span>  <span class="token punctuation">[</span>*<span class="token punctuation">]</span>
+                    Compression method:                 <span class="token function">gzip</span>
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span> <span class="token function">tar</span> the root filesystem                 <span class="token punctuation">[</span>*<span class="token punctuation">]</span>
+                    Compression method:                 <span class="token function">gzip</span>
+                    
+            <span class="token operator">&lt;</span>若使用MMC, 需配置:<span class="token operator">&gt;</span>
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span> ext2/3/4 root filesystem                <span class="token punctuation">[</span>*<span class="token punctuation">]</span>
+                    ext2/3/4 variant:                   ext4
+            <span class="token operator">&lt;</span>若使用NAND, 需配置:<span class="token operator">&gt;</span>
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span> ubi image containing an ubifs root filesystem
+            
+
+    <span class="token number">6</span><span class="token punctuation">)</span> Kernel
+            <span class="token punctuation">[</span> <span class="token punctuation">]</span> Linux Kernel                            <span class="token punctuation">[</span> <span class="token punctuation">]</span>
+            
+    <span class="token number">7</span><span class="token punctuation">)</span> Target packages
+            <span class="token punctuation">[</span>常用的包, 可以按需添加<span class="token punctuation">;</span> 或者不添加<span class="token punctuation">]</span>
+            
+    <span class="token number">7</span><span class="token punctuation">)</span> Bootloaders
+            <span class="token punctuation">[</span> <span class="token punctuation">]</span> U-Boot                                  <span class="token punctuation">[</span> <span class="token punctuation">]</span>
+
+</code></pre><p>按照前面的一系列配置，选择“保存”到“configs/template_defconfig”，这里的template_defconfig是保存的配置文件的名字，随意命名，此处仅做示例。<br>
+在buildroot源码路径下选择导入配置：“make template_defconfig”，然后使用“make”编译整份buildroot源码，此时在output/build路径下将生成“busybox-xxx”文件夹（xxx表示busybox的版本号，如：busybox-1.35.0），因为配置buildroot时选择了busybox，故还需对busybox进行配置：“make busybox-menuconfig”。以下是配置参考：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>    <span class="token number">1</span><span class="token punctuation">)</span> Settings
+            <span class="token punctuation">[</span> <span class="token punctuation">]</span> Build static binary <span class="token punctuation">(</span>no shared libs<span class="token punctuation">)</span>
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span> vi-style line editing commands
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Support Unicode
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span>     Check <span class="token environment constant">$LC_ALL</span>, <span class="token variable">$LC_CTYPE</span> and <span class="token environment constant">$LANG</span> environment variables
+            
+    <span class="token number">2</span><span class="token punctuation">)</span> Linux Module Utilities
+            <span class="token punctuation">[</span> <span class="token punctuation">]</span> Simplified modutils
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span> depmod <span class="token punctuation">(</span><span class="token number">26</span> kb<span class="token punctuation">)</span>
+            
+    <span class="token number">3</span><span class="token punctuation">)</span> Linux System Utilities
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span> mdev <span class="token punctuation">(</span><span class="token number">16</span> kb<span class="token punctuation">)</span>
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span>     Support /etc/mdev.conf
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span>         Support subdirs/symlinks
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span>             Support regular expressions substitutions <span class="token punctuation">..</span><span class="token punctuation">..</span>
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span>         Support <span class="token builtin class-name">command</span> execution at device addtion/removal
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span>     Support loading of firmware
+            
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span> mkfs.ext2 <span class="token punctuation">(</span><span class="token number">10</span> kb<span class="token punctuation">)</span>
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span> mkfs.vfat <span class="token punctuation">(</span><span class="token number">7.2</span> kb<span class="token punctuation">)</span>
+            
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span> <span class="token function">mount</span> <span class="token punctuation">(</span><span class="token number">23</span> kb<span class="token punctuation">)</span>
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span>     Support mounting NFS <span class="token function">file</span> systems on Linux <span class="token operator">&lt;</span> <span class="token number">2.6</span>.23         <span class="token comment"># 重要! 用于NFS挂载</span>
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span>     Support mounting CIFS/SMB <span class="token function">file</span> systems
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span>     Support lots of <span class="token parameter variable">-o</span> flags
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span>     Support /etc/fstab and <span class="token parameter variable">-a</span> <span class="token punctuation">(</span>mount all<span class="token punctuation">)</span>
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span>          Support <span class="token parameter variable">-T</span> <span class="token operator">&lt;</span>alt_fstab<span class="token operator">&gt;</span>
+</code></pre><p>从这些配置选项也能看出，busybox才是我们真正意义的根文件系统。<br>
+设置完毕后，exit退出，然后保存；保存后可将busybox文件夹路径下的.config拷贝一份到buildroot/configs路径下，重命名为template_busybox_defcofig（make clean时，会将output/build下的busybox文件夹全部删光，故为保存配置，请将.config复制到output文件夹外面!）。<br>
+最后先通过“make busybox”编译busybox，再单独输入“make”命令重新编译buildroot，结束后可在output/image文件夹得到最终的rootfs.tar、rootfs.tar.gz、rootfs.cpio.gz等文件。</p>
+<p>根文件系统编译时一些可能出现的问题：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>1&gt; 编译过程中提示版本不对: Incorrect selection of kernel headers: expected 4.1.x, got 4.0.x
+   解决: 修改version.h, 路径位于
+    "/usr/local/arm/gcc-linaro-5.3-2016.02-x86_64_arm-linux-gnueabihf/arm-linux-gnueabihf/libc/usr/include/linux"
+         #define LINUX_VERSION_CODE     0x40100        /* 修改宏指定的版本为4.1.0 */
+
+2&gt; 若编译过程中发生错误, 建议先make clean后, 再试一次
+</code></pre><h5 id="32-kernel">3.2. kernel </h5>
+<p>内核源码的头文件基本都在以下三个文件中，阅读源码时可以选择包含它们：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code>include
+arch<span class="token operator">/</span>arm<span class="token operator">/</span>include
+arch<span class="token operator">/</span>arm<span class="token operator">/</span>include<span class="token operator">/</span>generated
+</code></pre><p>内核源码需编译以获得系统镜像，如zImage、image.bin等。Linux的顶层Makefile定义了两个变量，一个叫ARCH，另一个叫CROSS_COMPILE，前者指明CPU架构，后者表示编译工具链。故编译时应给Makefile提供这两个变量的值，不然可能会使用默认的架构和编译器，导致编译失败。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">make</span> <span class="token assign-left variable">ARCH</span><span class="token operator">=</span>arm <span class="token assign-left variable">CROSS_COMPILE</span><span class="token operator">=</span>arm-linux-gnueabihf-
+</code></pre><p>make可以指定多核一起编译，加快编译速度。比如指定12个核同时编译：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">make</span> <span class="token assign-left variable">ARCH</span><span class="token operator">=</span>arm <span class="token assign-left variable">CROSS_COMPILE</span><span class="token operator">=</span>arm-linux-gnueabihf- <span class="token parameter variable">-j12</span>
+</code></pre><p>和根文件系统一样，Linux内核也可以通过menuconfig进行配置，并最终生成一个配置文件.config，也可以自定义命名为template_defconfig，当linux编译时，会解析.config的内容，生成两个文件：autoconf.h和auto.conf，前者内容都是宏定义，可被C语言文件包含，后者内容则以y、m、n这一类赋值写法为主，用于Makefile。<br>
+假如.config文件中有个定义：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code>CONFIG_AAAAA <span class="token operator">=</span> y                <span class="token comment"># 编译进内核</span>
+CONFIG_BBBBB <span class="token operator">=</span> m                <span class="token comment"># 编译为模块</span>
+CONFIG_CCCCC <span class="token operator">=</span> n                <span class="token comment"># 不编译</span>
+</code></pre><p>那么在auto.conf中也会有：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code>CONFIG_AAAAA <span class="token operator">=</span> y                <span class="token comment"># 编译进内核</span>
+CONFIG_BBBBB <span class="token operator">=</span> m                <span class="token comment"># 编译为模块</span>
+CONFIG_CCCCC <span class="token operator">=</span> n                <span class="token comment"># 不编译</span>
+</code></pre><p>而autoconf.h则定义为：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">CONFIG_AAAAA</span>            <span class="token expression"><span class="token number">1</span></span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">CONFIG_BBBBB</span>            <span class="token expression"><span class="token number">1</span></span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">CONFIG_CCCCC</span>            <span class="token expression"><span class="token number">0</span></span></span>
+</code></pre><p>对于C语言文件，使用条件编译“if (CONFIG_AAAAA == 1)“即可选择性编译所需代码；对于Makefile，由“obj-$(CONFIG_AAAAA)”选择直接编译到内核镜像还是编译成模块, 或者不编译。形如：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token comment"># $(CONFIG_AAAAA) = y, obj-y表示将xxx.o编译进内核, 与zImage合为一体</span>
+obj-<span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_AAAAA<span class="token punctuation">)</span> <span class="token operator">+=</span> xxx.o
+
+<span class="token comment"># $(CONFIG_BBBBB) = m, obj-m将xxx.o编译成模块xxx.ko</span>
+obj-<span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_BBBBB<span class="token punctuation">)</span> <span class="token operator">+=</span> xxx.o
+
+<span class="token comment"># 扩展: 多个.c文件编译成一个模块</span>
+<span class="token comment"># 方法1:</span>
+obj-m    <span class="token operator">+=</span> xxx.o
+xxx-objs <span class="token operator">:=</span> a.o b.o
+<span class="token comment"># 方法2:</span>
+xxx-y    <span class="token operator">:=</span> a.o b.o             <span class="token comment"># 将a.c、b.c等多个文件合成编译为xxx.o</span>
+obj-m    <span class="token operator">+=</span> xxx.o               <span class="token comment"># 将xxx.o编译成模块xxx.ko</span>
+</code></pre><p>这种写法在之前Makefile一章中已有过介绍，当时使用的是变量OBJS和SRC_DIRS，各个子文件夹下所有的.o和文件夹通过这两个变量传给公共Makefile.build文件，由该文件解析变量值，如果SRC_DIRS不为空，则进入更下层的文件夹，又将OBJS编译，与下级目录的built-in.o合并为一个更大的built-in.o，逐层往上，最终得到TARGET。<br>
+Linux内核统一用obj-y来充当OBJS和SRC_DIRS两个角色，区分文件和文件夹的方法就是判断是不是以“/”结尾：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code>obj-y <span class="token operator">+=</span> 123.o                  <span class="token comment"># 不带'/'结尾, 是一个文件</span>
+obj-y <span class="token operator">+=</span> 456/                   <span class="token comment"># 以'/'结尾, 是一个文件夹</span>
+</code></pre><p>在Linux内核源码路劲下打开终端，输入：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">make</span> <span class="token assign-left variable">ARCH</span><span class="token operator">=</span>arm <span class="token assign-left variable">CROSS_COMPILE</span><span class="token operator">=</span>arm-linux-gnueabihf- menuconfig
+</code></pre><p>打开menuconfig主菜单界面如下：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>            Linux/arm <span class="token number">4.9</span>.69 Kernel Configuration
+
+    General setup ---<span class="token operator">&gt;</span>
+    <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Enable loadable module support ---<span class="token operator">&gt;</span>
+    <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Enable the block layer ---<span class="token operator">&gt;</span>
+        System Type ---<span class="token operator">&gt;</span>
+        Bus support ---<span class="token operator">&gt;</span>
+    
+    <span class="token punctuation">..</span>.
+</code></pre><p>此时所有默认的配置选项都来自于.config，看左上角可知。但实际上，谁也不知道.config是对应哪个CPU，又怎么能轻易拿来用？在内核源码“arch/arm/configs”路径下存放着众多CPU的配置文件，可以对号入座，选择对应型号的配置文件当做基础模板。<br>
+比如ti的四核处理器am4378，可以选择tisdk_am437x-evm_defconfig，终端将其导入：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">make</span> <span class="token assign-left variable">ARCH</span><span class="token operator">=</span>arm <span class="token assign-left variable">CROSS_COMPILE</span><span class="token operator">=</span>arm-linux-gnueabihf- tisdk_am437x-evm_defconfig
+</code></pre><p>结果就是.config的内容被新文件替换：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token comment"># </span>
+<span class="token comment"># configuration written to .config</span>
+<span class="token comment"># </span>
+</code></pre><h5 id="33-dtb">3.3. dtb </h5>
+<p>还需要一个设备树文件，其用途和原理可在后续篇章中了解。</p>
+<p>这里记录一个小小问题：<br>
+设备树“make dtbs“编译出错，dt-bindings/clock/下的头文件找不到，可设置软连接：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token builtin class-name">cd</span> arch/arm/boot/dts/include/
+<span class="token function">rm</span> dt-bindings
+<span class="token function">ln</span> <span class="token parameter variable">-s</span> <span class="token punctuation">..</span>/<span class="token punctuation">..</span>/<span class="token punctuation">..</span>/<span class="token punctuation">..</span>/<span class="token punctuation">..</span>/include/dt-bindings
+</code></pre><h5 id="34-uboot">3.4. uboot </h5>
+<p>uboot源码集成了多种芯片、单板的bootloader代码，而芯片的启动初始化基本都已由芯片厂商写好，唯独单板各异。uboot需要依靠几个重要的宏来区分芯片和单板，按条件编译对应芯片和单板的源文件——即任何时候只有一块芯片、一块单板的相关源文件可以参与编译。<br>
+这几个宏可以通过写配置的方式赋值，格式为：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token comment"># 指定编译架构路径, arch/&lt;arch&gt;</span>
+CONFIG_SYS_ARCH<span class="token operator">=</span><span class="token string">"arch"</span> 
+
+<span class="token comment"># 指定编译cpu路径, arch/&lt;arch&gt;/cpu/&lt;cpu&gt;</span>
+CONFIG_SYS_CPU<span class="token operator">=</span><span class="token string">"cpu"</span>
+
+<span class="token comment"># 指定编译soc路径, arch/&lt;arch&gt;/cpu/&lt;cpu&gt;/&lt;soc&gt;</span>
+CONFIG_SYS_SOC<span class="token operator">=</span><span class="token string">"soc"</span>
+
+<span class="token comment"># 指定编译board路径, board/&lt;vendor&gt;/common/</span>
+CONFIG_SYS_VENDOR<span class="token operator">=</span><span class="token string">"vendor"</span>
+
+<span class="token comment"># 指定编译board路径, board/&lt;board&gt;/; 若定义了CONFIG_SYS_VENDOR, 则编译board/&lt;vendor&gt;/&lt;board&gt;/</span>
+CONFIG_SYS_BOARD<span class="token operator">=</span><span class="token string">"board"</span>
+
+<span class="token comment"># 指定包含头文件, include/configs/&lt;target&gt;.h</span>
+CONFIG_SYS_CONFIG_NAME<span class="token operator">=</span><span class="token string">"target"</span>
+</code></pre><p>如：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token comment"># 指定编译架构路径, arch/arm</span>
+CONFIG_SYS_ARCH<span class="token operator">=</span><span class="token string">"arm"</span>
+
+<span class="token comment"># 指定编译cpu路径, arch/arm/cpu/armv7</span>
+CONFIG_SYS_CPU<span class="token operator">=</span><span class="token string">"armv7"</span>
+
+<span class="token comment"># 指定编译soc路径, arch/arm/cpu/armv7/mx6</span>
+CONFIG_SYS_SOC<span class="token operator">=</span><span class="token string">"mx6"</span>
+
+<span class="token comment"># 指定编译board路径, board/freescale/common/</span>
+CONFIG_SYS_VENDOR<span class="token operator">=</span><span class="token string">"freescale"</span>
+
+<span class="token comment"># 指定编译board路径, board/freescale/rain_imx6ull_board/, 包括.c文件及Makefile</span>
+<span class="token comment"># "obj-y += rain_imx6ull_board.o"</span>
+CONFIG_SYS_BOARD<span class="token operator">=</span><span class="token string">"rain_imx6ull_board"</span>
+
+<span class="token comment"># 指定包含头文件, include/configs/rain_imx6ull_config.h</span>
+CONFIG_SYS_CONFIG_NAME<span class="token operator">=</span><span class="token string">"rain_imx6ull_config"</span>
+</code></pre><p>从以上的配置可知，uboot移植需要修改或新增的文件/文件夹为：</p>
+<ul>
+<li>1）头文件：include/configs/rain_imx6ull_config.h，可设置uboot启动参数bootargs、bootcmd、芯片或单板源文件所需的宏，如CPU频率、寄存器设置等；头文件需被include/config.h包含：#include &lt;configs/rain_imx6ull_config.h&gt;；</li>
+<li>2）单板文件夹：在“board/freescale/”路径下新建文件夹“rain_imx6ull”（名字随意，只要uboot能找到该文件夹即可），内含Makefile和Kconfig， 后者指定SYS_VENDOR、SYS_BOARD、SYS_CONFIG_NAME，且需条件编译“TARGET_RAIN_IMX6ULL”作为前提。如：</li>
+</ul>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token keyword keyword-if">if</span> TARGET_RAIN_IMX6ULL
+
+config SYS_BOARD
+    default <span class="token string">"rain_imx6ull_board"</span>
+
+config SYS_VENDOR
+    default <span class="token string">"freescale"</span>
+
+config SYS_CONFIG_NAME
+    default <span class="token string">"rain_imx6ull "</span>
+
+endif
+</code></pre><p>要执行要该Kconfig，需在其上层（arch/arm/cpu/armv7/Kconfig）进行引用，如：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token builtin class-name">source</span> <span class="token string">"board/freescale/rain_imx6ull/Kconfig"</span>
+</code></pre><p>SYS_ARCH、SYS_CPU是架构相关，明显是由arch/arm/cpu/armv7/Kconfig自己来指定，而SYS_SOC是芯片配置，需要引用“arch/arm/cpu/armv7/mx6”；这些工作都由arch/arm/cpu/armv7/Kconfig来完成——架构、芯片、单板，三者缺一不可。<br>
+当然，我们还有一个TARGET_RAIN_IMX6ULL（rain是笔者名字中“雨”的英译，并无其他特别意思），要令其为1，需在上层Kconfig中增加一个配置选项；可以在架构相关的Kconfig（arch/arm/cpu/armv7/Kconfig）中添加，也可以在芯片相关的Kconfig（arch/arm/cpu/armv7/mx6/Kconfig）中添加（config TARGET_RAIN_IMX6ULL），当然后者最佳，当我们在menuconfig中选择了mx6芯片配置后，将自动展开隐藏菜单TARGET_RAIN_IMX6ULL。<br>
+最后重新make menuconfig，在“ARM architecture”中选中“Support xxx”（xxx为“config TARGET_RAIN_IMX6ULL”设置bool类型时的名称），即可导入以上配置。<br>
+以am4378为例，一个推荐的menuconfig配置如下（SPL根据实际需要选择，zynq和imx6ull不需要配置，am437x则需勾选此项）：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>    <span class="token number">1</span><span class="token punctuation">)</span> Boot media
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Support <span class="token keyword keyword-for">for</span> booting from SD/EMMC
+        
+    <span class="token number">2</span><span class="token punctuation">)</span> SPL/TPL
+            <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Enable SPL
+                <span class="token punctuation">[</span> <span class="token punctuation">]</span> Only use malloc_simple functions <span class="token keyword keyword-in">in</span> the SPL
+                <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Enable SDRAM location <span class="token keyword keyword-for">for</span> SPL stack
+                <span class="token punctuation">(</span>0x82000000<span class="token punctuation">)</span> SDRAM location <span class="token keyword keyword-for">for</span> SPL stack
+                <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Support Flattened Image Tree
+                <span class="token punctuation">(</span>SERIAL1,CONS_INDEX<span class="token operator">=</span><span class="token number">1</span><span class="token punctuation">)</span> Extra Options <span class="token punctuation">(</span>DEPRECATED<span class="token punctuation">)</span>
+                <span class="token punctuation">[</span>*<span class="token punctuation">]</span> Enable SPL loading U-Boot as a FIT
+        
+    <span class="token number">3</span><span class="token punctuation">)</span> Command line interface
+            Memory commands ---<span class="token operator">&gt;</span>
+                <span class="token punctuation">[</span> <span class="token punctuation">]</span> eeprom - EEPROM subsystem
+            Device access commands ---<span class="token operator">&gt;</span>
+                <span class="token punctuation">[</span> <span class="token punctuation">]</span> i2c
+                
+    <span class="token number">4</span><span class="token punctuation">)</span> Device Tree Control
+            <span class="token punctuation">(</span>rain-am437x-board<span class="token punctuation">)</span> Default Device Tree <span class="token keyword keyword-for">for</span> DT control
+            <span class="token punctuation">(</span>rain-am437x-board<span class="token punctuation">)</span> List of device tree files to include <span class="token keyword keyword-for">for</span> DT control
+            
+    <span class="token number">5</span><span class="token punctuation">)</span> Device Drivers
+            MMC Host controller Support ---<span class="token operator">&gt;</span>
+                <span class="token punctuation">[</span> <span class="token punctuation">]</span> Enable MMC controllers using Driver Model
+            Serial drivers ---<span class="token operator">&gt;</span>
+                <span class="token punctuation">[</span> <span class="token punctuation">]</span> Enable an early debug UART <span class="token keyword keyword-for">for</span> debugging
+</code></pre><h5 id="35-其他">3.5. 其他 </h5>
+<h6 id="351-petalinux">3.5.1. PetaLinux </h6>
+<p>这是Xilinx的一次性编译镜像的SDK组件，集成uboot、内核和根文件系统。编译过程如下：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>假设: 工程名为 petalinux_boot
+      .hdf文件位于petalinux_boot根路径下
+      
+<span class="token operator"><span class="token file-descriptor important">1</span>&gt;</span> 环境变量: <span class="token builtin class-name">source</span> /opt/pkg/petalinux/2018.3/settings.sh
+<span class="token operator"><span class="token file-descriptor important">2</span>&gt;</span> 首次创建工程: petalinux <span class="token parameter variable">--type</span> project <span class="token parameter variable">--template</span> zynq <span class="token parameter variable">--name</span> petalinux_boot 
+<span class="token operator"><span class="token file-descriptor important">3</span>&gt;</span> 进入工程: <span class="token builtin class-name">cd</span> petalinux_boot
+<span class="token operator"><span class="token file-descriptor important">4</span>&gt;</span> 导入硬件<span class="token punctuation">(</span>system.hdf<span class="token punctuation">)</span>: petalinux-config --get-hw-description<span class="token operator">=</span>.
+<span class="token operator"><span class="token file-descriptor important">5</span>&gt;</span> 工具配置<span class="token punctuation">(</span>首次创建需执行此步骤, 后续只需要第4步即可<span class="token punctuation">)</span>: petalinux-config
+<span class="token operator"><span class="token file-descriptor important">6</span>&gt;</span> 内核配置: petalinux-config <span class="token parameter variable">-c</span> kernel
+<span class="token operator"><span class="token file-descriptor important">7</span>&gt;</span> 设备树  <span class="token builtin class-name">:</span> system_user.dtsi
+<span class="token operator"><span class="token file-descriptor important">8</span>&gt;</span> 编译工程: petalinux-build
+<span class="token operator"><span class="token file-descriptor important">9</span>&gt;</span> 文件打包<span class="token punctuation">(</span>生成BOOT.bin<span class="token punctuation">)</span>: petalinux-package <span class="token parameter variable">--boot</span> <span class="token parameter variable">--fsbl</span> ./images/linux/zynq_fsbl.elf --u-boot <span class="token parameter variable">--fpga</span> <span class="token parameter variable">--kernel</span> <span class="token parameter variable">--force</span>
+
+其他:
+<span class="token operator"><span class="token file-descriptor important">1</span>&gt;</span> 根文件系统配置: petalinux-config <span class="token parameter variable">-c</span> rootfs
+<span class="token operator"><span class="token file-descriptor important">2</span>&gt;</span> 生成应用程序:   petalinux-create <span class="token parameter variable">--type</span> apps <span class="token parameter variable">--template</span> c <span class="token parameter variable">--name</span> AppDemo
+<span class="token operator"><span class="token file-descriptor important">3</span>&gt;</span> 编译应用程序:   petalinux-build <span class="token parameter variable">-c</span> AppDemo
+<span class="token operator"><span class="token file-descriptor important">4</span>&gt;</span> 生成驱动程序:   petalinux-create <span class="token parameter variable">--type</span> modules <span class="token parameter variable">--name</span> DrvDemo_0
+<span class="token operator"><span class="token file-descriptor important">5</span>&gt;</span> 编译驱动程序:   petalinux-build <span class="token parameter variable">-c</span> DrvDemo_0
+<span class="token operator"><span class="token file-descriptor important">6</span>&gt;</span> 编译uboot:     petalinux-build <span class="token parameter variable">-c</span> uboot
+<span class="token operator"><span class="token file-descriptor important">6</span>&gt;</span> 编译内核:       petalinux-build <span class="token parameter variable">-c</span> kernel
+<span class="token operator"><span class="token file-descriptor important">7</span>&gt;</span> 编译根文件:     petalinux-build <span class="token parameter variable">-c</span> rootfs
+</code></pre><p>若执行petalinux-config出错，可用如下方法解决：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>报错: 
+    ERROR: Failed to menu config project component 
+    ERROR: Failed to config project.
+    ERROR: Get hw description Failed<span class="token operator">!</span>.
+
+查看工程路径下./build/config.log, 显示:
+    error <span class="token keyword keyword-while">while</span> loading shared libraries: libncursesw.so.5: cannot <span class="token function">open</span> shared object file: No such <span class="token function">file</span> or directory
+
+解决方法:
+    <span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> apt-file
+    <span class="token function">sudo</span> apt-file update
+    <span class="token function">sudo</span> apt-file <span class="token function">find</span> libncurses.so.5
+    <span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> libncurses5
+</code></pre><p>petalinux最终将编译出image.ub文件，手动打包为BOOT.bin后，将其拷贝到启动卡，即可启动uboot和内核。<br>
+也可以手工制作，不使用petalinux的编译步骤。如下：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>uboot、rootfs由petalinux编译生成, 后续无需再修改
+当需要添加驱动程序至内核时, kernel需更新 <span class="token operator">==</span><span class="token operator">=</span><span class="token operator">&gt;</span> petalinux编译太慢, 需要灵活地编译生成内核镜像zImage<span class="token punctuation">;</span>
+当需要添加驱动程序对应的硬件接口时, dtb需更新  <span class="token operator">==</span><span class="token operator">=</span><span class="token operator">&gt;</span> petalinux编译太慢, 需要灵活地编译生成设备树文件dtb<span class="token punctuation">;</span>
+在petalinux中, BOOT.bin可由uboot、fsbl、rootfs、image.ub、fpga打包生成, 而
+image.ub <span class="token operator">=</span> 根文件系统rootfs + Linux镜像文件zImage + 设备树.dtb
+image.ub除使用petalinux-build得到之外, 也可借助工具mkimage, 使用方法如下:
+
+<span class="token operator"><span class="token file-descriptor important">1</span>&gt;</span> 安装工具: <span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> u-boot-tools
+
+<span class="token operator"><span class="token file-descriptor important">2</span>&gt;</span> 从petalinux工程路径<span class="token string">"build/tmp/deploy/images/plnx-zynq7"</span>下拷贝fitImage文件:
+    fitImage-its-petalinux-user-image-plnx-zynq7-4.14-xilinx-v2018.3+gitAUTOINC+eeab73d120-r0-20221110132501.its
+    随意更名为fitImage.its, 检查fitImage.it中关于linux镜像<span class="token punctuation">(</span>kernel<span class="token punctuation">)</span>、设备树文件<span class="token punctuation">(</span>fdt<span class="token punctuation">)</span>和根文件系统<span class="token punctuation">(</span>ramdisk<span class="token punctuation">)</span>的路径描述, 根据实际路径修改.
+    注意: kernel应由linux.bin改为zImage, compression也应由gzip改为none
+
+<span class="token operator"><span class="token file-descriptor important">3</span>&gt;</span> fitImage.its文件中ramdisk指定的rootfs文件:
+    petalinux-user-image-plnx-zynq7.cpio.gz
+    路径基本就是之前fitImage.its所在的路径, 即<span class="token string">"build/tmp/deploy/images/plnx-zynq7"</span><span class="token punctuation">;</span> 注意petalinux-user-image-plnx-zynq7.cpio.gz实际是软连接, 拷贝前需右键查看属性, 找出其真身
+
+<span class="token operator"><span class="token file-descriptor important">4</span>&gt;</span> 终端输入命令, 生成image.ub: mkimage <span class="token parameter variable">-f</span> fitImage.its image.ub
+<span class="token operator"><span class="token file-descriptor important">5</span>&gt;</span> 使用petalinux-package打包生成BOOT.bin:
+    petalinux-package <span class="token parameter variable">--boot</span> <span class="token parameter variable">--fsbl</span> ./images/linux/zynq_fsbl.elf --u-boot <span class="token parameter variable">--fpga</span> <span class="token parameter variable">--kernel</span> <span class="token parameter variable">--force</span>
+</code></pre><hr>
+<h4 id="4-系统烧录与启动">4. 系统烧录与启动 </h4>
+<h5 id="41-sd启动卡制作">4.1. SD启动卡制作 </h5>
+<p>双分区，FAT32 + ext4：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token operator"><span class="token file-descriptor important">1</span>&gt;</span> 插入sd卡, <span class="token function">ls</span> /dev <span class="token operator">==</span><span class="token operator">=</span><span class="token operator">&gt;</span> 假设sd卡设备节点为/dev/sda /dev/sda1
+
+<span class="token operator"><span class="token file-descriptor important">2</span>&gt;</span> 应先删除原有分区, 并重新划分扇区:
+    <span class="token function">umount</span> /dev/sda*
+    <span class="token function">sudo</span> <span class="token function">fdisk</span> /dev/sda
+    
+    <span class="token number">1</span><span class="token punctuation">)</span> 进入sd卡命令模式:
+        01<span class="token comment">#: 输入"p", 获得当前sd卡的分区表</span>
+        02<span class="token comment">#: 输入"d", 删除当前分区(删除后若再输入"d", 会提示当前已无分区)</span>
+
+    <span class="token number">2</span><span class="token punctuation">)</span> 首先创建引导分区, 用于镜像启动:
+        03<span class="token comment">#: 输入"n", 创建分区, 并显示"p"、"e"两个选项</span>
+        04<span class="token comment">#: 输入"p", 设置为主分区(primary)</span>
+        05<span class="token comment">#: 输入"1", 分区号设为1</span>
+        06<span class="token comment">#: 输入"2048", 第一个扇区(First sector)号为默认的2048</span>
+        07<span class="token comment">#: 输入"+128M", 最后一个扇区(Last sector)号设为128M &lt;即最后一个扇区相对第一个扇区偏移128M, 所以也就是本分区的总大小: 128MB&gt; &lt;此处128M仅为举例, 可按实际需求赋值&gt;</span>
+        08<span class="token comment">#: 输入"t", 选择当前分区1</span>
+        09<span class="token comment">#: 输入"c", 设置所选分区的类型为"W95 FAT32(LBA)"</span>
+        <span class="token number">10</span><span class="token comment">#: 输入"a", 设为引导分区</span>
+
+    <span class="token number">3</span><span class="token punctuation">)</span> 再创建第二个分区:
+        <span class="token number">11</span><span class="token comment">#: 输入"n", 创建分区, 并显示"p"、"e"两个选项</span>
+        <span class="token number">12</span><span class="token comment">#: 输入"p", 设置为主分区(primary)</span>
+        <span class="token number">13</span><span class="token comment">#: 输入"2", 分区号设为2; 或者设为默认 ---&gt; 直接回车, 不输入任何值</span>
+        <span class="token number">14</span><span class="token comment">#: 直接回车, 第一个扇区(First sector)号设为默认</span>
+        <span class="token number">15</span><span class="token comment">#: 直接回车, 最后一个扇区(Last sector)号设为默认, 意味着本分区总大小也为默认 ---&gt; 即等于剩余sd卡的空间大小</span>
+        <span class="token number">16</span><span class="token comment">#: 输入"p", 获得当前sd卡的分区表, 可看到新创建的分区信息</span>
+        <span class="token number">17</span><span class="token comment">#: 输入"w", 分区信息写入到sd卡, 完成创建; 命令模式随之退出</span>
+        
+<span class="token operator"><span class="token file-descriptor important">3</span>&gt;</span> 格式化分区
+    <span class="token function">sudo</span> mkfs.vfat <span class="token parameter variable">-F</span> <span class="token number">32</span> <span class="token parameter variable">-n</span> boot /dev/sda1 <span class="token builtin class-name">:</span> 格式化为FAT32分区并命名为boot
+    <span class="token function">sudo</span> mkfs.ext4 <span class="token parameter variable">-L</span> root /dev/sda2     <span class="token builtin class-name">:</span> 格式化为ext4分区并命名为root
+
+<span class="token operator"><span class="token file-descriptor important">4</span>&gt;</span> sd卡制作完毕
+</code></pre><h5 id="42-uboot启动">4.2. uboot启动 </h5>
+<p>应先清楚MMC和DDR的概念，MMC为存储设备，包括SD卡、EMMC等，类似于电脑的硬盘；DDR为动态随机存储器，掉电不保存，本质上为RAM（DRAM），即电脑的内存条。<br>
+uboot的作用之一，即初始化DRAM，并将镜像文件、设备树文件从MMC设备中拷贝到DRAM，然后加载DRAM上的镜像文件，启动内核。下文中的各种地址（如0x8000000、0x2000000），如无特殊说明，指的都是芯片对DRAM物理地址映射后得到的虚拟地址 ，本质上也是DRAM的地址。有关uboot的内部原理及初始化流程可详见后续章节《BootLoader》，本章仅介绍使用方法。<br>
+uboot支持如下命令：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token operator"><span class="token file-descriptor important">1</span>&gt;</span>, reset: 重启uboot
+
+<span class="token operator"><span class="token file-descriptor important">2</span>&gt;</span>, bootm: 启动内核, 如bootm 0x8000000, 从内存地址0x8000000启动内核<span class="token punctuation">;</span> 启动前需把内核镜像uImage存放到指定的内存地址<span class="token punctuation">;</span> Usage: bootm addr <span class="token punctuation">[</span>initrd:size<span class="token punctuation">]</span> fdt
+    bootz: 启动内核, 如bootz 0x8000000, 从内存地址0x8000000启动内核<span class="token punctuation">;</span> 启动前需把内核镜像zImage存放到指定的内存地址<span class="token punctuation">;</span> Usage: bootz addr <span class="token punctuation">[</span>initrd:size<span class="token punctuation">]</span> fdt
+        <span class="token operator">&lt;</span>若没有initrd文件, 可使用<span class="token string">'-'</span>代替, 即: bootz addr - fdt<span class="token operator">&gt;</span>
+        <span class="token operator">&lt;</span>0x8000000指DRAM的地址, 使用前应现将镜像文件拷贝到DRAM的0x8000000地址处<span class="token punctuation">;</span> 若还有设备树<span class="token punctuation">(</span>假设已拷贝到DRAM地址0x8300000处<span class="token punctuation">)</span>, 则: bootz 0x8000000 - 0x830000<span class="token operator"><span class="token file-descriptor important">0</span>&gt;</span>
+    boot:  启动linux
+
+<span class="token operator"><span class="token file-descriptor important">3</span>&gt;</span>, printenv: 打印所有环境变量的值
+<span class="token operator"><span class="token file-descriptor important">4</span>&gt;</span>, bootdelay: uboot启动后, 计时多少秒后自动执行环境变量<span class="token punctuation">;</span> 修改bootdelay: 如setenv bootdelay <span class="token number">5</span>, 设为5秒
+<span class="token operator"><span class="token file-descriptor important">5</span>&gt;</span>, bootargs: 提供给内核的启动参数语句
+<span class="token operator"><span class="token file-descriptor important">6</span>&gt;</span>, setenv: 设置/修改/删除环境变量的值: 如setenv kernel_image zImage, 令kernel_image <span class="token operator">=</span> zImage
+<span class="token operator"><span class="token file-descriptor important">7</span>&gt;</span>, saveenv: 保存环境变量, 环境变量修改后必须执行此命令才可以保存, 否则重启后环境变量就会恢复原来
+<span class="token operator"><span class="token file-descriptor important">8</span>&gt;</span>, loadb: 用于从UART串口线下载文件到板上内存里<span class="token punctuation">;</span> Usage: loadb <span class="token punctuation">[</span>addr<span class="token punctuation">]</span> <span class="token punctuation">[</span>baud波特率<span class="token punctuation">]</span>
+    loadx、loady: 同loadb
+
+<span class="token operator"><span class="token file-descriptor important">9</span>&gt;</span>, md: 查看内存地址上的值
+        md.b 0x2000000 <span class="token number">100</span>: 从内存地址0x2000000开始, 查看0x100个字节并输出值
+        md.w 0x2000000 <span class="token number">100</span>: 从内存地址0x2000000开始, 查看0x100个半字并输出值
+        md.l 0x2000000 <span class="token number">100</span>: 从内存地址0x2000000开始, 查看0x100个字并输出值
+<span class="token number">1</span><span class="token operator"><span class="token file-descriptor important">0</span>&gt;</span>, mw: 修改内存地址上的值, Usage: mw <span class="token punctuation">[</span>.b, .w, .l<span class="token punctuation">]</span> address value
+<span class="token number">1</span><span class="token operator"><span class="token file-descriptor important">1</span>&gt;</span>, go: 执行指定内存地址上的指令, Usage: go address, 如: go 0x2000000
+
+<span class="token number">1</span><span class="token operator"><span class="token file-descriptor important">2</span>&gt;</span>, mmc: sd/mmc接口设备<span class="token punctuation">(</span>sd卡、emmc<span class="token punctuation">)</span>操作命令, 按扇区操作
+        mmc list: 列出所有的mmc设备信息
+        mmc part: 列出当前mmc设备的分区信息
+        mmc dev:  查看当前的mmc设备是第几个
+        mmc erase <span class="token operator">&lt;</span>blk<span class="token operator">&gt;</span> <span class="token operator">&lt;</span>cnt<span class="token operator">&gt;</span>: mmc设备从第blk个扇区开始清零, 共清除cnt个扇区大小
+        mmc <span class="token builtin class-name">read</span> <span class="token operator">&lt;</span>addr<span class="token operator">&gt;</span> <span class="token operator">&lt;</span>blk<span class="token operator">&gt;</span> <span class="token operator">&lt;</span>cnt<span class="token operator">&gt;</span>: mmc设备从第blk个扇区开始, 共读出cnt个扇区到内存地址addr上
+        mmc <span class="token function">write</span> <span class="token operator">&lt;</span>addr<span class="token operator">&gt;</span> <span class="token operator">&lt;</span>blk<span class="token operator">&gt;</span> <span class="token operator">&lt;</span>cnt<span class="token operator">&gt;</span>: 将内存地址addr上的数据写入到mmc设备的第blk个扇区, 共写入cnt个扇区
+
+<span class="token number">1</span><span class="token operator"><span class="token file-descriptor important">3</span>&gt;</span>, ext4ls: 查看存储设备的ext2/3/4分区中的内容, 如: ext4ls mmc <span class="token number">0</span>:2, 查看第0个存储设备的第2个分区
+<span class="token number">1</span><span class="token operator"><span class="token file-descriptor important">4</span>&gt;</span>, ext4load: 从ext2/3/4分区里读出文件到指定的内存地址, 如: ext4load mmc <span class="token number">0</span>:2 0x2000000 /123.txt, 从第0个存储设备的第2个分区的根目录读出123.txt文件到内存地址0x2000000
+
+<span class="token number">1</span><span class="token operator"><span class="token file-descriptor important">3</span>&gt;</span>, fatls: 查看存储设备的fat分区中的内容, 如: fatls mmc <span class="token number">0</span>:1, 查看第0个存储设备的第1个分区
+<span class="token number">1</span><span class="token operator"><span class="token file-descriptor important">4</span>&gt;</span>, fatload: 从fat分区里读出文件到指定的内存地址, 如: fatload mmc <span class="token number">0</span>:1 0x2000000 /zImage, 从第0个存储设备的第1个分区的根目录读出zImage文件到内存地址0x2000000
+<span class="token number">1</span><span class="token operator"><span class="token file-descriptor important">5</span>&gt;</span>, fatwrite: 将内存上的数据存储到fat分区的一个文件里, 如: fatwrite mmc <span class="token number">0</span>:1 0x2000000 /note.txt 0x75, 将内存地址0x2000000开始的0x75个字节数据写入到第0个设备的第1个分区中的note.txt文件
+
+<span class="token number">1</span><span class="token operator"><span class="token file-descriptor important">6</span>&gt;</span>, load: 效果同fatload、ext4load, 适配FAT和EXT文件系统, 常用于将mmc某分区中的文件拷贝到DRAM的某个地址中, 如load mmc <span class="token number">0</span>:1 0x2000000 zImage, 即将mmc0设备1分区的zImage传给DRAM地址0x2000000
+<span class="token number">1</span><span class="token operator"><span class="token file-descriptor important">7</span>&gt;</span>, save: 效果同fatwrite, 适配FAT和EXT文件系统, 常用于将DRAM的某个地址中的数据拷贝到mmc某分区的文件中, 如: load mmc <span class="token number">0</span>:1 0x2000000 note.txt 0x75, 不多解释
+
+<span class="token number">1</span><span class="token operator"><span class="token file-descriptor important">8</span>&gt;</span>, bootcmd: 环境变量命令语句, boot启动linux时即执行此命令中的语句
+<span class="token number">1</span><span class="token operator"><span class="token file-descriptor important">9</span>&gt;</span>, run: 执行指定的环境变量中的语句, 如run bootcmd, 执行环境变量bootcmd中的语句
+<span class="token number">2</span><span class="token operator"><span class="token file-descriptor important">0</span>&gt;</span>, bdinfo: 显示单板信息
+<span class="token number">2</span><span class="token operator"><span class="token file-descriptor important">1</span>&gt;</span>, version: 查看uboot版本
+<span class="token number">2</span><span class="token operator"><span class="token file-descriptor important">2</span>&gt;</span>, ls: 效果同ext4ls、fatls, 适配FAT和EXT文件系统, 用法相同<span class="token punctuation">;</span> 如: <span class="token function">ls</span> mmc <span class="token number">0</span>:1, 不多解释
+<span class="token number">2</span><span class="token operator"><span class="token file-descriptor important">3</span>&gt;</span>, cp: 数据拷贝, 用于将DRAM中的数据从一段内存拷贝到另一段内存中<span class="token punctuation">;</span> Usage: <span class="token function">cp</span> <span class="token punctuation">[</span>.b, .w, .l<span class="token punctuation">]</span> from_addr to_addr size, 如: cp.l 0x8000 0x8100 0x10, 从0x8000拷贝到0x8100, 长度为0x10个内存块<span class="token punctuation">(</span>0x10 * <span class="token number">4</span> <span class="token operator">=</span> <span class="token number">64</span>字节<span class="token punctuation">)</span>
+<span class="token number">2</span><span class="token operator"><span class="token file-descriptor important">4</span>&gt;</span>, cmp: 数据比较, 用于比较DRAM中的两段地址的数据是否相等<span class="token punctuation">;</span> Usage: <span class="token function">cmp</span> <span class="token punctuation">[</span>.b, .w, .l<span class="token punctuation">]</span> addr1 addr2 size, 如: cmp.l 0x8000 0x8100 0x10, 比较0x8000和0x8100的数据是否相等, 比较长度为0x10个内存块<span class="token punctuation">(</span>0x10 * <span class="token number">4</span> <span class="token operator">=</span> <span class="token number">64</span>字节<span class="token punctuation">)</span>
+
+<span class="token number">2</span><span class="token operator"><span class="token file-descriptor important">5</span>&gt;</span>, sf read:  QSPI FLASH读操作, 如: sf <span class="token builtin class-name">read</span>  0x82000000 0x10000 0x20000, 将FLASH中偏移地址为0x10000、长度为0x20000的数据读入<span class="token punctuation">(</span>拷贝<span class="token punctuation">)</span>到内存地址0x82000000中
+<span class="token number">2</span><span class="token operator"><span class="token file-descriptor important">6</span>&gt;</span>, sf write: QSPI FLASH写操作, 如: sf <span class="token function">write</span> 0x82000000 0x10000 0x20000, 将内存中地址为0x82000000、长度为0x20000的数据写入<span class="token punctuation">(</span>拷贝<span class="token punctuation">)</span>到FLASH偏移地址为0x10000处
+<span class="token number">2</span><span class="token operator"><span class="token file-descriptor important">7</span>&gt;</span>, sf erase: QSPI FLASH擦除操作, flash在使用前应先擦除<span class="token punctuation">;</span> 如: sf erase 0x0 0x300000, 擦除FLASH中偏移地址为0, 长度为0x300000的区域
+<span class="token number">2</span><span class="token operator"><span class="token file-descriptor important">8</span>&gt;</span>, sf probe: 检测SPI NOR flash: 在使用write和read操作前一定要先执行检测命令, 如: sf probe <span class="token number">2</span>:0, 选中第2个flash, 并使CS片选信号拉低<span class="token punctuation">(</span>spi有片选线<span class="token punctuation">)</span>
+</code></pre><p>uboot网络配置：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>setenv ipaddr <span class="token number">192.168</span>.253.201     <span class="token comment"># 主板ip</span>
+setenv ethaddr 00:04:9f:04:d2:35  <span class="token comment"># MAC</span>
+setenv gatewayip <span class="token number">192.168</span>.253.001  <span class="token comment"># 网关</span>
+setenv netmask <span class="token number">255.255</span>.255.0      <span class="token comment"># 子网掩码</span>
+setenv serverip <span class="token number">192.168</span>.253.231   <span class="token comment"># 服务器ip</span>
+saveenv
+</code></pre><p>1）ZYNQ启动过程（bit、zImage、dtb、BOOT.bin均放在SD卡同一目录下&lt;FAT32分区&gt;，在uboot命令行依次输入如下命令）：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>setenv bitstream_load_address 0x100000
+setenv bitstream_image Zynq_Block_wrapper.bit
+setenv bitstream_size 0x300000
+setenv kernel_image zImage
+setenv devicetree_image system-top.dtb
+
+setenv sdboot <span class="token string">'if mmcinfo; then run uenvboot; echo Copying Linux from SD to RAM... &amp;&amp; load mmc 0 ${bitstream_load_address} ${bitstream_image} &amp;&amp; fpga loadb 0 ${bitstream_load_address} ${bitstream_size} &amp;&amp; load mmc 0 ${kernel_load_address} ${kernel_image} &amp;&amp; load mmc 0 ${devicetree_load_address} ${devicetree_image} &amp;&amp; bootz ${kernel_load_address} - ${devicetree_load_address}; fi'</span>
+
+run sdboot
+</code></pre><p>其中，mmc 0等同于“mmc 0:1”，即：mmc 0默认表示第1个分区。<br>
+首先指定各个文件（内核、设备树、比特流）的名称和起始地址、大小，再保存加载命令到“sdboot”脚本中（下次启动时可以直接运行脚本，无需再次输入这一大堆命令），最后运行脚本，启动内核。<br>
+需要注意，ZYNQ的bitstream文件存在文件头，若使用Xilinx SDK打包成BOOT.bin，无需理会这一点；若是在uboot中单独加载bit文件，需注意bit文件头的处理。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>fpga load:  用于加载已去掉文件头的bitstream文件
+fpga loadb: 用于加载未去掉文件头的bitstream文件<span class="token punctuation">;</span> Usage: fpga loadb <span class="token punctuation">[</span>dev<span class="token punctuation">]</span> <span class="token punctuation">[</span>addr<span class="token punctuation">]</span> <span class="token punctuation">[</span>size<span class="token punctuation">]</span>
+</code></pre><p>2）QSPI FLASH启动uboot（仅供参考）：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>setenv kernel_qspi_address 0x800000
+setenv devicetree_qspi_address 0xC00000
+
+setenv qspiboot <span class="token string">'echo Copying Linux from QSPI flash to RAM… &amp;&amp; sf probe &amp;&amp; sf read ${kernel_load_address} ${kernel_qspi_address} ${kernel_size} &amp;&amp; sf read ${devicetree_load_address} ${devicetree_qspi_address} ${devicetree_size} &amp;&amp; bootz ${kernel_load_address} - ${devicetree_load_address}'</span>
+
+run qspiboot
+</code></pre><p>3）AM4378启动内核<br>
+启动相关文件（MLO/FSBL、u-boot.bin/u-boot.img、zImage、xxxxx.dtb）放到SD卡boot分区（FAT32）；rootfs.tar.gz解压至SD卡root分区（ext4）：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">sudo</span> <span class="token function">tar</span> <span class="token parameter variable">-xzvf</span> rootfs.tar.gz <span class="token parameter variable">-C</span> /media/<span class="token variable"><span class="token variable">$(</span><span class="token function">users</span><span class="token variable">)</span></span>/root/
+</code></pre><p>启动命令和ZYNQ类似：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>setenv kernel_image zImage
+setenv devicetree_image board-am437x-develop.dtb
+setenv kernel_load_addr 0x80800000
+setenv dtb_load_addr 0x83000000
+
+setenv bootargs <span class="token string">'console=ttyS0,115200 root=/dev/mmcblk0p2 rw rootwait'</span>
+setenv sdboot <span class="token string">'if mmcinfo; then load mmc 0 ${kernel_load_addr} ${kernel_image} &amp;&amp; load mmc 0 ${dtb_load_addr} ${devicetree_image} &amp;&amp; bootz ${kernel_load_addr} - ${dtb_load_addr}; fi'</span>
+
+saveenv
+run sdboot
+</code></pre><h5 id="43-镜像更新flash">4.3. 镜像更新：flash </h5>
+<p>前提是芯片支持从QSPI FLASH启动，如ZYNQ。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>观察设备树文件, 分区1用于启动uboot, 分区3用于启动内核<span class="token punctuation">;</span>
+先准备BOOT.bin、image.ub文件, 可存放于SD卡, 或通过nfs传到根文件目录中<span class="token punctuation">;</span>
+
+擦除flash设备: flash_erase /dev/mtd0 <span class="token number">0</span> <span class="token number">0</span>        <span class="token comment"># 0 0 表示擦除整个分区</span>
+拷贝至flash中: flashcp BOOT.bin /dev/mtd0
+擦除flash设备: flash_erase /dev/mtd2 <span class="token number">0</span> <span class="token number">0</span>        <span class="token comment"># 0 0 表示擦除整个分区</span>
+拷贝至flash中: flashcp image.ub /dev/mtd2
+</code></pre><h5 id="44-镜像更新mmc">4.4. 镜像更新：mmc </h5>
+<p>一种比较快捷的方法，直接将mmc分区挂载到/boot路径，然后替换掉里面的镜像、设备树文件。比如：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">mount</span> /dev/mmcblk1p1 /boot                      <span class="token comment"># 仅举例, 应按实际分区挂载</span>
+<span class="token punctuation">..</span>.                                             <span class="token comment"># 使用cp命令拷贝最新镜像更新</span>
+<span class="token function">umount</span> /dev/mmcblk1p1
+<span class="token function">reboot</span>                                          <span class="token comment"># 重启生效</span>
+</code></pre>
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>

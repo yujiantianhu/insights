@@ -1,0 +1,857 @@
+<!DOCTYPE html><html><head>
+      <title>07_外设驱动及其算法</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:////home/heavenfox/.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.8.22/crossnote/dependencies/katex/katex.min.css">
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script>
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<h1 align="center">第7章 外设驱动及其算法</h1>
+<p align="center">作者：杨雨俊（Night-Rain.Yang）</p>
+<hr>
+<p><strong><a href="00_%E7%9B%AE%E5%BD%95.html"># 点击此处回到上层目录</a></strong></p>
+<hr>
+<p><strong>目录</strong></p>
+<ul>
+<li><a href="#1-%E6%B8%A9%E5%BA%A6%E4%BC%A0%E6%84%9F%E5%99%A8">1. 温度传感器</a>
+<ul>
+<li><a href="#11-ds18b20">1.1. DS18B20</a></li>
+</ul>
+</li>
+<li><a href="#2-%E8%B6%85%E5%A3%B0%E6%B3%A2%E4%BC%A0%E6%84%9F%E5%99%A8">2. 超声波传感器</a></li>
+<li><a href="#3-%E6%98%BE%E7%A4%BA%E5%B1%8F">3. 显示屏</a>
+<ul>
+<li><a href="#31-%E7%82%B9%E9%98%B5%E4%B8%8E%E5%AD%97%E5%BA%93">3.1. 点阵与字库</a></li>
+<li><a href="#32-bmp">3.2. BMP</a></li>
+</ul>
+</li>
+<li><a href="#4-%E8%A7%A6%E6%91%B8%E5%B1%8F">4. 触摸屏</a>
+<ul>
+<li><a href="#41-%E7%94%B5%E9%98%BB%E5%B1%8F">4.1. 电阻屏</a></li>
+</ul>
+</li>
+<li><a href="#5-sd%E5%8D%A1">5. SD卡</a>
+<ul>
+<li><a href="#51-%E5%AF%84%E5%AD%98%E5%99%A8">5.1. 寄存器</a></li>
+<li><a href="#52-%E5%91%BD%E4%BB%A4%E4%B8%8E%E6%95%B0%E6%8D%AE%E6%A0%BC%E5%BC%8F">5.2. 命令与数据格式</a></li>
+<li><a href="#53-%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B">5.3. 工作流程</a></li>
+</ul>
+</li>
+<li><a href="#6-lvgl">6. LVGL</a></li>
+<li><a href="#7-modbus">7. Modbus</a></li>
+</ul>
+<hr>
+<h4 id="1-温度传感器">1. 温度传感器 </h4>
+<p>在工业生产过程中，高温常常是引起设备故障、线路受损的的重要原因，故需使用温度监控的传感器件，以实时观察温度变化。很多传感器的测量精度都是基于一定的温度下，如设定为常温、20℃等，当温度上浮或下降较大时，传感器测量精度将产生波动，影响系统整体判断，此时引入温度传感器，能够起到温度补偿的作用，让传感器的测量结果根据实际温度进行自我调节。</p>
+<h5 id="11-ds18b20">1.1. DS18B20 </h5>
+<p>DS18B20是一种具有高测量精度的温度传感器，易于扩展，质量轻，体积小。不同传感器内部ROM的64位序列号各不相同，再加上DS18B20本身使用单总线进行通信，是以，CPU可在一根总线上接多个温度传感器。<br>
+DS18B20外部引脚较少，除了接电源和地的两个必要引脚外，数据收发均通过数据线DQ实现，且有着严格的通信时序，其各种信号触发过程如下所示。</p>
+<p>1）复位总线</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>拉低DQ引脚电平 ---&gt; 延时750us ---&gt; 复位结束, 拉高DQ引脚电平 ---&gt; 延时15us, 释放总线
+</code></pre><p>2）读数据</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>拉低DQ引脚电平 ---&gt; 延时2us ---&gt; 拉高DQ引脚电平 ---&gt; 延时12us ---&gt; 读取引脚数据 ---&gt; 延时50us
+</code></pre><p>3）写数据</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>                   |---&gt; 写入的数据为1 ---&gt; 延时2us ---&gt; 拉高DQ引脚电平 ---&gt; 延时60us
+拉低DQ引脚电平 ---&gt; |
+                   |---&gt; 写入的数据为0 ---&gt; 延时60us ---&gt; 拉高DQ引脚电平 ---&gt; 延时2us
+</code></pre><p>若要确定DS18B20的下一步工作状态，如写数据或读数据，需要事先给它发送命令，即通讯过程为先写命令，后写或读数据。读数据时，应按先低位后高位的顺序读取12位温度AD采样值，其工作过程如下所示。</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>复位 ---&gt; 发送0xCC命令 ---&gt; 发送0x44命令 ---&gt; 复位 ---&gt; 发送0xCC命令 ---&gt; 发送0xBE命令
+</code></pre><p>各命令及其含义为：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0xCC</td>
+<td>SKIP ROM，跳过对ROM寻址。适用于仅有一个DS18B20的情况</td>
+</tr>
+<tr>
+<td>0x44</td>
+<td>开始温度转换</td>
+</tr>
+<tr>
+<td>0xBE</td>
+<td>读存储器</td>
+</tr>
+</tbody>
+</table>
+<p>传感器的测温范围在-55 ～ +125℃之间，AD采样精度为12位，其中低4位为小数位，小数精度为“2 ^（-4）= 0.0625℃”。由于采集到的二进制数据不包含小数点，故若要将其转换为十进制温度值，需乘以0.0625。软件设计方面，由于单精度浮点变量类型float在计算时会丢失精度，故可将浮点计算问题转换为整数来计算。首先将测温结果放大十倍，即二进制转十进制时仅乘以0.625，因为0.625 = 5/8，可由移位运算分两步进行求解。设采集到的温度二进制值为temp_2，最终转化为十进制的温度值为temp_10，中间变量为temp，则：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>    temp <span class="token operator">=</span> <span class="token punctuation">(</span>temp_2 <span class="token operator">&lt;&lt;</span> <span class="token number">2</span><span class="token punctuation">)</span> + <span class="token punctuation">(</span>temp_2 <span class="token operator">&lt;&lt;</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    temp_10 <span class="token operator">=</span> <span class="token punctuation">(</span>temp <span class="token operator">&gt;&gt;</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><h4 id="2-超声波传感器">2. 超声波传感器 </h4>
+<p>超声波测距传感器，顾名思义，是通过声波反射的原理来得到车与障碍之间的距离，由CPU软件代码实现对距离的判断及对障碍的规避。超声波亦属于声波，其频率一般在20KHz以上，人耳不能听到。超声波传感器是由一个声波发射器和一个接收器作为声波的产生及接收，当声波发送出去后，遇障反射回到接收器，若障碍物为斜面或是凹凸不平的表面，声波将在障碍物处以不同角度发射到另一处，此时接收器接收不到回声，或接收到的回声信号微弱，从而导致测距精度的下降。当环境有浓雾、沙尘或降雨时，声音的传播受到削弱，也将引起测距的不准确。<br>
+传感器测距采用的方式其实是测时间，由于一定温度下声速波动较小，固定为一个数值，声波发送后到达障碍物的距离与障碍物反射回到接收器的距离同长，故而时间相等，由时间和速度即可得到距离。<br>
+超声波传感器一般有一个信号输出引脚，可接到CPU的输入捕获（CAP）引脚，当前方有障，声波反射，若接收器能接收到反射后的超声波信号，则通过该信号输出引脚发出信号（比如将电平自动拉高）；CPU的内部捕获功能可测取电平的上升沿和下降沿时间值，取差值计算间隔，高电平持续的时间即为声波来回的总时间。</p>
+<p>设声速为v，单位为cm/us，声波一个来回消耗的总时间为t，即声波到达障碍物和障碍物回到接收器的时间均为0.5t，取智能车与障碍物的距离为d，单位为cm，声波每传播1cm所需的时间为t1。所有时间单位均取us，则：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>    t1 <span class="token operator">=</span> <span class="token number">1</span> / <span class="token function">v</span>
+</code></pre><p>当处于常温，且传播介质为空气的条件下：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>    <span class="token function">v</span> <span class="token operator">=</span> 343m/s <span class="token operator">=</span> <span class="token number">0</span>.0343cm/us
+</code></pre><p>则根据速度与距离的关系，有如下公式：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>    d <span class="token operator">=</span> <span class="token number">0.0343</span> * <span class="token number">0</span>.5t
+</code></pre><p>这样一来，求解距离掺杂了浮点数运算，对于CPU的运算处理速度较为不利，从程序优化的角度出发，应将浮点数运算转化为整数求解。由于超声波测距最终得到的时间值为t，且声波来回走过的距离为2d，即代表声波经历的时间为：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>    t <span class="token operator">=</span> 2d * t1
+</code></pre><p>故：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>    d <span class="token operator">=</span> t / <span class="token punctuation">(</span><span class="token number">2</span> * t1<span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token punctuation">(</span>t * <span class="token function">v</span><span class="token punctuation">)</span> / <span class="token number">2</span> <span class="token operator">=</span> <span class="token punctuation">(</span>t * <span class="token number">0.0343</span><span class="token punctuation">)</span> / <span class="token number">2</span> <span class="token operator">=</span> t / <span class="token number">58</span>  <span class="token comment"># 近似</span>
+</code></pre><p>所以我们要得到距离长度，只需将每次测得的时间除以58即可。</p>
+<h4 id="3-显示屏">3. 显示屏 </h4>
+<h5 id="31-点阵与字库">3.1. 点阵与字库 </h5>
+<p>在液晶显示屏上画点，即在某个像素点上设置颜色。LCD常以RGB格式存储颜色数据，常见有RGB565（红色占高5位，绿色占中间6位，蓝色占低5位，共16位）、RGB888（红绿蓝各占8位，共24位）、ARGB888（在RGB888基础上增加透明度，凑成32位；透明度在高8位，RGB在低24位）等。比如ARGB888，在对屏幕画点时，CPU要给LCD发送一个32位的颜色数据，用来确定像素点的颜色，若发送多个32位数据，可描绘多个像素点，当按照某个字符的形状描绘像素点时，屏幕即可显示出该字符。<br>
+在液晶显示屏上写字符，实际上也是画点。但各字符形状不同，不能统一地按照一个方向画点，而需要一套包含像素点数据的字库，即字符取模。字符取模就是将字符的形状映射在LCD的像素点栅格上，通过专门的取模软件得到应映射到的像素点位置信息，也就是点阵；这些信息一般以字符型常量表示，而一个字符型长度为8位，每一位均表示一个像素点，若要在某个像素点上写入颜色，则将对应的那一位置1，反之置0。</p>
+<p>如对汉字“福”进行取模，设定其显示大小为16行*16列，则其将共占用256个像素点，且每行占用16个。由于一个字符型长度仅8位，故要完整地表示福字的一行，需要两个字符型常量，以第2行为例，福字在第3列、第7列～第15列均有显示，则其取模后的字符型常量为0b0010 0011，1111 1110（最高位即栅格最左侧），亦即十六进制0x23和0xFE。逐行取模，再由软件逐行打印出来（对于0x23和0xFE，循环读位，为1则写前景色，为0则跳过或者写背景色）。<br>
+设某个要显示的汉字、数字、符号或字母的显示高度为h，宽度为w，即显示的大小为“h * w”，则经取模软件可得到h行、w列的模型，则每行得到的字符型常量的个数可由h除以字符型长度8得到，若结果为小数，则将结果直接加1后取整。用m来表示所有的字符型常量个数，那么，w行共有字符型常量个数为：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>    m <span class="token operator">=</span> w * q
+</code></pre><p>当h、w均为16时，取模后每行的字符型常量个数为2，其所得字库的数据总量m即为32个。</p>
+<h5 id="32-bmp">3.2. BMP </h5>
+<p>一张.bmp格式的图片，如果当成二进制文件打开，可以分为两个部分：头部信息（前54字节）和图片像素数据。头部信息又可分为两部分，一个是文件头，另一个是信息头，前者共占14个字节，后者则占（54 - 14）个字节。<br>
+先看文件头，它的内容极为简单，主要是用来识别是不是bmp图片的：</p>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>大小</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>type</td>
+<td>2字节</td>
+<td>固定为4d42，对应ascii值'B'（0x42），'M'（0x4D），表示是bmp</td>
+</tr>
+<tr>
+<td>size</td>
+<td>4字节</td>
+<td>bmp文件大小（单位：字节）</td>
+</tr>
+<tr>
+<td>保留</td>
+<td>4字节</td>
+<td>-</td>
+</tr>
+<tr>
+<td>offset</td>
+<td>4字节</td>
+<td>位图文件头 + 位图信息头 + 调色板</td>
+</tr>
+</tbody>
+</table>
+<p>用一个结构体表示为：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdint.h&gt;</span></span>
+
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">bmp_file_header</span>
+<span class="token punctuation">{</span>
+    <span class="token class-name">uint16_t</span> picType<span class="token punctuation">;</span>
+    <span class="token class-name">uint32_t</span> bmpSize<span class="token punctuation">;</span>   
+
+    <span class="token class-name">uint16_t</span> reserved1<span class="token punctuation">;</span> 
+    <span class="token class-name">uint16_t</span> reserved2<span class="token punctuation">;</span> 
+    <span class="token class-name">uint32_t</span> offsetbit<span class="token punctuation">;</span> 
+
+<span class="token punctuation">}</span> <span class="token keyword keyword-__attribute__">__attribute__</span><span class="token punctuation">(</span><span class="token punctuation">(</span>packed<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>信息头共占40个字节，用来描述本张图像的基本信息：</p>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>大小</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>infosize</td>
+<td>4字节</td>
+<td>信息头的大小（单位：字节）</td>
+</tr>
+<tr>
+<td>width</td>
+<td>4字节</td>
+<td>图像宽度（单位：像素点）</td>
+</tr>
+<tr>
+<td>height</td>
+<td>4字节</td>
+<td>图像高度（单位：像素点），正数表示从左下开始扫描；负数为左上</td>
+</tr>
+<tr>
+<td>plane</td>
+<td>2字节</td>
+<td>颜色平面书，固定为1</td>
+</tr>
+<tr>
+<td>bbp</td>
+<td>2字节</td>
+<td>每个像素点的位数：1、4、8、16、24、32</td>
+</tr>
+<tr>
+<td>comp</td>
+<td>4字节</td>
+<td>compression，数据压缩属性</td>
+</tr>
+<tr>
+<td>size</td>
+<td>4字节</td>
+<td>图像数据的大小（单位：字节）</td>
+</tr>
+<tr>
+<td>x</td>
+<td>4字节</td>
+<td>水平分辨率（单位：像素点/米）</td>
+</tr>
+<tr>
+<td>y</td>
+<td>4字节</td>
+<td>垂直分辨率（单位：像素点/米）</td>
+</tr>
+<tr>
+<td>color index</td>
+<td>4字节</td>
+<td>调色板中的颜色索引数。16位和24位真彩不用调色板。此项为0</td>
+</tr>
+<tr>
+<td>important Index</td>
+<td>4字节</td>
+<td>索引数中对图像有重要影响的数目，为0表示都重要</td>
+</tr>
+</tbody>
+</table>
+<p>用一个结构体表示为：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdint.h&gt;</span></span>
+
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">bmp_info_header</span>
+<span class="token punctuation">{</span>
+    <span class="token class-name">uint32_t</span> infoSize<span class="token punctuation">;</span>     
+    <span class="token class-name">int32_t</span> width<span class="token punctuation">;</span>            
+    <span class="token class-name">int32_t</span> height<span class="token punctuation">;</span>                     
+    <span class="token class-name">uint16_t</span> plane<span class="token punctuation">;</span>        
+    <span class="token class-name">uint16_t</span> pixelbit<span class="token punctuation">;</span>     
+    <span class="token class-name">uint32_t</span> compression<span class="token punctuation">;</span>  
+    <span class="token class-name">uint32_t</span> imageSize<span class="token punctuation">;</span>    
+    <span class="token class-name">uint32_t</span> X_pixelPerM<span class="token punctuation">;</span>  
+    <span class="token class-name">uint32_t</span> Y_pixelPerM<span class="token punctuation">;</span>  
+    <span class="token class-name">uint32_t</span> colorIndex<span class="token punctuation">;</span>   
+    <span class="token class-name">uint32_t</span> importanIndex<span class="token punctuation">;</span>
+
+<span class="token punctuation">}</span>  <span class="token keyword keyword-__attribute__">__attribute__</span><span class="token punctuation">(</span><span class="token punctuation">(</span>packed<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><h4 id="4-触摸屏">4. 触摸屏 </h4>
+<p>触摸屏按其触控原理，可有两种类型：电阻式和电容式；电阻式触摸屏一次只能感应一个按压点，且触控时必须要施加一定的压力，用久了会使屏幕表面出现划痕，影响视觉效果，但电阻屏对于恶劣的环境具有一定的适应能力，且成本较低，在工业控制上也具备一定优势。</p>
+<h5 id="41-电阻屏">4.1. 电阻屏 </h5>
+<p>电阻触摸屏由表面硬涂层、两个ITO层、间隔点和玻璃底层构成，覆盖在液晶屏之上。表面硬涂层为人可见可摸的显示屏表层，可对屏幕起到保护作用；在它下方为一层ITO涂层，可导电；ITO涂层下方为均匀分布的、留有缝隙的间隔点，间隔点往下也是一层ITO涂层，再往下则是对整个触摸屏起承载作用的玻璃底层。</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>    表面硬涂层
+    ITO涂层
+    间隔点(各点之间存在空隙)
+    ITO涂层
+    玻璃底层
+</code></pre><p>当触摸屏表面受到按压作用时，表面硬涂层和ITO层受力变形，在间隔点空隙处凹陷，使得上下两层ITO层接触，由于ITO层为导电层，接触后将使两层导通，在触摸处将涂层的电阻分为两部分。为能检测到电阻变化产生的电压变化，在两层ITO层上引出四个电极，分别为X+、X-、Y+，Y-。根据电阻分压的原理，按压位置的不同势必使上下层接触的位置不同，各层分隔的电阻也不同，从而影响电压大小，那么检测电压值，即检测触摸位置。由闭合回路欧姆定律，同一电源电压下，元件的电阻越大，分到的电压越大，二者成正比关系。以此为依据，推导出触摸坐标与电压量的关系式。<br>
+ITO涂层的XY坐标可互相配合采集电压。有触屏按压时，要分别求取XY坐标，需分两次进行：第一次求X坐标，在X+电极施加一定的参考电压，使X+、X-构成匀强电场，按压屏幕时，X+、X-之间被触点隔开，形成不同的两个电阻，此时Y+可用于电压采集，使用AD采样芯片可读取到12位AD值。按压点离X+越近，采集到的电压AD值就越大。第二次求取Y坐标，采用一样的方法，但参考电压要加在Y+电极，从X+处采集电压AD值。按压点离Y+越近，采集到的电压AD值就越大。依据电压AD值与坐标大小的线性关系，可建立一次函数关系式，设X、Y坐标分别为x、y，电压AD值为Vx、Vy，比例系数为k1、k2，偏移量为b1、b2，则：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>    x <span class="token operator">=</span> k1 * Vx + b1
+    y <span class="token operator">=</span> k2 * Vy + b2
+</code></pre><p>只要求出比例系数和偏移量，就能确定电压与坐标的对应关系。在数学计算中，常用两点法来求取一次函数解析式，即，在屏幕上两个坐标已知的位置分别按压，将获取到的电压数字量与坐标值联立方程，则可求解。</p>
+<h4 id="5-sd卡">5. SD卡 </h4>
+<p>SD卡是一个存储设备，日常使用已有基本了解，不需要额外介绍它的用法。我们常见的SD卡，一般支持两种通信方式，一个是SPI，全双工单线传输，一次只能传输1bit；另一个是SDIO和MMC，一般为4线传输，即一次性可以传送半个字节。对于SPI，遵循SPI通信协议的时序即可，而后者，根据CPU的芯片手册，或官方SDK的用例，操作接口寄存器也就可以了，如imx6ul的usdhc接口。<br>
+随着技术发展，SD卡已衍生出多种规格。按照不同划分方式，分布如下。</p>
+<ul>
+<li>1）按容量区分</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>描述</th>
+<th>容量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SDSC</td>
+<td>Standard Capacity SD Memory Card，标准容量卡</td>
+<td>&lt;= 2GB</td>
+</tr>
+<tr>
+<td>SDHC</td>
+<td>High Capacity SD Memory Card，高容量卡</td>
+<td>2GB ~ 32GB</td>
+</tr>
+<tr>
+<td>SDXC</td>
+<td>Extended Capacity SD Memory Card，扩展容量卡</td>
+<td>32GB ~ 2TB</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>2）按电压范围区分</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>操作电压范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High Voltage SD Memory Card</td>
+<td>2.7-3.6V</td>
+</tr>
+<tr>
+<td>UHS-II SD Memory Card</td>
+<td>VDD1: 2.7-3.6V, VDD2: 1.70-1.95V</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>3）按速度模式区分</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>供电电压</th>
+<th>频率上限</th>
+<th>速度上限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Default Speed mode</td>
+<td>3.3V</td>
+<td>25MHz</td>
+<td>12.5MB/s</td>
+</tr>
+<tr>
+<td>High Speed mode</td>
+<td>3.3V</td>
+<td>50MHz</td>
+<td>25MB/s</td>
+</tr>
+<tr>
+<td>SDR12</td>
+<td>1.8V</td>
+<td>25MHz</td>
+<td>12.5MB/s</td>
+</tr>
+<tr>
+<td>SDR25</td>
+<td>1.8V</td>
+<td>50MHz</td>
+<td>25MB/s</td>
+</tr>
+<tr>
+<td>SDR50</td>
+<td>1.8V</td>
+<td>100MHz</td>
+<td>50MB/s</td>
+</tr>
+<tr>
+<td>SDR104</td>
+<td>1.8V</td>
+<td>208MHz</td>
+<td>104MB/s</td>
+</tr>
+<tr>
+<td>DDR50</td>
+<td>1.8V</td>
+<td>50MHz</td>
+<td>50MB/s</td>
+</tr>
+<tr>
+<td>UHS156</td>
+<td>-</td>
+<td>26MHz - 52MHz</td>
+<td>1.56Gbps</td>
+</tr>
+</tbody>
+</table>
+<p>观察上述数据, 速度很多都是频率的1/2：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>对于SDR: 
+    Single Date Rate, 单边沿采样, 一个周期仅采集一次数据(1bit), 4根数据线即4bits. 
+    假设是SDR25, freq = 50MHz, 每秒传输的容量 = (50MHz * 4bits) / 8bits = 50MHz * 0.5bytes = 25Mbytes;
+
+对于DDR: 
+    Double Data Rate, 双边沿采样, 一个周期可采集两次数据(2bit), 4根数据线即8bits. 
+    假设是DDR50, freq = 50MHz, 每秒传输的容量 = (50MHz * 8bits) / 8bits = 50MHz * 1.0bytes = 50Mbytes;
+
+UHS是Ultra High Speed的缩写, UHS-I 最高传输速度(理论值)为104MB/s，而UHS-II最高传输速度达312MB/s, 是UHS-I的3倍.
+</code></pre><ul>
+<li>4）按速度等级区分</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>等级</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Class 0</td>
+<td>这种卡没有性能要求</td>
+</tr>
+<tr>
+<td>Class 2</td>
+<td>要求在"Default Speed mode"下, 性能至少要达到 2MB/s</td>
+</tr>
+<tr>
+<td>Class 4</td>
+<td>要求在"Default Speed mode"下, 性能至少要达到 4MB/s</td>
+</tr>
+<tr>
+<td>Class 6</td>
+<td>要求在"Default Speed mode"下, 性能至少要达到 6MB/s</td>
+</tr>
+<tr>
+<td>Class 10</td>
+<td>要求在"High Speed mode"下, 性能至少要达到 10MB/sec</td>
+</tr>
+</tbody>
+</table>
+<h5 id="51-寄存器">5.1. 寄存器 </h5>
+<p>SD卡由存储单元（Memory Core）、存储单元接口（Memory Core Interface）、电源检测（Power Detection）、卡及接口控制单元（Card Interface Controller）、接口驱动（Interface Driver），5个部分组成。<br>
+其中卡及接口控制单元为SD卡的寄存器所在，获取卡信息、配置卡属性等操作均需经由控制单元。一共有8个寄存器：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>寄存器      含义                             大小        内容
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+CID         Card indentification            128bits     制造商ID, 产品名称, 版本, 序列号, 制造日期等
+RCA         Relative card address           16bits      相对地址, 主机与卡通讯的直接手段 (SPI不使用RCA)
+DSR         Driver Stage Register           16bits      配置卡的输出驱动, 如block count, block size等
+CSD         Card Specific Data              128bits     包含访问该卡数据的必要配置信息, 如数据块长度, 数据传输速率, 数据读写处理时间, device size, 可擦除扇区的大小, 写保护使能等
+SCR         SD Configuration Register       64bits      提供SD卡的特殊特性信息, 包括卡的版本(1.0/2.0/3.0), 数据总线宽度等
+OCR         Operation condition register    32bits      如供电电压
+SSR         SD Status                       512bits     information about the card proprietary features
+CSR         Card Status                     32bits      information about the card status
+</code></pre><h5 id="52-命令与数据格式">5.2. 命令与数据格式 </h5>
+<p>一般需要固定的数据格式作为命令，发送到SD卡以获取某一个寄存器的信息。一条数据帧由以下几部分组成：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>起始位   +  传输位   +  命令索引    +   参数    +   CRC   +   停止位
+------------------------------------------------------------------
+bit47       bit46     bit[45:40]    bit[39:8]   bit[7:1]     bit0
+ |            |           |             |          |          |
+ |————————————|———————————|             |          |——————————|
+            8bits                     32bits            8bits
+</code></pre><p>起始位：固定为0；<br>
+传输位：数据帧为命令时固定为1；数据帧为响应时固定为0；<br>
+CRC：CRC7校验位；<br>
+停止位：与起始位相反，固定为1。</p>
+<p>以上4个作为数据帧的帧头、校验和帧尾，而数据核心在于命令索引和参数。命令索引表示本次数据帧的目的，如希望读取CID寄存器、开始读/写/擦除数据块等；参数则为配套命令索引的内容，比如要读写数据块，就需以数据块的起始位置作为参数。<br>
+命令索引有4种类型：</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>术语缩写</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无响应广播命令</td>
+<td>bc</td>
+<td>发送到所有卡, 不返回任务响应</td>
+</tr>
+<tr>
+<td>带响应广播命令</td>
+<td>bcr</td>
+<td>发送到所有卡, 同时接收来自所有卡的响应</td>
+</tr>
+<tr>
+<td>寻址命令</td>
+<td>ac</td>
+<td>发送到选定卡, DAT线无数据传输</td>
+</tr>
+<tr>
+<td>寻址数据传输命令</td>
+<td>adtc</td>
+<td>发送到选定卡, DAT线有数据传输</td>
+</tr>
+</tbody>
+</table>
+<p>对于使用4根数据线（DATA0 ~ DATA1）的SD卡，每次传输4bit数据，每根数据线都必须有起始位，停止位和CRC位；CRC位每根数据线都要分别检查，并把检查结果汇总然后在数据传输完后通过DATA0反馈给主机。且：</p>
+<ul>
+<li>1）对于8bit宽的数据包，先发低字节再发高字节，每个字节先发高位再发低位；</li>
+<li>2）对于宽位数据包（512bit），主机发出ACMD13命令后，SD卡将SSR寄存器内容通过DAT线发送给主机。</li>
+</ul>
+<p>这里的ACMD13，就是上文所述的命令索引。SD卡有如下命令（部分）：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>类型</th>
+<th>响应类型</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CMD0</td>
+<td>bc</td>
+<td>-</td>
+<td>卡复位至idle状态</td>
+</tr>
+<tr>
+<td>CMD1</td>
+<td>bcr</td>
+<td>R3</td>
+<td>通知所有卡通过CMD线返回操作条件（OCR）</td>
+</tr>
+<tr>
+<td>CMD2</td>
+<td>bcr</td>
+<td>R2</td>
+<td>通知所有卡通过CMD线返回CID值</td>
+</tr>
+<tr>
+<td>CMD3</td>
+<td>bcr</td>
+<td>R6</td>
+<td>通知所有卡发布新RCA</td>
+</tr>
+<tr>
+<td>CMD4</td>
+<td>bc</td>
+<td>-</td>
+<td>编程所有卡的DSR</td>
+</tr>
+<tr>
+<td>CMD6</td>
+<td>adtc</td>
+<td>R1</td>
+<td>功能模式切换（速度，功率等）</td>
+</tr>
+<tr>
+<td>CMD7</td>
+<td>ac</td>
+<td>R1</td>
+<td>选择/取消选择RCA地址卡</td>
+</tr>
+<tr>
+<td>CMD8</td>
+<td>bcr</td>
+<td>R7</td>
+<td>发送SD卡接口条件，包含主机支持的电压信息，并询问卡是否支持</td>
+</tr>
+<tr>
+<td>CMD9</td>
+<td>ac</td>
+<td>R2</td>
+<td>读取选定卡的CSD寄存器内容</td>
+</tr>
+<tr>
+<td>CMD10</td>
+<td>ac</td>
+<td>R2</td>
+<td>读取选定卡的CID寄存器内容</td>
+</tr>
+<tr>
+<td>CMD11</td>
+<td>adtc</td>
+<td>R1</td>
+<td>电压切换；使用的前提是ACMD41响应中包含有1.8V支持</td>
+</tr>
+<tr>
+<td>CMD12</td>
+<td>ac</td>
+<td>R1b</td>
+<td>强制卡停止传输</td>
+</tr>
+<tr>
+<td>CMD13</td>
+<td>ac</td>
+<td>R1</td>
+<td>读取选定卡的状态寄存器内容</td>
+</tr>
+<tr>
+<td>CMD15</td>
+<td>ac</td>
+<td>-</td>
+<td>使选定卡进入“inactive”状态</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CMD16</td>
+<td>ac</td>
+<td>R1</td>
+<td>对于SDSC，设置卡命令的长度；对于SDHC，块命令长度固定为512字节</td>
+</tr>
+<tr>
+<td>CMD17</td>
+<td>adtc</td>
+<td>R1</td>
+<td>对于SDSC，读取块的大小为CMD16设定的值；对于SDHC，读取块的大小为512字节</td>
+</tr>
+<tr>
+<td>CMD18</td>
+<td>adtc</td>
+<td>R1</td>
+<td>连续从SD卡读取数据块，直到被CMD12中断。每块长度同CMD17</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CMD20</td>
+<td>adtc</td>
+<td>R1</td>
+<td>持续写数据到卡，直到传输停止为止</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CMD24</td>
+<td>adtc</td>
+<td>R1</td>
+<td>对于SDSC，写入块的大小为CMD16设定的值；对于SDHC，写入块的大小为512字节</td>
+</tr>
+<tr>
+<td>CMD25</td>
+<td>adtc</td>
+<td>R1</td>
+<td>连续从SD卡写入数据块，直到被CMD12中断。每块长度同CMD17</td>
+</tr>
+<tr>
+<td>CMD26</td>
+<td>adtc</td>
+<td>R1</td>
+<td>对CID的可编程位进行编程</td>
+</tr>
+<tr>
+<td>CMD27</td>
+<td>adtc</td>
+<td>R1</td>
+<td>对CSD的可编程位进行编程</td>
+</tr>
+<tr>
+<td>CMD28</td>
+<td>ac</td>
+<td>R1b</td>
+<td>设置写保护</td>
+</tr>
+<tr>
+<td>CMD29</td>
+<td>ac</td>
+<td>R1b</td>
+<td>取消写保护</td>
+</tr>
+<tr>
+<td>CMD30</td>
+<td>actc</td>
+<td>R1</td>
+<td>读取当前写保护的状态</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CMD32</td>
+<td>ac</td>
+<td>R1</td>
+<td>设置擦除的起始块地址</td>
+</tr>
+<tr>
+<td>CMD33</td>
+<td>ac</td>
+<td>R1</td>
+<td>设置擦除的结束块地址</td>
+</tr>
+<tr>
+<td>CMD38</td>
+<td>ac</td>
+<td>R1b</td>
+<td>擦除预先选定的块</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CMD42</td>
+<td>adtc</td>
+<td>R1b</td>
+<td>加锁/解锁SD卡</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CMD55</td>
+<td>ac</td>
+<td>R1</td>
+<td>指定下个命令为特定应用命令，不是标准命令</td>
+</tr>
+<tr>
+<td>CMD56</td>
+<td>adtc</td>
+<td>R1b</td>
+<td>通用命令，或者特定应用命令中，用于传输一个数据块。最低位为1表示读数据，为0表示写数据</td>
+</tr>
+</tbody>
+</table>
+<p>CMD后面的数字就是该命令的值，比如CMD1，值就是1，数据帧中紧跟传输位的命令索引直接填0x1，便能代表CMD1；这是一个带响应广播命令，用于获取OCR寄存器的内容。所谓带响应，就是命令数据帧发出之后，需要SD卡回馈内容，也就是OCR寄存器的值。<br>
+虽然这里列举了不少命令，但ACMD13并不在其中。事实上，命令分为ACMD（Application Command）和CMD（General Command），上表中的命令属于后者，而ACMD常用的是这些：</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>类型</th>
+<th>响应类型</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ACMD6</td>
+<td>ac</td>
+<td>R1</td>
+<td>定义数据总线宽度（00：1bit；10：4bit）</td>
+</tr>
+<tr>
+<td>ACMD13</td>
+<td>adtc</td>
+<td>R1</td>
+<td>发送SD状态</td>
+</tr>
+<tr>
+<td>ACMD41</td>
+<td>bcr</td>
+<td>R3</td>
+<td>主机要求卡发送它的支持信息（HCS）和OCR寄存器内容</td>
+</tr>
+<tr>
+<td>ACMD51</td>
+<td>adtc</td>
+<td>R1</td>
+<td>读取配置寄存器SCR</td>
+</tr>
+</tbody>
+</table>
+<p>注意到，ACMD6的值是0x6，而CMD6的值也是0x6，但它们功能完全不同，必须要让SD卡能够区分两者。规定CMD55用于告诉SD卡，接下来的命令为ACMD，即发送ACMD6之前，应先发送一个CMD55。<br>
+回到之前谈及的带响应数据帧。SDIO响应数据帧有7种类型（R1 ~ R7），还可能有R1b（在R1基础上增加忙检测）、R2b等；SD卡没有R4、R5类型响应。响应分为短响应和长响应，短响应是48bit长度，长响应是136bit，只有R2类型是长响应。除了R3类型之外（R3没有CRC，bit[7:1]固定为0x7f），其他响应都使用CRC7来校验。R2使用CID和CSD寄存器内部CRC7。<br>
+短响应数据帧的长度和命令帧长度一样，数据格式亦相似。只是命令帧的传输位固定为1，而响应帧的传输位固定为0。不同类型的响应帧，数据格式略有差别，如下：</p>
+<ul>
+<li>R1</li>
+</ul>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>起始位   +  传输位   +    命令索引      +   卡状态 (状态码)   +        CRC          +   停止位
+-------------------------------------------------------------------------------------------
+bit47       bit46      bit[45:40]           bit[39:8]             bit[7:1]           bit0
+</code></pre><ul>
+<li>R2</li>
+</ul>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>起始位   +  传输位   +  保留 (固定0x7f) +   CID/CSD寄存器内容 +  CID/CSD内部CRC     +   停止位
+-------------------------------------------------------------------------------------------
+bit47       bit46      bit[45:40]           bit[39:8]             bit[7:1]           bit0
+</code></pre><ul>
+<li>R3</li>
+</ul>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>起始位   +  传输位   +  保留 (固定0x7f) +   OCR寄存器内容     +  保留 (固定0x7f)    +   停止位
+-------------------------------------------------------------------------------------------
+bit47       bit46      bit[45:40]           bit[39:8]             bit[7:1]           bit0
+</code></pre><ul>
+<li>R6</li>
+</ul>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>起始位   +  传输位   +    CMD3    + RCA寄存器内容  +  卡状态 (状态码)       +  CRC  +   停止位
+-------------------------------------------------------------------------------------------
+bit47       bit46      bit[45:40]  bit[39:24]          bit[23:8]          bit[7:1]   bit0
+</code></pre><ul>
+<li>R7</li>
+</ul>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>起始位   +  传输位   +    CMD8    + 保留      + 卡状态 (状态码) + 供电电压  +  CRC  +   停止位
+-------------------------------------------------------------------------------------------
+bit47       bit46      bit[45:40]  bit[39:20]   bit[19:16]    bit[15:8]   bit[7:1]   bit0
+</code></pre><p>可见除R1外，其他响应均为特定类型。<br>
+命令和响应均通过“CMD”引脚传输，起始位、传输位、CRC7和停止位由SDIO或mmc硬件控制，开发者只需填充命令索引和参数。</p>
+<h5 id="53-工作流程">5.3. 工作流程 </h5>
+<p>SD卡上电后，将经历两个模式：卡识别模式和数据传输模式。</p>
+<ul>
+<li>1）卡识别模式</li>
+</ul>
+<p>该模式用于获取卡的内部信息，检查是否支持指定工作电压，并分配一个相对地址（RCA：Relative address），以便CPU后续控制。</p>
+<p>按顺序分为以下步骤：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>(上电) CMD0   ---&gt; 上电后所有卡, 包括当前处于无效状态的卡, 均进入空闲状态. (通过CMD0命令可以软复位所有当前处于"非无效状态"的卡, 使它们进入空闲状态)
+(空闲) CMD8   ---&gt; V2.0协议的卡, 必须先发CMD8, 后发ACMD41. 若不支持工作电压, 卡无响应, 返回空闲状态
+(空闲) ACMD41 ---&gt; 若卡返回忙状态或主机不支持电压, 退回空闲状态;
+                   若卡电压不一致, 卡不响应, 进入无效状态;
+                   响应正常, 进入准备状态 
+                   (对于CMD8有响应的卡, 把ACMD41的HCS位设置为1, 可以测试卡的容量类型;)
+                   (若卡响应的CCS位为1, 则为高容量的SD卡; 否则为标准卡)
+(准备) CMD2   ---&gt; 进入识别状态. 卡返回CID值, 选定该卡
+(识别) CMD3   ---&gt; 请求新的RCA值, 主机与卡进入待机状态(数据传输模式). 卡识别状态结束
+
+(数据传输模式的任何状态) CMD15 ---&gt; 进入无效状态
+</code></pre><ul>
+<li>2）数据传输模式</li>
+</ul>
+<p>卡正常状态（读/写/擦除等）下处于传输模式。卡识别模式中获取到了卡的新ID：RCA，后续将依赖它识别要操作的卡。<br>
+数据传输模式下没有特定顺序，也不需要各种命令都执行，根据需求使用和切换状态。</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>(待机) CMD4(编程)/CMD9(读CSD)/CMD10(读CID)/CMD3(请求新的RCA): 均在待机状态进行
+(待机) CMD7: 根据RCA选定卡, 该卡进入传输状态
+
+(传输) CMD7: 根据RCA取消卡, 该卡返回待机状态
+(传输) CMD16(设定块大小)/CMD32(设定起始擦除地址)/CMD33(设定末尾擦除地址)/ACMD6(设定总线宽度): 均在传输状态进行
+(传输) 发送请求读的相关命令, 对于SD卡而言即发送数据. 包括读数据块命令(CMD6/17/18/56), 读寄存器命令(ACMD13/ACMD51)
+(发送数据状态) CMD12或完成操作: 卡由发送数据状态返回传输状态; CMD7: 返回待机状态
+(传输) 发送请求写的相关命令, 对于SD卡而言即数据接收. 包括写数据块命令(CMD24/25/56), 编程(CMD27), 加锁解锁(CMD42)
+(数据接收状态) CMD12或完成操作: 卡由数据接收状态进入编程状态
+
+(传输) CMD28: 预先擦除块, 卡由传输状态进入编程状态
+(编程) 完成操作: 返回传输状态; CMD7: 进入断开连接状态
+(断开连接状态) 完成操作: 返回待机状态
+
+(数据传输模式的任何状态) CMD15 ---&gt; 进入无效状态
+</code></pre><h4 id="6-lvgl">6. LVGL </h4>
+<pre class="language-text">（敬请期待）
+</pre>
+<h4 id="7-modbus">7. Modbus </h4>
+<pre class="language-text">（敬请期待）
+</pre>
+
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>

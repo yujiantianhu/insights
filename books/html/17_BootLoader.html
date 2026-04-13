@@ -1,0 +1,1359 @@
+<!DOCTYPE html><html><head>
+      <title>17_BootLoader</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:////home/heavenfox/.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.8.22/crossnote/dependencies/katex/katex.min.css">
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script>
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<h1 align="center">第17章 BootLoader</h1>
+<p align="center">作者：杨雨俊（Night-Rain.Yang）</p>
+<hr>
+<p><strong><a href="00_%E7%9B%AE%E5%BD%95.html"># 点击此处回到上层目录</a></strong></p>
+<hr>
+<p><strong>目录</strong></p>
+<ul>
+<li><a href="#1-%E7%AE%80%E4%BB%8B">1. 简介</a></li>
+<li><a href="#2-splmlo%E4%B8%8Euboot">2. spl（MLO）与uboot</a>
+<ul>
+<li><a href="#21-makefilespl">2.1. Makefile.spl</a></li>
+<li><a href="#22-uboot">2.2. uboot</a></li>
+</ul>
+</li>
+<li><a href="#3-starts">3. start.S</a>
+<ul>
+<li><a href="#31-_start">3.1. _start</a></li>
+<li><a href="#32-cpu_init_cp15">3.2. cpu_init_cp15</a></li>
+</ul>
+</li>
+<li><a href="#4-board_init_f">4. board_init_f</a>
+<ul>
+<li><a href="#41-global_data">4.1. global_data</a></li>
+<li><a href="#42-lowlevel_init">4.2. lowlevel_init</a></li>
+</ul>
+</li>
+<li><a href="#5-relocate_code">5. relocate_code</a></li>
+<li><a href="#6-board_init_r">6. board_init_r</a></li>
+<li><a href="#7-%E5%86%85%E6%A0%B8%E5%90%AF%E5%8A%A8">7. 内核启动</a>
+<ul>
+<li><a href="#71-bootm">7.1. bootm</a></li>
+<li><a href="#72-bootm_start">7.2. bootm_start</a></li>
+<li><a href="#73-bootm_load_os">7.3. bootm_load_os</a></li>
+<li><a href="#74-do_bootm_linux">7.4. do_bootm_linux</a></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h4 id="1-简介">1. 简介 </h4>
+<p>BootLoader，即系统上电时的启动引导阶段，一般用于简单初始化必要的硬件（时钟、DDR、串口等），并加载系统内核镜像到内存。当系统启动后，BootLoader将失去作用，退居二线。<br>
+uboot是众多BootLoader中比较热门的一种，它的地位就好像Linux在操作系统领域的位置。看一个三星s3c6410的uboot启动过程：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>阶段1:
+    iROM&lt;BLO&gt;: 初始化时钟和看门狗;
+
+阶段2:
+    从mmc设备中取bootloader的头4k数据&lt;譬如u-boot.bin的头4kb数据&gt;, 加载到片内RAM(加载过程由阶段一的iROM实现);
+    并判断是否在DRAM中&lt;判断过程由bootloader的头4kb程序实现&gt;, 若不是, 这4k的程序将会初始化片外RAM&lt;DRAM/SDRAM&gt;;
+
+阶段3:
+    将mmc设备的bootloader全部加载到片外RAM, 并从片内RAM跳转到片外RAM入口处; 
+    此时同样判断是否已在DRAM中&lt;判断过程由bootloader的头4kb程序实现&gt;, 若是, 则偏移到4kb开始的地址入口处;
+
+阶段4:
+    执行bootloader程序, bootloader主要用于初始化串口, 液晶, 命令行等简单功能;
+
+阶段5:
+    将OS镜像加载到片外RAM, 同时跳转到镜像入口处, 启动操作系统
+</code></pre><p>又或者将bootloader的头4kb数据单独拿出来，做成一个bootloader的bootloader，叫做spl。于是，启动过程变为： blo -&gt; spl -&gt; uboot -&gt; kernel。<br>
+比如三星s5pv210：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>阶段1:
+    iROM&lt;BLO&gt;: 初始化时钟和看门狗;
+
+阶段2:
+    从mmc设备中取u-boot-spl.bin, 加载到片内RAM(加载过程由阶段一的iROM实现), u-boot-spl.bin将同时初始化片外RAM;
+
+阶段3:
+    将mmc设备的bootloader程序&lt;u-boot.bin&gt;加载到片外RAM, 并从片内RAM跳转到片外RAM入口处;
+
+阶段4:
+    执行bootloader程序, bootloader主要用于初始化串口, 液晶, 命令行等简单功能;
+
+阶段5:
+    将OS镜像加载到片外RAM, 同时跳转到镜像入口处, 启动操作系统
+</code></pre><p>直接使用u-boot-spl.bin代替了u-boot.bin的头4kb数据。<br>
+u-boot和u-boot.bin都是u-boot编译生成的最终可执行文件，u-boot文件包含各种调试信息，一般有几MB；u-boot.bin为u-boot的精简版，不含调试信息，也不包括注释，代码紧凑，一般作为烧录到芯片的最终文件。<br>
+要分析u-boot，首先要看链接脚本uboot.lds。直接将其整理成图（以下各段由低地址往高地址增加，start.o地址最低，它也是u-boot.bin的起始地址）：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>    _start  |----------------| ---&gt; __image_copy_start
+            |    start.o     |
+            |----------------|
+            |   *(.text)     |
+            |                |
+            |----------------|
+            |  *(.rodata)    |
+            |----------------|
+            |   *(.data)     |
+            |----------------| ---&gt; __u_boot_cmd_start
+            | *(.u_boot_cmd) |
+            |----------------| ---&gt; __u_boot_cmd_end, __image_copy_end, __rel_dyn_start
+            |    *(.rel)     |
+            |----------------| ---&gt; __rel_dyn_end, __dynsym_start
+            |  *(.dynsym)    |
+    _end    |----------------|
+            | *(.mmutable)   |
+            |----------------| ---&gt; __bss_start
+            |    *(.bss)     |
+            |                |
+            |----------------| ---&gt; __bss_end
+
+_bss_start_ofs:      .word __bss_start - _start
+_image_copy_end_ofs: .word __image_copy_end - _start
+_end_ofs:            .word _end - _start
+_bss_end_ofs:        .word __bss_end - _start           @ 即上图中整个范围区域
+_rel_dyn_start_ofs:  .word __rel_dyn_start - _start
+_rel_dyn_end_ofs:    .word __rel_dyn_end - _start
+_dynsym_start_ofs:   .word __dynsym_start - _start
+</code></pre><p>uboot需关注的文件（以armv7-A9架构，am437x芯片为例）：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>arch/arm/lib/vectors.S
+arch/arm/cpu/armv7/start.S
+arch/arm/cpu/armv7/lowlevel_init.S
+arch/arm/lib/crt0.S
+board/ti/board_am437x
+board/ti/common/board_detect.c
+include/configs/board_am437x_develop.h
+include/config.h
+include/generated/audoconf.h
+arch/arm/cpu/armv7/am33xx/board.c
+common/spl/spl.c
+common/board_f.c
+arch/arm/lib/relocate.S
+common/board_r.c
+common/bootm.c
+</code></pre><p>大部分文件名都不带“am437x”，它们是uboot的通用文件，跟你用哪一款处理器、哪一块单板没有关系。真正有关系的只有3个：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>芯片/单板功能配置的头文件: include/configs/board_am437x_develop.h;
+芯片相关的源文件: arch/arm/cpu/armv7/am33xx/board.c;
+单板相关的源文件: board/ti/board_am437x/*
+</code></pre><p>以SPL + Uboot结构为例，梳理一下它们的启动过程。</p>
+<hr>
+<h4 id="2-splmlo与uboot">2. spl（MLO）与uboot </h4>
+<p>相关入口及其所在文件路径（以am4378为例）：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* disable interrupts (FIQ and IRQ), set the cpu to SVC32 mode */</span>
+reset<span class="token operator">:</span> arch<span class="token operator">/</span>arm<span class="token operator">/</span>cpu<span class="token operator">/</span>armv7<span class="token operator">/</span>start<span class="token punctuation">.</span>s
+
+<span class="token comment">/*!
+ * setup CP15 registers(cache, MMU, TLBs), 
+ * Invalidate L1 I/D, 
+ * disable MMU stuff and caches 
+ */</span>
+cpu_init_cp15<span class="token operator">:</span> arch<span class="token operator">/</span>arm<span class="token operator">/</span>cpu<span class="token operator">/</span>armv7<span class="token operator">/</span>start<span class="token punctuation">.</span>s
+
+<span class="token comment">/* go setup pll,mux,memory */</span>
+cpu_init_crit<span class="token operator">:</span> arch<span class="token operator">/</span>arm<span class="token operator">/</span>cpu<span class="token operator">/</span>armv7<span class="token operator">/</span>start<span class="token punctuation">.</span>s
+
+<span class="token comment">/* Setup a temporary stack, Set up global data */</span>
+lowlevel_init<span class="token operator">:</span> arch<span class="token operator">/</span>arm<span class="token operator">/</span>cpu<span class="token operator">/</span>armv7<span class="token operator">/</span>lowlevel_init<span class="token punctuation">.</span>s    
+
+<span class="token comment">/*!
+ * watchdog_disable
+ * timer_init
+ * set_uart_mux_conf
+ * setup_clocks_for_console
+ * uart_soft_reset
+ * preloader_console_init
+ * rtc32k_enable
+ * 
+ */</span>
+s_init<span class="token operator">:</span> arch<span class="token operator">/</span>arm<span class="token operator">/</span>cpu<span class="token operator">/</span>armv7<span class="token operator">/</span>am33xx<span class="token operator">/</span>board<span class="token punctuation">.</span>c            
+
+<span class="token comment">/* Set up initial C runtime environment and call board_init_f */</span>
+_main<span class="token operator">:</span> arch<span class="token operator">/</span>arm<span class="token operator">/</span>lib<span class="token operator">/</span>crt0<span class="token punctuation">.</span>s                           
+
+<span class="token comment">/* prcm_init, sdram_init */</span>
+board_init_f<span class="token operator">:</span> arch<span class="token operator">/</span>arm<span class="token operator">/</span>cpu<span class="token operator">/</span>armv7<span class="token operator">/</span>am33xx<span class="token operator">/</span>board<span class="token punctuation">.</span>c      
+
+<span class="token comment">/*!
+ * spl_xxx_load_image :根据不同的启动方式加载u-boot镜像
+ * jump_to_image_no_args:进入u-boot代码运行 
+ */</span>
+board_init_r<span class="token operator">:</span> common<span class="token operator">/</span>spl<span class="token operator">/</span>spl<span class="token punctuation">.</span>c 
+</code></pre><p>关于board_init_f，在“common/spl/spl.c”中有相同定义，但类型为弱函数（__weak）， 故会被“arch/arm/cpu/armv7/am33xx/board.c”中的board_init_f覆盖。“scripts/Makefile.spl”文件中（顶层Makefile使用make -f Makefile.spl对其调用，作为SPL的编译依据）有u-boot-spl.bin的依赖说明（部分来自于“include arch/arm/Makefile”）。<br>
+相较于spl，uboot涉及的文件就少了一些：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* Set up initial C runtime environment and call board_init_f */</span>
+reset<span class="token operator">:</span> arch<span class="token operator">/</span>arm<span class="token operator">/</span>cpu<span class="token operator">/</span>armv7<span class="token operator">/</span>start<span class="token punctuation">.</span>s
+
+<span class="token comment">/* 调用init_sequence数组中的函数, 完成早期初始化 */</span>
+board_init_f<span class="token operator">:</span> common<span class="token operator">/</span>board_f<span class="token punctuation">.</span>c
+
+<span class="token comment">/* 代码重定位 */</span>
+relocate_code<span class="token operator">:</span> arch<span class="token operator">/</span>arm<span class="token operator">/</span>lib<span class="token operator">/</span>relocate<span class="token punctuation">.</span>S
+
+<span class="token comment">/* enable_caches */</span>
+board_init_r<span class="token operator">:</span> common<span class="token operator">/</span>board_r<span class="token punctuation">.</span>c
+
+<span class="token comment">/* 根据配置初始化各种外设 */</span>
+board_init<span class="token operator">:</span> board<span class="token operator">/</span>ti<span class="token operator">/</span>am335x<span class="token operator">/</span>board<span class="token punctuation">.</span>c
+
+<span class="token comment">/* 控制台循环, 读取用户命令 */</span>
+main_loop<span class="token operator">:</span> common<span class="token operator">/</span>main<span class="token punctuation">.</span>c
+</code></pre><h5 id="21-makefilespl">2.1. Makefile.spl </h5>
+<p>SPL的链接脚本为“spl/u-boot-spl.lds”，它实际是由CONFIG_SPL_LDSCRIPT拷贝而来：“$(CPUDIR)/omap-common/u-boot-spl.lds”。</p>
+<ul>
+<li>1）<a href="http://config.mk">config.mk</a></li>
+</ul>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token comment"># ARCH: "arm" ===&gt; arm, 即获取双引号中的内容; CONFIG_SYS_ARCH来自于auto.conf, 下同</span>
+ARCH <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_SYS_ARCH<span class="token punctuation">:</span><span class="token string">"%"</span><span class="token operator">=</span>%<span class="token punctuation">)</span>                        
+<span class="token comment"># CPU: "armv7" ===&gt; armv7</span>
+CPU <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_SYS_CPU<span class="token punctuation">:</span><span class="token string">"%"</span><span class="token operator">=</span>%<span class="token punctuation">)</span>                          
+<span class="token keyword keyword-ifdef">ifdef</span> CONFIG_SPL_BUILD
+<span class="token keyword keyword-ifdef">ifdef</span> CONFIG_TEGRA
+CPU <span class="token operator">:=</span> arm720t
+<span class="token keyword keyword-endif">endif</span>
+<span class="token keyword keyword-endif">endif</span>
+<span class="token comment"># BOARD: "rain_am437x" ===&gt; rain_am437x</span>
+BOARD <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_SYS_BOARD<span class="token punctuation">:</span><span class="token string">"%"</span><span class="token operator">=</span>%<span class="token punctuation">)</span>                      
+<span class="token keyword keyword-ifneq">ifneq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_SYS_VENDOR<span class="token punctuation">)</span>,<span class="token punctuation">)</span>
+<span class="token comment"># VENDOR: "ti" ===&gt; ti</span>
+VENDOR <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_SYS_VENDOR<span class="token punctuation">:</span><span class="token string">"%"</span><span class="token operator">=</span>%<span class="token punctuation">)</span>                    
+<span class="token keyword keyword-endif">endif</span>
+<span class="token keyword keyword-ifneq">ifneq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_SYS_SOC<span class="token punctuation">)</span>,<span class="token punctuation">)</span>
+<span class="token comment"># SOC: "am33xx" ===&gt; am33xx</span>
+SOC <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_SYS_SOC<span class="token punctuation">:</span><span class="token string">"%"</span><span class="token operator">=</span>%<span class="token punctuation">)</span>                          
+<span class="token keyword keyword-endif">endif</span>
+</code></pre><ul>
+<li>2）arch/arm/Makefile</li>
+</ul>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token comment"># arch/arm/cpu/armv7/start.o</span>
+head-y <span class="token operator">:=</span> arch/arm/cpu/<span class="token variable">$</span><span class="token punctuation">(</span>CPU<span class="token punctuation">)</span>/start.o   
+                
+<span class="token comment"># 所有以"arch/arm/mach-"名字开头的文件夹; </span>
+<span class="token comment"># 有些版本的am33xx文件夹会放在arch/arm/mach-omap2路径下</span>
+machdirs <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %,arch/arm/mach-%/,<span class="token variable">$</span><span class="token punctuation">(</span>machine-y<span class="token punctuation">)</span><span class="token punctuation">)</span> 
+libs-y <span class="token operator">+=</span> <span class="token variable">$</span><span class="token punctuation">(</span>machdirs<span class="token punctuation">)</span>
+
+<span class="token comment"># arch/arm/cpu/armv7 */</span>
+libs-y <span class="token operator">+=</span> arch/arm/cpu/<span class="token variable">$</span><span class="token punctuation">(</span>CPU<span class="token punctuation">)</span>/                          
+
+<span class="token comment"># 在arch/arm/cpu/armv7/Makefile中有:</span>
+<span class="token comment"># "obj-$(if $(filter am33xx,$(SOC)),y) += am33xx/", </span>
+<span class="token comment"># 故选中arch/arm/cpu/armv7/am33xx文件夹</span>
+libs-y <span class="token operator">+=</span> arch/arm/cpu/
+libs-y <span class="token operator">+=</span> arch/arm/lib/
+</code></pre><ul>
+<li>3）scripts/Makefile.spl</li>
+</ul>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token comment"># 包含头文件"include/config/auto.conf", </span>
+<span class="token comment"># 此文件由board_am437x_develop_defconfig或.config文件自动生成</span>
+<span class="token keyword keyword--include">-include</span> <span class="token keyword keyword-include">include</span>/config/auto.conf               
+
+<span class="token comment"># spl/include/autoconf.mk</span>
+<span class="token keyword keyword--include">-include</span> <span class="token variable">$</span><span class="token punctuation">(</span>obj<span class="token punctuation">)</span>/<span class="token keyword keyword-include">include</span>/autoconf.mk                     
+<span class="token comment"># srctree := ., 即uboot源码所在路径</span>
+<span class="token keyword keyword-include">include</span> <span class="token variable">$</span><span class="token punctuation">(</span>srctree<span class="token punctuation">)</span>/config.mk                            
+<span class="token comment"># 包含arch/arm/Makefile</span>
+<span class="token keyword keyword-include">include</span> <span class="token variable">$</span><span class="token punctuation">(</span>srctree<span class="token punctuation">)</span>/arch/<span class="token variable">$</span><span class="token punctuation">(</span>ARCH<span class="token punctuation">)</span>/Makefile                
+
+<span class="token comment"># 宏"CONFIG_SPL_BUILD"在这里定义</span>
+KBUILD_CPPFLAGS <span class="token operator">+=</span> -DCONFIG_SPL_BUILD                   
+<span class="token keyword keyword-ifeq">ifeq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_TPL_BUILD<span class="token punctuation">)</span>,y<span class="token punctuation">)</span>
+KBUILD_CPPFLAGS <span class="token operator">+=</span> -DCONFIG_TPL_BUILD
+<span class="token keyword keyword-endif">endif</span>
+
+<span class="token keyword keyword-ifeq">ifeq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_TPL_BUILD<span class="token punctuation">)</span>,y<span class="token punctuation">)</span>
+SPL_BIN <span class="token operator">:=</span> u-boot-tpl
+<span class="token keyword keyword-else">else</span>
+<span class="token comment"># 定义: SPL_BIN ===&gt; u-boot-spl</span>
+SPL_BIN <span class="token operator">:=</span> u-boot-spl                                   
+<span class="token keyword keyword-endif">endif</span>
+
+HAVE_VENDOR_COMMON_LIB <span class="token operator">=</span> <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">if</span> <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">wildcard</span> <span class="token variable">$</span><span class="token punctuation">(</span>srctree<span class="token punctuation">)</span>/board/<span class="token variable">$</span><span class="token punctuation">(</span>VENDOR<span class="token punctuation">)</span>/common/Makefile<span class="token punctuation">)</span>,y,n<span class="token punctuation">)</span>
+
+<span class="token comment"># board/rain_am437x, 此文件夹不存在; board/VENDOR: board/ti, 此文件夹存在</span>
+libs-y <span class="token operator">+=</span> <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">if</span> <span class="token variable">$</span><span class="token punctuation">(</span>BOARDDIR<span class="token punctuation">)</span>,board/<span class="token variable">$</span><span class="token punctuation">(</span>BOARDDIR<span class="token punctuation">)</span>/<span class="token punctuation">)</span>          
+libs-<span class="token variable">$</span><span class="token punctuation">(</span>HAVE_VENDOR_COMMON_LIB<span class="token punctuation">)</span> <span class="token operator">+=</span> board/<span class="token variable">$</span><span class="token punctuation">(</span>VENDOR<span class="token punctuation">)</span>/common/
+libs-<span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_SPL_FRAMEWORK<span class="token punctuation">)</span> <span class="token operator">+=</span> common/spl/
+libs-y <span class="token operator">+=</span> common/init/
+libs-<span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_SPL_LIBCOMMON_SUPPORT<span class="token punctuation">)</span> <span class="token operator">+=</span> common/ cmd/
+libs-<span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_SPL_LIBDISK_SUPPORT<span class="token punctuation">)</span> <span class="token operator">+=</span> disk/
+libs-y <span class="token operator">+=</span> drivers/
+libs-y <span class="token operator">+=</span> dts/
+libs-y <span class="token operator">+=</span> fs/
+libs-<span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_SPL_LIBGENERIC_SUPPORT<span class="token punctuation">)</span> <span class="token operator">+=</span> lib/
+libs-<span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_SPL_POST_MEM_SUPPORT<span class="token punctuation">)</span> <span class="token operator">+=</span> post/drivers/
+libs-<span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_SPL_NET_SUPPORT<span class="token punctuation">)</span> <span class="token operator">+=</span> net/
+
+<span class="token comment"># 增加前缀, obj := ./spl, 重新生成路径; 比如start.o, 最终路径是:</span>
+<span class="token comment"># ./spl/arch/arm/cpu/armv7/start.o</span>
+head-y <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span>addprefix <span class="token variable">$</span><span class="token punctuation">(</span>obj<span class="token punctuation">)</span>/,<span class="token variable">$</span><span class="token punctuation">(</span>head-y<span class="token punctuation">)</span><span class="token punctuation">)</span>           
+<span class="token comment"># addprefix, 用于增加前缀"obj/", libs-y生成的.o文件将全部挪至"obj/"(即"spl/")路径下</span>
+libs-y <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span>addprefix <span class="token variable">$</span><span class="token punctuation">(</span>obj<span class="token punctuation">)</span>/,<span class="token variable">$</span><span class="token punctuation">(</span>libs-y<span class="token punctuation">)</span><span class="token punctuation">)</span>           
+u-boot-spl-dirs <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %/,%,<span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">filter</span> %/, <span class="token variable">$</span><span class="token punctuation">(</span>libs-y<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token comment"># u-boot-spl-dirs过滤"/"后成为libs-y; 而libs-y改成built-in.o</span>
+libs-y <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %/, %/built-in.o, <span class="token variable">$</span><span class="token punctuation">(</span>libs-y<span class="token punctuation">)</span><span class="token punctuation">)</span>       
+<span class="token comment"># start.o</span>
+u-boot-spl-init <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span>head-y<span class="token punctuation">)</span>                            
+<span class="token comment"># build-in.o: 某个文件夹下所有.o文件的集合</span>
+u-boot-spl-main <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span>libs-y<span class="token punctuation">)</span>                            
+
+<span class="token comment"># Linker Script</span>
+<span class="token comment"># 宏"CONFIG_SPL_LDSCRIPT"被定义于board_am437x_develop.h, </span>
+<span class="token comment"># ="$(CPUDIR)/omap-common/u-boot-spl.lds"</span>
+<span class="token keyword keyword-ifdef">ifdef</span> CONFIG_SPL_LDSCRIPT                               
+<span class="token comment"># need to strip off double quotes</span>
+LDSCRIPT <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span>addprefix <span class="token variable">$</span><span class="token punctuation">(</span>srctree<span class="token punctuation">)</span>/,<span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_SPL_LDSCRIPT<span class="token punctuation">:</span><span class="token string">"%"</span><span class="token operator">=</span>%<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-endif">endif</span>
+
+<span class="token keyword keyword-ifeq">ifeq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">wildcard</span> <span class="token variable">$</span><span class="token punctuation">(</span>LDSCRIPT<span class="token punctuation">)</span><span class="token punctuation">)</span>,<span class="token punctuation">)</span>
+    LDSCRIPT <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span>srctree<span class="token punctuation">)</span>/board/<span class="token variable">$</span><span class="token punctuation">(</span>BOARDDIR<span class="token punctuation">)</span>/u-boot-spl.lds
+<span class="token keyword keyword-endif">endif</span>
+<span class="token keyword keyword-ifeq">ifeq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">wildcard</span> <span class="token variable">$</span><span class="token punctuation">(</span>LDSCRIPT<span class="token punctuation">)</span><span class="token punctuation">)</span>,<span class="token punctuation">)</span>
+    LDSCRIPT <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span>srctree<span class="token punctuation">)</span>/<span class="token variable">$</span><span class="token punctuation">(</span>CPUDIR<span class="token punctuation">)</span>/u-boot-spl.lds
+<span class="token keyword keyword-endif">endif</span>
+<span class="token keyword keyword-ifeq">ifeq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">wildcard</span> <span class="token variable">$</span><span class="token punctuation">(</span>LDSCRIPT<span class="token punctuation">)</span><span class="token punctuation">)</span>,<span class="token punctuation">)</span>
+    LDSCRIPT <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span>srctree<span class="token punctuation">)</span>/arch/<span class="token variable">$</span><span class="token punctuation">(</span>ARCH<span class="token punctuation">)</span>/cpu/u-boot-spl.lds
+<span class="token keyword keyword-endif">endif</span>
+<span class="token keyword keyword-ifeq">ifeq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">wildcard</span> <span class="token variable">$</span><span class="token punctuation">(</span>LDSCRIPT<span class="token punctuation">)</span><span class="token punctuation">)</span>,<span class="token punctuation">)</span>
+<span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">error</span> could not find linker script<span class="token punctuation">)</span>
+<span class="token keyword keyword-endif">endif</span>
+
+LDFLAGS_<span class="token variable">$</span><span class="token punctuation">(</span>SPL_BIN<span class="token punctuation">)</span> <span class="token operator">+=</span> -T u-boot-spl.lds <span class="token variable">$</span><span class="token punctuation">(</span>LDFLAGS_FINAL<span class="token punctuation">)</span>
+<span class="token comment"># 若CONFIG_SPL_TEXT_BASE有定义, 重新指定链接地址: -Ttext $(CONFIG_SPL_TEXT_BASE)</span>
+<span class="token keyword keyword-ifneq">ifneq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_SPL_TEXT_BASE<span class="token punctuation">)</span>,<span class="token punctuation">)</span>                        
+LDFLAGS_<span class="token variable">$</span><span class="token punctuation">(</span>SPL_BIN<span class="token punctuation">)</span> <span class="token operator">+=</span> -Ttext <span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_SPL_TEXT_BASE<span class="token punctuation">)</span>
+<span class="token keyword keyword-endif">endif</span>
+
+<span class="token comment"># spl/u-boot-spl文件依赖于start.o、built-in.o和spl/u-boot-spl.lds</span>
+<span class="token target symbol"><span class="token variable">$</span>(obj)/<span class="token variable">$</span>(SPL_BIN)</span><span class="token punctuation">:</span> <span class="token variable">$</span><span class="token punctuation">(</span>u-boot-spl-init<span class="token punctuation">)</span> <span class="token variable">$</span><span class="token punctuation">(</span>u-boot-spl-main<span class="token punctuation">)</span> <span class="token variable">$</span><span class="token punctuation">(</span>obj<span class="token punctuation">)</span>/u-boot-spl.lds FORCE
+    <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">call</span> if_changed,u-boot-spl<span class="token punctuation">)</span>
+
+<span class="token comment"># start.o和built-in.o依赖于u-boot-spl-dirs</span>
+<span class="token target symbol"><span class="token variable">$</span>(sort <span class="token variable">$</span>(u-boot-spl-init) <span class="token variable">$</span>(u-boot-spl-main))</span><span class="token punctuation">:</span> <span class="token variable">$</span><span class="token punctuation">(</span>u-boot-spl-dirs<span class="token punctuation">)</span>
+
+<span class="token comment"># u-boot-spl-dirs(各种文件夹)作为目标, 每个文件夹下都执行一次"$(Q)$(MAKE) $(build)=$@"</span>
+PHONY <span class="token operator">+=</span> <span class="token variable">$</span><span class="token punctuation">(</span>u-boot-spl-dirs<span class="token punctuation">)</span>         
+
+<span class="token comment"># Q: 静默编译选项, 可能为Q = @, 也可能为空; </span>
+<span class="token comment"># MAKE即make; build即"-f scripts/Makefile.build obj"</span>
+<span class="token comment"># 展开, 如: @make -f scripts/Makefile.build obj=arch/arm/cpu/armv7/am33xx, </span>
+<span class="token comment"># 生成build-in.o</span>
+<span class="token target symbol"><span class="token variable">$</span>(u-boot-spl-dirs)</span><span class="token punctuation">:</span>                                     
+    <span class="token variable">$</span><span class="token punctuation">(</span>Q<span class="token punctuation">)</span><span class="token variable">$</span><span class="token punctuation">(</span>MAKE<span class="token punctuation">)</span> <span class="token variable">$</span><span class="token punctuation">(</span>build<span class="token punctuation">)</span><span class="token operator">=</span><span class="token variable">$@</span>
+</code></pre><h5 id="22-uboot">2.2. uboot </h5>
+<p>uboot的链接脚本为“arch/arm/cpu/u-boot.lds”，Makefile的框架与spl基本一样。这里贴一下需要的依赖文件：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token keyword keyword-ifeq">ifeq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>autoconf_is_old<span class="token punctuation">)</span>,<span class="token punctuation">)</span>
+<span class="token keyword keyword-include">include</span> config.mk
+<span class="token keyword keyword-include">include</span> arch/<span class="token variable">$</span><span class="token punctuation">(</span>ARCH<span class="token punctuation">)</span>/Makefile
+<span class="token keyword keyword-endif">endif</span>
+
+HAVE_VENDOR_COMMON_LIB <span class="token operator">=</span> <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">if</span> <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">wildcard</span> <span class="token variable">$</span><span class="token punctuation">(</span>srctree<span class="token punctuation">)</span>/board/<span class="token variable">$</span><span class="token punctuation">(</span>VENDOR<span class="token punctuation">)</span>/common/Makefile<span class="token punctuation">)</span>,y,n<span class="token punctuation">)</span>
+
+libs-y <span class="token operator">+=</span> lib/
+libs-<span class="token variable">$</span><span class="token punctuation">(</span>HAVE_VENDOR_COMMON_LIB<span class="token punctuation">)</span> <span class="token operator">+=</span> board/<span class="token variable">$</span><span class="token punctuation">(</span>VENDOR<span class="token punctuation">)</span>/common/
+libs-<span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_OF_EMBED<span class="token punctuation">)</span> <span class="token operator">+=</span> dts/
+libs-y <span class="token operator">+=</span> fs/
+libs-y <span class="token operator">+=</span> net/
+libs-y <span class="token operator">+=</span> disk/
+libs-y <span class="token operator">+=</span> drivers/
+libs-y <span class="token operator">+=</span> drivers/dma/
+libs-y <span class="token operator">+=</span> drivers/gpio/
+libs-y <span class="token operator">+=</span> drivers/i2c/
+libs-y <span class="token operator">+=</span> drivers/mmc/
+libs-y <span class="token operator">+=</span> drivers/mtd/
+libs-<span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_CMD_NAND<span class="token punctuation">)</span> <span class="token operator">+=</span> drivers/mtd/nand/
+libs-y <span class="token operator">+=</span> drivers/mtd/onenand/
+libs-<span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_CMD_UBI<span class="token punctuation">)</span> <span class="token operator">+=</span> drivers/mtd/ubi/
+libs-y <span class="token operator">+=</span> drivers/mtd/spi/
+libs-y <span class="token operator">+=</span> drivers/net/
+libs-y <span class="token operator">+=</span> drivers/net/phy/
+libs-y <span class="token operator">+=</span> drivers/pci/
+libs-y <span class="token operator">+=</span> drivers/power/ \
+drivers/power/fuel_gauge/ \
+drivers/power/mfd/ \
+drivers/power/pmic/ \
+drivers/power/battery/ \
+drivers/power/regulator/
+libs-y <span class="token operator">+=</span> drivers/spi/
+libs-<span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_FMAN_ENET<span class="token punctuation">)</span> <span class="token operator">+=</span> drivers/net/fm/
+libs-<span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_SYS_FSL_DDR<span class="token punctuation">)</span> <span class="token operator">+=</span> drivers/ddr/fsl/
+libs-<span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_ALTERA_SDRAM<span class="token punctuation">)</span> <span class="token operator">+=</span> drivers/ddr/altera/
+libs-y <span class="token operator">+=</span> drivers/serial/
+libs-y <span class="token operator">+=</span> drivers/usb/dwc3/
+libs-y <span class="token operator">+=</span> drivers/usb/common/
+libs-y <span class="token operator">+=</span> drivers/usb/emul/
+libs-y <span class="token operator">+=</span> drivers/usb/eth/
+libs-y <span class="token operator">+=</span> drivers/usb/gadget/
+libs-y <span class="token operator">+=</span> drivers/usb/gadget/udc/
+libs-y <span class="token operator">+=</span> drivers/usb/host/
+libs-y <span class="token operator">+=</span> drivers/usb/musb/
+libs-y <span class="token operator">+=</span> drivers/usb/musb-new/
+libs-y <span class="token operator">+=</span> drivers/usb/phy/
+libs-y <span class="token operator">+=</span> drivers/usb/ulpi/
+libs-y <span class="token operator">+=</span> drivers/usb/common/
+libs-y <span class="token operator">+=</span> cmd/
+libs-y <span class="token operator">+=</span> common/
+libs-<span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_API<span class="token punctuation">)</span> <span class="token operator">+=</span> api/
+libs-<span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_HAS_POST<span class="token punctuation">)</span> <span class="token operator">+=</span> post/
+libs-y <span class="token operator">+=</span> test/
+libs-y <span class="token operator">+=</span> test/dm/
+libs-<span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_UT_ENV<span class="token punctuation">)</span> <span class="token operator">+=</span> test/env/
+
+libs-y <span class="token operator">+=</span> <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">if</span> <span class="token variable">$</span><span class="token punctuation">(</span>BOARDDIR<span class="token punctuation">)</span>,board/<span class="token variable">$</span><span class="token punctuation">(</span>BOARDDIR<span class="token punctuation">)</span>/<span class="token punctuation">)</span>
+
+libs-y <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">sort</span> <span class="token variable">$</span><span class="token punctuation">(</span>libs-y<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+u-boot-dirs <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %/,%,<span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">filter</span> %/, <span class="token variable">$</span><span class="token punctuation">(</span>libs-y<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span> tools examples
+
+u-boot-alldirs <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">sort</span> <span class="token variable">$</span><span class="token punctuation">(</span>u-boot-dirs<span class="token punctuation">)</span> <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %/,%,<span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">filter</span> %/, <span class="token variable">$</span><span class="token punctuation">(</span>libs-<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+libs-y <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %/, %/built-in.o, <span class="token variable">$</span><span class="token punctuation">(</span>libs-y<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+u-boot-init <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span>head-y<span class="token punctuation">)</span>
+u-boot-main <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span>libs-y<span class="token punctuation">)</span>
+</code></pre><p>虽然uboot的顶层Makefile同样会包含“arch/$(ARCH)/Makefile”，即 “arch/arm/cpu/armv7/am33xx”，但不会执行到am33xx/board.c中的board_init_f， 因为它还有个条件编译：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">ifdef</span> <span class="token expression">CONFIG_SPL_BUILD</span></span>
+</code></pre><p>只有Makefile.spl才赋予宏CONFIG_SPL_BUILD，这样就保证了仅在SPL中执行（head-y为SPL和uboot共用，start.s中通过判断CONFIG_SPL_BUILD来区分）。</p>
+<hr>
+<h4 id="3-starts">3. start.S </h4>
+<p>先熟悉一些通用操作：</p>
+<pre data-role="codeBlock" data-info="nasm" class="language-nasm nasm"><code><span class="token operator">/</span><span class="token operator">*</span><span class="token operator">!</span>
+ <span class="token operator">*</span> 失能i<span class="token operator">-</span>cache:
+ <span class="token operator">*</span> boot阶段RAM未区分数据段和代码段, i<span class="token operator">-</span>cache无法通过代码段识别代码. 
+ <span class="token operator">*</span> 根据ARM手册, 无论写什么值, 都可以使i<span class="token operator">-</span>cache无效 
+ <span class="token operator">*</span>
+ <span class="token operator">*</span> invalidate: i<span class="token operator">-</span>cache的有效位使能<span class="token operator">/</span>失能, 当设置为失能时, <span class="token keyword keyword-CPU将不会从i-cache中读写">CPU将不会从i-cache中读写</span><span class="token comment">; </span>
+ <span class="token operator">*</span> flush, 清空i<span class="token operator">-</span>cache中的所有数据, 数据太多时, 速度较慢, 不划算<span class="token comment">; </span>
+ <span class="token operator">*</span> disable<span class="token operator">/</span>enable, 同invalidate
+ <span class="token operator">*</span><span class="token operator">/</span>
+mcr p15, <span class="token number">0</span>, <span class="token register variable">r0</span>, c7, c5, <span class="token number">0</span>    
+
+<span class="token operator">/</span><span class="token operator">*</span><span class="token operator">!</span> 
+ <span class="token operator">*</span> DSB: 数据同步屏障, 类似DMB
+ <span class="token operator">*</span> (对于多核处理器而言, 多核访问同一块内存<span class="token comment">;</span>
+ <span class="token operator">*</span> 当某个核修改内存的数据后, cache可能还没有更新 <span class="token operator">=</span><span class="token operator">=</span><span class="token operator">=</span><span class="token operator">&gt;</span>
+ <span class="token operator">*</span> 其它核仍然沿用旧数据, 导致各核数据不统一. 故需要数据同步)
+ <span class="token operator">*</span><span class="token operator">/</span>
+mcr p15, <span class="token number">0</span>, <span class="token register variable">r0</span>, c7, c10, <span class="token number">4</span>
+
+<span class="token operator">/</span><span class="token operator">*</span><span class="token operator">!</span>
+ <span class="token operator">*</span> ISB: 指令同步屏障, 用于流水线清空<span class="token comment">; 如: 清空[译码]和[取指]的内容</span>
+ <span class="token operator">*</span> DMB: 数据存储器隔离. DMB指令保证: 
+ <span class="token operator">*</span>      仅当所有在它前面的存储器访问操作都执行完毕后, 才提交在它后面的存储器访问操作
+ <span class="token operator">*</span> DSB: 数据同步隔离. 比DMB严格: 
+ <span class="token operator">*</span>      仅当所有在它前面的存储器访问操作都执行完毕后, 才执行在它后面的指令
+ <span class="token operator">*</span>      (亦即任何指令都要等待存储器访问操作)
+ <span class="token operator">*</span> ISB: 指令同步隔离. 最严格: 
+ <span class="token operator">*</span>      它会清洗流水线, 以保证所有它前面的指令都执行完毕之后, 才执行它后面的指令
+ <span class="token operator">*</span><span class="token operator">/</span>
+mcr p15, <span class="token number">0</span>, <span class="token register variable">r0</span>, c7, c5, <span class="token number">4</span>
+</code></pre><h5 id="31-_start">3.1. _start </h5>
+<pre data-role="codeBlock" data-info="nasm" class="language-nasm nasm"><code>#define ENTRY(name) \
+    .<span class="token keyword keyword-global name \">global name \</span>
+    ALIGN \
+    <span class="token label function">name:</span>
+
+#ifndef CONFIG_SKIP_LOWLEVEL_INIT
+    <span class="token register variable">bl</span> cpu_init_cp15
+    <span class="token register variable">bl</span> cpu_init_crit
+#endif
+</code></pre><h5 id="32-cpu_init_cp15">3.2. cpu_init_cp15 </h5>
+<pre data-role="codeBlock" data-info="nasm" class="language-nasm nasm"><code>ENTRY(cpu_init_cp15)
+   ......
+   
+   <span class="token operator">/</span><span class="token operator">*</span> disable MMU stuff and caches <span class="token operator">*</span><span class="token operator">/</span>
+   mrc p15, <span class="token number">0</span>, <span class="token register variable">r0</span>, c1, c0, <span class="token number">0</span>            @ 读取cp15协处理器的数据到<span class="token register variable">r0</span>
+   bic <span class="token register variable">r0</span>, <span class="token register variable">r0</span>, #<span class="token number">0x00002000</span>              @ 清除第<span class="token number">13</span>位, 异常向量映射: <span class="token number">0x00000000</span> (若bit13为<span class="token number">1</span>, 则映射到<span class="token number">0xffff0000</span>), 使用异常向量表VBAR的前提是bit13 <span class="token operator">=</span> <span class="token number">0</span>
+   bic <span class="token register variable">r0</span>, <span class="token register variable">r0</span>, #<span class="token number">0x00000007</span>              @ 清除低<span class="token number">3</span>位. bit2: <span class="token number">0</span>表示禁用数据和caches, <span class="token number">1</span>相反<span class="token comment">; bit1: 0表示禁用Align(内存对齐)错误检查, 1相反; bit0: 0表示PL1&amp;0权限下禁用mmu, 1相反. [PL0: USR模式; PL1: SYS, SVC, IRQ, FIQ, ABT; PL2: HYP]</span>
+   orr <span class="token register variable">r0</span>, <span class="token register variable">r0</span>, #<span class="token number">0x00000002</span>              @ 设置第<span class="token number">1</span>位, 使能Align对齐
+   orr <span class="token register variable">r0</span>, <span class="token register variable">r0</span>, #<span class="token number">0x00000800</span>              @ 设置第<span class="token number">11</span>位, 使能分支预测
+#ifdef CONFIG_SYS_ICACHE_OFF            @ 若定义了<span class="token string">"关闭i-cache"</span>
+   bic <span class="token register variable">r0</span>, <span class="token register variable">r0</span>, #<span class="token number">0x00001000</span>              @ 清除第<span class="token number">12</span>位, 失能i<span class="token operator">-</span>cache
+#else
+   orr <span class="token register variable">r0</span>, <span class="token register variable">r0</span>, #<span class="token number">0x00001000</span>              @ 设置第<span class="token number">12</span>位, 使能i<span class="token operator">-</span>cache
+#endif
+   mcr p15, <span class="token number">0</span>, <span class="token register variable">r0</span>, c1, c0, <span class="token number">0</span>            @ 将<span class="token register variable">r0</span>的数据写入到cp15协处理器
+   mov pc, lr                           @ 返回到<span class="token string">"bl cpu_init_cp15"</span>
+ENDPROC(cpu_init_cp15)
+</code></pre><p>Cache是CPU内部的缓存，它的作用是将常用的数据和指令放在CPU内部。Cache是通过CP15管理的，刚上电的时候，CPU还不能管理Cache；上电的时候icache可开可关，但dcache一定要关闭，因为这时RAM的数据还没有过来，直接读dcache将导致数据预取异常。<br>
+MMU用于页表寻址，初始化流程比较繁琐，uboot暂时不需要使用，直接操作处理器的物理地址就好了。</p>
+<hr>
+<h4 id="4-board_init_f">4. board_init_f </h4>
+<p>board_init_f是uboot的早期初始化函数。不过，需要注意board_init_f函数的大小，从而决定在运行此函数前，是否应由片内RAM运行，或者先转移到片外RAM。片内RAM空间一般较小（16K、64K等），而片外RAM一般较大（512M、1G等）；board_init_f函数可能会调用到memset这样的函数，最终空间可能就会超出片内RAM的大小。故需在执行此函数之前即完成DRAM初始化，并将uboot全部代码拷贝至DRAM中，同时初始化SP栈指针，便于存放函数中的局部变量；并且将PC指针从片内RAM跳转到片外RAM ：</p>
+<pre data-role="codeBlock" data-info="nasm" class="language-nasm nasm"><code>    ldr lr ,<span class="token operator">=</span>_TEXT_BASE
+    mov pc, lr
+</code></pre><p>栈指针初始化：</p>
+<pre data-role="codeBlock" data-info="nasm" class="language-nasm nasm"><code>    ldr <span class="token register variable">sp</span> ,<span class="token operator">=</span> CONFIG_SYS_INIT_SP_ADDR
+</code></pre><p>因为栈是向下增长，故栈的区域在CONFIG_SYS_INIT_SP_ADDR下方，地址小于CONFIG_SYS_INIT_SP_ADDR。假设DRAM的大小为512MBytes，映射在ARM的虚拟地址起始位置为0x20000000，末尾地址为0x3FFFFFFF；uboot.bin最开始被拷贝到0x3000000的位置，则：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>    0x3FFFFFFF  |---------------| ---&gt; addr&lt;1&gt; = CONFIG_SYS_SDRAM_BASE + gd-&gt;ram_size = 0x3FFFFFFF
+                |    64KB TLB   |
+                |---------------| ---&gt; addr&lt;2&gt; = addr&lt;1&gt; - 16KB(TLB), But addr: 64KB Align ===&gt; addr&lt;2&gt; = addr&lt;1&gt; - 64KB = 0x3FFF0000
+                |    relocate   |
+                |   u-boot.bin  |
+                |---------------| ---&gt; addr&lt;3&gt; = addr&lt;2&gt; - gd-&gt;mon_len ===&gt; gd-&gt;relocaddr = addr&lt;3&gt;
+                |   MALLOC_LEN  |
+                |---------------| ---&gt; addr_sp&lt;1&gt; = addr&lt;3&gt; - TOTAL_MALLOC_LEN, the TOTAL_MALLOC_LEN may be 1.5MBytes
+                | relocate bd_t |
+                |---------------| ---&gt; addr_sp&lt;2&gt; = addr_sp&lt;1&gt; - sizeof(bd_t) ===&gt; bd = addr_sp&lt;2&gt; ===&gt; gd-&gt;bd = bd
+                | relocate gd_t |
+                |---------------| ---&gt; addr_sp&lt;3&gt; = addr_sp&lt;2&gt; - sizeof(gd_t) ===&gt; id = addr_sp&lt;3&gt; ===&gt; gd-&gt;irq_sp = addr_sp&lt;3&gt;
+                |  Abort-stack  |
+                |---------------| ---&gt; addr_sp&lt;4&gt; = addr_sp&lt;3&gt; - 12Bytes, But addr: 8Bytes Align ===&gt; addr_sp&lt;4&gt; = addr_sp&lt;3&gt; - 16Bytes
+                |               |
+                |               |
+                |               |
+                |---------------|
+                |   u-boot.bin  |
+                |               |
+    0x30000000  |---------------| ---&gt; _TEXT_BASE
+                |               |
+                |               |
+                |               |
+                |---------------|
+                |     gd_t      |
+                |---------------| ---&gt; gd = sp = CONFIG_SYS_INIT_SP_ADDR = CONFIG_SYS_SDRAM_BASE + 64M -12M
+                |     stack     |
+    0x20000000  |---------------| ---&gt; CONFIG_SYS_SDRAM_BASE = 0x20000000
+</code></pre><p>(需要注意，上图中频繁使用的“===&gt;”符号表示顺序递推；举个例子：a = 1 ===&gt; b = a，意思就是先令a = 1，再令b = a，故b等于1)。<br>
+上图中的id其实是一个gd_t类型的指针，是board_init_f函数的局部变量。<br>
+TLB实际只需要16KB，但代码上要求addr以64KB对齐，而TLB的16KB &lt; 64KB，需要补齐，故addr&lt;2&gt;只能是addr&lt;1&gt; - 64KB；之后addr改为4K对齐。 MALLOC_LEN空出来用作重定位（relocate）后的u-boot.bin申请内存（malloc）用。</p>
+<h5 id="41-global_data">4.1. global_data </h5>
+<p>先看gd_t类型：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-typedef">typedef</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">global_data</span> 
+<span class="token punctuation">{</span>
+    <span class="token class-name">bd_t</span>        <span class="token operator">*</span>bd<span class="token punctuation">;</span>                    <span class="token comment">/* = bd_t */</span>
+    ulong       flags<span class="token punctuation">;</span>
+    ulong       baudrate<span class="token punctuation">;</span>               <span class="token comment">/* = getenv_ulong("baudrate", 10, CONFIG_BAUDRATE), 若"baudrate"找不到, 则返回CONFIG_BAUDRATE */</span>
+    ulong       have_console<span class="token punctuation">;</span>           <span class="token comment">/* = 1 */</span>
+    ulong       env_addr<span class="token punctuation">;</span>               <span class="token comment">/* = &amp;default_environment[0], 该数组存储的是环境变量, 如bootargs, baudrate, bootcmd等 */</span>
+    ulong       env_valid<span class="token punctuation">;</span>              <span class="token comment">/* = 0 */</span>
+    ulong       fb_base<span class="token punctuation">;</span>
+    ulong       timer_rate_hz<span class="token punctuation">;</span>
+    ulong       tbl<span class="token punctuation">;</span>
+    ulong       tbu<span class="token punctuation">;</span>
+    ulong       timer_reset_value<span class="token punctuation">;</span>
+    ulong       lastinc<span class="token punctuation">;</span>
+    ulong       relocaddr<span class="token punctuation">;</span>              <span class="token comment">/* = addr&lt;3&gt;, 即u-boot.bin重定位的起始地址 */</span>
+    ulong       ram_size<span class="token punctuation">;</span>               <span class="token comment">/* = PHYS_SDRAM_1_SIZE + ..., 即DRAM的大小, 如512MBytes */</span>
+    ulong       mon_len<span class="token punctuation">;</span>                <span class="token comment">/* = bss_end_ofs, 段的总大小, 也即u-boot.bin的总大小 */</span>
+    ulong       irq_sp<span class="token punctuation">;</span>                 <span class="token comment">/* = addr_sp&lt;3&gt;, irq_sp是中断时的栈指针; 栈向下增长, 故与重定位的gd_t指针并不会发生地址冲突 */</span>
+    ulong       start_addr_sp<span class="token punctuation">;</span>          <span class="token comment">/* = addr_sp&lt;4&gt;, 栈指针的起始地址; 当uboot运行在重定位区域时, 栈使用此地址开始的区域 */</span>
+    ulong       reloc_off<span class="token punctuation">;</span>              <span class="token comment">/* = addr&lt;3&gt; - _TEXT_BASE, 其中_TEXT_BASE = u-boot.bin起始地址0x30000000; reloc_off即重定位的偏移 */</span>
+    ulong       tlb_addr<span class="token punctuation">;</span>               <span class="token comment">/* = addr&lt;1&gt;, 而addr&lt;1&gt; = CONFIG_SYS_SDRAM_BASE + ram_size - (TLB页表占用的空间), 其实也就是TLB的起始地址 */</span>
+    <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-void">void</span>  <span class="token operator">*</span>fdt_blob<span class="token punctuation">;</span>
+    <span class="token keyword keyword-void">void</span>        <span class="token operator">*</span>jt<span class="token punctuation">;</span>
+    <span class="token keyword keyword-char">char</span>        env_buf<span class="token punctuation">[</span><span class="token number">32</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span> <span class="token class-name">gd_t</span><span class="token punctuation">;</span>
+</code></pre><p>其中：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">CONFIG_NR_DRAM_BANKS</span>            <span class="token expression"><span class="token number">1</span></span></span>
+
+<span class="token keyword keyword-typedef">typedef</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">board_data</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span>         bi_baudrate<span class="token punctuation">;</span>            <span class="token comment">/* = gd-&gt;baudrate */</span>
+    ulong       bi_arch_number<span class="token punctuation">;</span>
+    ulong       bi_boot_params<span class="token punctuation">;</span>
+    ulong       bi_arm_freq<span class="token punctuation">;</span>
+    ulong       bi_dsp_freq<span class="token punctuation">;</span>
+    
+    <span class="token keyword keyword-struct">struct</span>
+    <span class="token punctuation">{</span>
+        ulong   start<span class="token punctuation">;</span>                  <span class="token comment">/* = CONFIG_SYS_SDRAM_BASE, DRAM的起始地址 */</span>
+        ulong   size<span class="token punctuation">;</span>                   <span class="token comment">/* = gd-&gt;ram_size, DRAM的大小 */</span>
+        
+    <span class="token punctuation">}</span> bi_dram<span class="token punctuation">[</span>CONFIG_NR_DRAM_BANKS<span class="token punctuation">]</span>     <span class="token comment">/* CONFIG_NR_DRAM_BANKS = 1, 表示DRAM只有一个块 */</span>
+<span class="token punctuation">}</span> <span class="token class-name">bd_t</span><span class="token punctuation">;</span>
+</code></pre><p>一开始u-boot.bin被拷贝到_TEXT_BASE开始运行，之后使用relocate_code再次搬运到addr&lt;3&gt;（重定位），为Linux镜像腾出空间；其中gd-&gt;reloc_off = addr&lt;3&gt; - _TEXT_BASE，用来表示重定位前后的偏移长度。<br>
+整个uboot只有一个gd全局变量，其地址被指定保存到某个通用寄存器中（r8或r9）。比如在uboot2013中：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* 使gd指针变量尽可能放在寄存器(指定r8寄存器)里, 以减少对内存的读写, 提高执行效率 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">DECLARE_GLOBAL_DATA_PTR</span>     <span class="token expression"><span class="token keyword keyword-register">register</span> <span class="token keyword keyword-volatile">volatile</span> <span class="token class-name">gd_t</span> <span class="token operator">*</span>gd <span class="token keyword keyword-asm">asm</span><span class="token punctuation">(</span></span><span class="token string">"r8"</span><span class="token expression"><span class="token punctuation">)</span></span></span>
+
+<span class="token comment">/* gd首地址为CONFIG_SYS_INIT_SP_ADDR, 4字节对齐; 即从CONFIG_SYS_INIT_SP_ADDR开始为gd的区域; 与栈空间刚好不冲突 */</span>
+DECLARE_GLOBAL_DATA_PTR<span class="token punctuation">;</span>
+gd <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token class-name">gd_t</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">(</span>CONFIG_SYS_INIT_SP_ADDR<span class="token punctuation">)</span> <span class="token operator">&amp;</span> <span class="token punctuation">(</span><span class="token operator">~</span><span class="token number">0x07</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>不过在uboot2016里更换了定义方式，由lowlevel_init汇编入口处理。</p>
+<h5 id="42-lowlevel_init">4.2. lowlevel_init </h5>
+<pre data-role="codeBlock" data-info="nasm" class="language-nasm nasm"><code><span class="token operator">/</span><span class="token operator">*</span> arch<span class="token operator">/</span>arm<span class="token operator">/</span>lib<span class="token operator">/</span>crt0.S <span class="token operator">*</span><span class="token operator">/</span>
+
+#if defined(CONFIG_SPL_BUILD) <span class="token operator">&amp;</span><span class="token operator">&amp;</span> defined(CONFIG_SPL_STACK)
+    ldr <span class="token register variable">sp</span>, <span class="token operator">=</span>(CONFIG_SPL_STACK)
+#else
+    ldr <span class="token register variable">sp</span>, <span class="token operator">=</span>(CONFIG_SYS_INIT_SP_ADDR)
+#endif
+
+<span class="token operator">/</span><span class="token operator">*</span> v7M forbids using <span class="token register variable">SP</span> as BIC destination <span class="token operator">*</span><span class="token operator">/</span>
+#if defined(CONFIG_<span class="token keyword keyword-CPU_V7M) ">CPU_V7M) </span>
+    mov <span class="token register variable">r3</span>, <span class="token register variable">sp</span>
+    bic <span class="token register variable">r3</span>, <span class="token register variable">r3</span>, #<span class="token number">7</span>
+    mov <span class="token register variable">sp</span>, <span class="token register variable">r3</span>
+#else
+    <span class="token operator">/</span><span class="token operator">*</span> <span class="token number">8</span><span class="token operator">-</span>byte alignment for ABI compliance <span class="token operator">*</span><span class="token operator">/</span>
+    bic <span class="token register variable">sp</span>, <span class="token register variable">sp</span>, #<span class="token number">7</span> 
+#endif
+
+    <span class="token operator">/</span><span class="token operator">*</span> <span class="token register variable">sp</span>指针赋给<span class="token register variable">r0</span>, 作为board_init_f_alloc_reserve函数的第一个参数 <span class="token operator">*</span><span class="token operator">/</span>
+    mov <span class="token register variable">r0</span>, <span class="token register variable">sp</span>
+    <span class="token register variable">bl</span> board_init_f_alloc_reserve
+
+    <span class="token operator">/</span><span class="token operator">*</span> <span class="token register variable">sp</span>指针在board_init_f_alloc_reserve函数中往下挪出mallc_len和sizeof(struct gloabl_data)两段空间, 此时栈的地址也就是<span class="token keyword keyword-global_data的起始位置 */">global_data的起始位置 */</span>
+    <span class="token operator">/</span><span class="token operator">*</span> <span class="token register variable">r0</span>地址返回给栈指针, 栈向下增长, 占用<span class="token register variable">r0</span>以下的空间<span class="token comment">; r0地址返回给r9, 作为global_data的起始地址, 占用r0以上的空间, 两者各不冲突 */</span>
+    mov <span class="token register variable">sp</span>, <span class="token register variable">r0</span>
+    <span class="token operator">/</span><span class="token operator">*</span> set up gd here, outside any C code <span class="token operator">*</span><span class="token operator">/</span>
+    mov <span class="token register variable">r9</span>, <span class="token register variable">r0</span>
+    <span class="token operator">/</span><span class="token operator">*</span> 初始化gd变量, 成员gd<span class="token operator">-</span><span class="token operator">&gt;</span>malloc_base指向malloc内存的起始位置(也就是<span class="token register variable">r9</span> <span class="token operator">+</span> sizeof(struct gloabl_data)) <span class="token operator">*</span><span class="token operator">/</span>
+    <span class="token register variable">bl</span> board_init_f_init_reserve
+
+    mov <span class="token register variable">r0</span>, #<span class="token number">0</span>
+
+    <span class="token operator">/</span><span class="token operator">*</span> 注意: 到这里才完成了gd变量的定义, 故若有早期初始化函数内部使用到gd变量, 必须放到本段汇编之后, 比如在board_init_f函数中调用 <span class="token operator">*</span><span class="token operator">/</span>
+    <span class="token register variable">bl</span> board_init_f
+</code></pre><p>通过如下方式来获取gd变量的地址：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* arch/arm/include/asm/global_data.h */</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">ifdef</span> <span class="token expression">__clang__</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">DECLARE_GLOBAL_DATA_PTR</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">gd</span> <span class="token expression"><span class="token function">get_gd</span><span class="token punctuation">(</span><span class="token punctuation">)</span></span></span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-inline">inline</span> <span class="token class-name">gd_t</span> <span class="token operator">*</span><span class="token function">get_gd</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token class-name">gd_t</span> <span class="token operator">*</span>gd_ptr<span class="token punctuation">;</span>
+
+    __asm__ <span class="token keyword keyword-volatile">volatile</span><span class="token punctuation">(</span><span class="token string">"mov %0, r9\n"</span> <span class="token operator">:</span> <span class="token string">"=r"</span> <span class="token punctuation">(</span>gd_ptr<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-return">return</span> gd_ptr<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">else</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">DECLARE_GLOBAL_DATA_PTR</span> <span class="token expression"><span class="token keyword keyword-register">register</span> <span class="token keyword keyword-volatile">volatile</span> <span class="token class-name">gd_t</span> <span class="token operator">*</span>gd <span class="token keyword keyword-asm">asm</span> <span class="token punctuation">(</span></span><span class="token string">"r9"</span><span class="token expression"><span class="token punctuation">)</span></span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span>
+</code></pre><hr>
+<h4 id="5-relocate_code">5. relocate_code </h4>
+<p>relocate_code是汇编语言的一个子过程(标号)，在board_init_f函数（C语言）中调用，属于在C语言中跳转到汇编的典型案例。<br>
+前文中提到过，u-boot.bin一开始会被存到内存的_TEXT_BASE地址中，是一个比较靠前的位置；relocate_code则用于将u-boot.bin搬运到RAM的末尾（重定位），而目前的位置留给设备树dtb和Linux内核。<br>
+拷贝u-boot.bin，不是简单地复制粘贴；我们只是想鸟尽弓藏，并不是要兔死狗烹，原本的数据、代码的地址都应保存下来，包括函数间的调用、寻址、映射关系等，因此才叫“重定位（relocate）”。整个过程可以看下文的代码注释，应该已较为详细了。<br>
+它有三个参数，形如：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token function">relocate_code</span><span class="token punctuation">(</span>addr_sp<span class="token punctuation">,</span> id<span class="token punctuation">,</span> addr<span class="token punctuation">)</span>
+</code></pre><p>在它前面还有一句调用：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token function">memcpy</span><span class="token punctuation">(</span>id<span class="token punctuation">,</span> gd<span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token class-name">gd_t</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre><p>故id的数据与gd相同。<br>
+从之前的内存分布图可知，此时最终的addr_sp = addr_sp&lt;4&gt;，即Abort_stack的起始地址，这里将作为uboot重定位后的栈空间起始地址；addr = addr&lt;3&gt;，即重定位的起始地址，uboot.bin将会被搬运到这里。三个参数会分别被自动存入到r0、r1、r2三个寄存器中。</p>
+<pre data-role="codeBlock" data-info="nasm" class="language-nasm nasm"><code>mov <span class="token register variable">r4</span>, <span class="token register variable">r0</span>                          @ addr_sp<span class="token operator">&lt;</span><span class="token number">4</span><span class="token operator">&gt;</span>
+mov <span class="token register variable">r5</span>, <span class="token register variable">r1</span>                          @ gd
+mov <span class="token register variable">r6</span>, <span class="token register variable">r2</span>                          @ addr<span class="token operator">&lt;</span><span class="token number">3</span><span class="token operator">&gt;</span>
+</code></pre><p>之前的内存分布图中，u-boot.bin按照段的排布，实际上可以分为（暂时忽略“.mmutable”段)：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>    0x3FFFFFFF  |---------------|
+                |    64KB TLB   |
+          ----- |---------------| ---&gt; r6 + _bss_end_ofs
+             ^  |    *(.bss)    |
+             |  |---------------| ---&gt; r6 + _bss_start_ofs
+    relocate |  |   *(.dynsym)  |
+   u-boot.bin|  |---------------| ---&gt; r6 + _dynsym_start_ofs
+             |  |    *(.rel*)   |
+             |  |---------------| ---&gt; r6 + _rel_dyn_start_ofs
+             |  |    relocate   |
+             v  | u-boot(image) |
+          ----- |---------------| ---&gt; r6 = addr&lt;3&gt;
+                |   MALLOC_LEN  |
+                |---------------|
+                | relocate bd_t |
+                |---------------|
+                | relocate gd_t |
+                |---------------| ---&gt; r5 = id (relocate gd)
+                |  Abort-stack  |
+                |---------------| ---&gt; r4 = addr_sp&lt;4&gt;, sp
+                |               |
+                |               |
+                |               |
+          ----- |---------------| ---&gt; _TEXT_BASE + _bss_end_ofs, __bss_end
+             ^  |    *(.bss)    |
+             |  |---------------| ---&gt; _TEXT_BASE + _bss_start_ofs, __bss_start
+             |  |   *(.dynsym)  |
+   u-boot.bin|  |---------------| ---&gt; _TEXT_BASE + _dynsym_start_ofs, __rel_dyn_end, __dynsym_start
+             |  |    *(.rel*)   |
+             |  |---------------| ---&gt; _TEXT_BASE + _rel_dyn_start_ofs, __image_copy_end, __rel_dyn_start
+             |  | u-boot(image) |
+             v  |               |
+          ----- |---------------| ---&gt; _TEXT_BASE = 0x30000000, _start, __image_copy_start
+                |               |
+                |               |
+                |               |
+                |---------------|
+                |     gd_t      |
+                |---------------| ---&gt; gd = sp = CONFIG_SYS_INIT_SP_ADDR = CONFIG_SYS_SDRAM_BASE + 64M -12M
+                |     stack     |
+    0x20000000  |---------------| ---&gt; CONFIG_SYS_SDRAM_BASE = 0x20000000
+</code></pre><p>u-boot（image）包含剩下的“.text”、“.rodata”、“.data”、“.u_boot_cmd”。下面来看具体的代码实现：</p>
+<pre data-role="codeBlock" data-info="nasm" class="language-nasm nasm"><code>ENTRY(relocate_code)
+    mov <span class="token register variable">r4</span>, <span class="token register variable">r0</span>                          @ addr_sp<span class="token operator">&lt;</span><span class="token number">4</span><span class="token operator">&gt;</span>
+    mov <span class="token register variable">r5</span>, <span class="token register variable">r1</span>                          @ gd
+    mov <span class="token register variable">r6</span>, <span class="token register variable">r2</span>                          @ addr<span class="token operator">&lt;</span><span class="token number">3</span><span class="token operator">&gt;</span>
+    
+<span class="token label function">stack_setup:</span>
+    mov <span class="token register variable">sp</span>, <span class="token register variable">r4</span>                          @ <span class="token register variable">sp</span> <span class="token operator">=</span> <span class="token register variable">r4</span>
+    adr <span class="token register variable">r0</span>, _start                      @ <span class="token register variable">r0</span> <span class="token operator">=</span> _start<span class="token comment">; 注意ldr是获取绝对地址, adr是获取当前执行位置, 故r0可能等于_TEXT_BASE, 也可能是r6(addr&lt;3&gt;)</span>
+    cmp <span class="token register variable">r0</span>, <span class="token register variable">r6</span>                          @ 若搬运未结束, 则<span class="token register variable">r0</span>是重定位前的起始地址_TEXT_BASE, <span class="token register variable">r6</span>是重定位后的起始地址addr<span class="token operator">&lt;</span><span class="token number">3</span><span class="token operator">&gt;</span><span class="token comment">; 否则r0 = _start = r6</span>
+    moveq <span class="token register variable">r9</span>, #<span class="token number">0</span>                        @ 若<span class="token register variable">r0</span> <span class="token operator">=</span> <span class="token register variable">r6</span>, 即<span class="token register variable">r0</span>(_start)已经位于重定位后的位置, 说明已经完成重定位的搬运工作, 否则跳过本条指令
+    beq clear_bss                       @ 若已完成重定位, 则跳转至另一个标号处<span class="token comment">; 否则执行下文, 继续搬运</span>
+    mov <span class="token register variable">r1</span>, <span class="token register variable">r6</span>                          @ <span class="token register variable">r1</span> <span class="token operator">=</span> <span class="token register variable">r6</span>
+    ldr <span class="token register variable">r3</span>, _image_copy_end_ofs         @ <span class="token register variable">r3</span> <span class="token operator">=</span> u<span class="token operator">-</span>boot(image)的大小, 这里的_image_copy_end_ofs就是一个立即数
+    add <span class="token register variable">r2</span>, <span class="token register variable">r0</span>, <span class="token register variable">r3</span>                      @ <span class="token register variable">r2</span> <span class="token operator">=</span> <span class="token register variable">r0</span> <span class="token operator">+</span> <span class="token register variable">r3</span> <span class="token operator">=</span> _start <span class="token operator">+</span> _image_copy_end_ofs <span class="token operator">=</span> __image_copy_end
+    
+<span class="token label function">copy_loop:</span>
+    ldmia <span class="token register variable">r0</span><span class="token operator">!</span>, <span class="token operator">[</span><span class="token register variable">r9</span><span class="token operator">-</span><span class="token register variable">r10</span><span class="token operator">]</span>                 @ 将<span class="token register variable">r0</span>开始的连续<span class="token number">2</span>个地址的值分别赋给<span class="token register variable">r9</span>和<span class="token register variable">r10</span>, 每赋值一次, <span class="token register variable">r0</span>加<span class="token number">1</span>(即: 地址 <span class="token operator">+</span> <span class="token number">1</span>)<span class="token comment">; 其中r0 = _TEXT_BASE = __image_copy_start</span>
+    stmia <span class="token register variable">r1</span><span class="token operator">!</span>, <span class="token operator">[</span><span class="token register variable">r9</span><span class="token operator">-</span><span class="token register variable">r10</span><span class="token operator">]</span>                 @ 将<span class="token register variable">r9</span>和<span class="token register variable">r10</span>的值依次赋给<span class="token register variable">r1</span>, 每赋值一次, <span class="token register variable">r1</span>加<span class="token number">1</span>(即: 地址 <span class="token operator">+</span> <span class="token number">1</span>)<span class="token comment">; 其中r1 = r6 = addr&lt;3&gt;. 此处用于搬运u-boot(image)部分</span>
+    cmp <span class="token register variable">r0</span>, <span class="token register variable">r2</span>                          @ 若<span class="token register variable">r0</span>在连续赋值后地址已增长到<span class="token register variable">r2</span>(__image_copy_end)的位置, 表示u<span class="token operator">-</span>boot(image)已搬运完毕
+    blo copy_loop                       @ blo: b low, 比较结果为<span class="token string">"小于"</span>时触发<span class="token comment">; 即: 若r0 &lt; r2, 则跳转到copy_loop; 此处是一个for循环, 直到搬运完成方可跳出</span>
+
+<span class="token operator">/</span><span class="token operator">*</span><span class="token operator">!</span>
+ <span class="token operator">*</span> u<span class="token operator">-</span>boot(image)完成搬运后, 衍生出了一个问题: 
+ <span class="token operator">*</span> 原来代码段和数据段的地址仍然沿用的是重定位前的, 当程序(已在addr<span class="token operator">&lt;</span><span class="token number">3</span><span class="token operator">&gt;</span>起始地址处)执行跳转指令(b, <span class="token register variable">bl</span>, ...)时, 可能会跳转回重定位前的标号地址处, 从而导致程序错乱<span class="token comment">; </span>
+ <span class="token operator">*</span> 为解决此问题, 需将程序中所有地址偏移到重定位后的位置<span class="token comment">; 但这一项工作十分巨大, 费时费力, 且容易丢三落四. </span>
+ <span class="token operator">*</span> 为此, 我们借助.rel段的功能(.rel段存放着代码段和数据段中需要重定位地址的索引)来实现这一操作, 同时也完成.rel段的搬运工作 
+ <span class="token operator">*</span><span class="token operator">/</span>
+
+    ldr <span class="token register variable">r0</span>, _TEXT_BASE                  @ <span class="token register variable">r0</span> <span class="token operator">=</span> _TEXT_BASE, 回到起始位置<span class="token comment">; 注意: 本段代码仍在copy_loop范围内</span>
+    sub <span class="token register variable">r9</span>, <span class="token register variable">r6</span>, <span class="token register variable">r0</span>                      @ <span class="token register variable">r9</span> <span class="token operator">=</span> <span class="token register variable">r6</span> <span class="token operator">-</span> <span class="token register variable">r0</span>, 获取重定位前后起始地址的差值, 也即重定位的偏移长度
+    ldr <span class="token register variable">r10</span>, _dynsym_start_ofs          @ <span class="token register variable">r10</span> <span class="token operator">=</span> _dynsym_start_ofs, 即_TEXT_BASE到__dynsym_start的长度(包含u<span class="token operator">-</span>boot(image)和.rel段)
+    add <span class="token register variable">r10</span>, <span class="token register variable">r10</span>, <span class="token register variable">r0</span>                    @ <span class="token register variable">r10</span> <span class="token operator">=</span> <span class="token register variable">r10</span> <span class="token operator">+</span> <span class="token register variable">r0</span> <span class="token operator">=</span> _dynsym_start_ofs <span class="token operator">+</span> _TEXT_BASE <span class="token operator">=</span> __dynsym_start, 获取.dynsym段的起始地址
+    ldr <span class="token register variable">r2</span>, _rel_dyn_start_ofs          @ <span class="token register variable">r2</span> <span class="token operator">=</span> _rel_dyn_start_ofs, 即_TEXT_BASE到__rel_dyn_start的长度(也即u<span class="token operator">-</span>boot(image)的大小)
+    add <span class="token register variable">r2</span>, <span class="token register variable">r2</span>, <span class="token register variable">r0</span>                      @ <span class="token register variable">r2</span> <span class="token operator">=</span> <span class="token register variable">r2</span> <span class="token operator">+</span> <span class="token register variable">r0</span> <span class="token operator">=</span> _rel_dyn_start_ofs <span class="token operator">+</span> _TEXT_BASE <span class="token operator">=</span> __rel_dyn_start, 获取.rel段的起始地址
+    ldr <span class="token register variable">r3</span>, _rel_dyn_end_ofs            @ <span class="token register variable">r3</span> <span class="token operator">=</span> _rel_dyn_end_ofs, 即_TEXT_BASE到__rel_dyn_end的长度(包含u<span class="token operator">-</span>boot(image)和.rel段)
+    add <span class="token register variable">r3</span>, <span class="token register variable">r3</span>, <span class="token register variable">r0</span>                      @ 获取.rel段的结束地址<span class="token comment">; 由于_rel_dyn_end_ofs = _dynsym_start_ofs, 故此时r3和r10的效果是一样的</span>
+    
+<span class="token operator">/</span><span class="token operator">*</span> 进入下一个环节之前, 我们先使用arm<span class="token operator">-</span>linux<span class="token operator">-</span>gnueabihf<span class="token operator">-</span>readelf <span class="token operator">-</span>r u<span class="token operator">-</span>boot <span class="token operator">|</span> less查看一下.rel段的内容<span class="token comment">; 部分数据摘抄如下:</span>
+ <span class="token operator">*</span>
+ <span class="token operator">*</span>   重定位节 <span class="token string">'.rel.dyn'</span> 位于偏移量 <span class="token number">0x5ed98</span> 含有 <span class="token number">5443</span> 个条目: 
+ <span class="token operator">*</span>    偏移量     信息         类型              符号值      符号名称
+ <span class="token operator">*</span>   <span class="token number">30000020</span>  <span class="token number">00000017</span> R_ARM_RELATIVE
+ <span class="token operator">*</span>   <span class="token number">30000024</span>  <span class="token number">00000017</span> R_ARM_RELATIVE
+ <span class="token operator">*</span>   <span class="token number">30000028</span>  <span class="token number">00000017</span> R_ARM_RELATIVE
+ <span class="token operator">*</span>   3000002c  <span class="token number">00000017</span> R_ARM_RELATIVE
+ <span class="token operator">*</span>
+ <span class="token operator">*</span> 一个ENTRY入口占用<span class="token number">8</span>字节(偏移量<span class="token operator">+</span>信息), 偏移量(offset)表示需要重定位的代码的地址, 信息表示重定位的类型, 即<span class="token number">00000017</span>就表示R_ARM_RELATIVE(ARM架构, 相对重定位)
+ <span class="token operator">*</span><span class="token operator">/</span>
+ 
+<span class="token label function">fixloop:</span>
+    ldr <span class="token register variable">r0</span>, <span class="token operator">[</span><span class="token register variable">r2</span><span class="token operator">]</span>                        @ <span class="token register variable">r0</span> <span class="token operator">=</span> <span class="token operator">[</span><span class="token register variable">r2</span><span class="token operator">]</span> <span class="token operator">=</span> __rel_dyn_start地址中的数据, 也即.rel段的偏移量数据: <span class="token register variable">r0</span> <span class="token operator">=</span> <span class="token number">0x30000020</span>
+    add <span class="token register variable">r0</span>, <span class="token register variable">r0</span>, <span class="token register variable">r9</span>                      @ <span class="token register variable">r0</span> <span class="token operator">=</span> <span class="token register variable">r0</span> <span class="token operator">+</span> <span class="token register variable">r9</span> <span class="token operator">=</span> 需要重定位的地址 <span class="token operator">+</span> 重定位所需的偏移长度, 最终得到的<span class="token register variable">r0</span>就是重定位后的地址
+    ldr <span class="token register variable">r1</span>, <span class="token operator">[</span><span class="token register variable">r2</span>, #<span class="token number">4</span><span class="token operator">]</span>                    @ <span class="token register variable">r2</span>偏移<span class="token number">4</span>字节, 即.rel的信息(<span class="token number">00000017</span>)<span class="token comment">; r1 = 0x00000017</span>
+    and <span class="token register variable">r7</span>, <span class="token register variable">r1</span>, #<span class="token number">0xff</span>                   @ <span class="token register variable">r7</span> <span class="token operator">=</span> <span class="token register variable">r1</span> <span class="token operator">&amp;</span> <span class="token number">0xff</span> <span class="token operator">=</span> <span class="token number">0x17</span>
+    cmp <span class="token register variable">r7</span>, #<span class="token number">23</span>                         @ <span class="token register variable">r7</span> <span class="token operator">=</span> <span class="token number">0x17</span>, 转化为十进制, 刚好就是<span class="token number">23</span><span class="token comment">; 故比较成立, 判定成功</span>
+    beq fixrel                          @ cmp判定成功, 则跳转到fixrel, 相对重定位处理
+    cmp <span class="token register variable">r7</span>, #<span class="token number">2</span>                          @ 若判定不成功, 则与<span class="token number">2</span>比较<span class="token comment">; r7为.rel段的"信息", 表示架构和重定位方式; 这里对r7比较, 其实就是按架构和定位方式分别处理</span>
+    beq fixabs                          @ 绝对重定位处理
+    b fixnext
+    
+<span class="token label function">fixabs:</span>
+    ...
+    
+<span class="token label function">fixrel:</span>
+    ldr <span class="token register variable">r1</span>, <span class="token operator">[</span><span class="token register variable">r0</span><span class="token operator">]</span>                        @ <span class="token register variable">r0</span>为重定位后的地址, 此处取重定位后代码地址(<span class="token number">0x30000020</span> <span class="token operator">+</span> 偏移长度)的数据, 赋给<span class="token register variable">r1</span><span class="token comment">; 这个数据其实也是某个标号的地址</span>
+    add <span class="token register variable">r1</span>, <span class="token register variable">r1</span>, <span class="token register variable">r9</span>                      @ <span class="token register variable">r1</span> <span class="token operator">=</span> <span class="token register variable">r1</span> <span class="token operator">+</span> <span class="token register variable">r9</span>, 标号的地址 <span class="token operator">+</span> 重定位偏移长度, 完成标号地址的重定位
+
+<span class="token label function">fixnext:</span>
+    str <span class="token register variable">r1</span>, <span class="token operator">[</span><span class="token register variable">r0</span><span class="token operator">]</span>                        @ 将重定位后的标号的地址, 存回重定位后代码地址(<span class="token number">0x30000020</span> <span class="token operator">+</span> 偏移长度)处
+    add <span class="token register variable">r2</span>, <span class="token register variable">r2</span>, #<span class="token number">8</span>                      @ <span class="token register variable">r2</span> <span class="token operator">=</span> <span class="token register variable">r2</span> <span class="token operator">+</span> <span class="token number">8</span>, <span class="token register variable">r2</span>(.rel段的地址)偏移<span class="token number">8</span>个字节, 用于取.rel段中的下一组数据
+    cmp <span class="token register variable">r2</span>, <span class="token register variable">r3</span>                          @ <span class="token register variable">r2</span>为.rel段当前地址, <span class="token register variable">r3</span>为.rel段结束地址<span class="token comment">; 当两者相等时, 表示.rel段已重定位完毕</span>
+    blo fixloop                         @ 若<span class="token register variable">r2</span>还没有等于<span class="token register variable">r3</span>, 即<span class="token register variable">r2</span> <span class="token operator">&lt;</span> <span class="token register variable">r3</span>, 则跳转回fixloop继续取.rel段的数据
+    b clear_bss                         @ 若.rel段已重定位完毕, 则跳转到clear_bss: .bss段是未初始化的全局变量, 故由clear_bss来初始化清<span class="token number">0</span>
+                                        @ bss段是未初始化的数据, uboot只需开辟对应大小的空间, 然后全部初始化为<span class="token number">0</span>即可, 不必做重定位搬运工作
+
+<span class="token label function">clear_bss:</span>
+    ...                                 @ <span class="token register variable">r2</span> <span class="token operator">=</span> <span class="token number">0</span>, <span class="token register variable">r0</span> <span class="token operator">=</span> 重定位后的bss段起始地址, <span class="token register variable">r1</span> <span class="token operator">=</span> 重定位后的bss段结束地址
+    
+<span class="token label function">clbss_1:</span>
+    cmp <span class="token register variable">r0</span>, <span class="token register variable">r1</span>                          @ <span class="token register variable">r0</span> <span class="token operator">=</span> <span class="token register variable">r1</span> ?
+    bhs class_e                         @ 若<span class="token register variable">r0</span> <span class="token operator">=</span> <span class="token register variable">r1</span>, 跳转到class_e, class_e是一个空标号, 什么内容也没有...
+    str <span class="token register variable">r2</span>, <span class="token operator">[</span><span class="token register variable">r0</span><span class="token operator">]</span>                        @ 将<span class="token register variable">r0</span>中的数据清<span class="token number">0</span>
+    add <span class="token register variable">r0</span>, <span class="token register variable">r0</span>, #<span class="token number">4</span>                      @ <span class="token register variable">r0</span> <span class="token operator">=</span> <span class="token register variable">r0</span> <span class="token operator">+</span> <span class="token number">4</span>, 偏移<span class="token number">4</span>个字节, 即<span class="token register variable">r0</span>地址<span class="token operator">+</span><span class="token number">4</span>, 取.bss段的下一个位置
+    b clbss_1                           @ 继续比较和清<span class="token number">0</span>, 直到全部清完为止.
+<span class="token label function">clbss_e:</span>
+                                        @ 无内容. u<span class="token operator">-</span>boot到这里已全部重定位完毕
+
+<span class="token label function">jump_2_ram:</span>
+#ifndef CONFIG_SYS_ICACHE_OFF
+    mcr p15, <span class="token number">0</span>, <span class="token register variable">r0</span>, c7, c5, <span class="token number">0</span>           @ 失能i<span class="token operator">-</span>cache
+    mcr p15, <span class="token number">0</span>, <span class="token register variable">r0</span>, c7, c10, <span class="token number">4</span>          @ DSB: 数据同步屏障
+    mcr p15, <span class="token number">0</span>, <span class="token register variable">r0</span>, c7, c5, <span class="token number">4</span>           @ ISB: 指令同步屏障, 用于流水线清空
+#endif
+
+    ldr <span class="token register variable">r0</span>, <span class="token operator">=</span>_start                     @ 回到起始位置
+    add <span class="token register variable">r0</span>, <span class="token register variable">r0</span>, <span class="token register variable">r9</span>                      @ 跳到重定位后的起始位置
+    mcr p15, <span class="token number">0</span>, <span class="token register variable">r0</span>, c12, c0, <span class="token number">0</span>          @ 设置异常向量表VBAR
+    
+    ldr <span class="token register variable">r0</span>, _board_init_r_ofs           @ <span class="token register variable">r0</span> <span class="token operator">=</span> board_init_r <span class="token operator">-</span> _start
+    adr <span class="token register variable">r1</span>, _start                      @ <span class="token register variable">r1</span> <span class="token operator">=</span> _start
+    add lr, <span class="token register variable">r0</span>, <span class="token register variable">r1</span>                      @ lr <span class="token operator">=</span> <span class="token register variable">r0</span> <span class="token operator">+</span> <span class="token register variable">r1</span> <span class="token operator">=</span> board_init_r
+    add lr, lr, <span class="token register variable">r9</span>                      @ lr <span class="token operator">=</span> lr <span class="token operator">+</span> <span class="token register variable">r9</span> <span class="token operator">=</span> 重定位后board_init_r所在位置
+    mov <span class="token register variable">r0</span>, <span class="token register variable">r5</span>                          @ <span class="token register variable">r0</span> <span class="token operator">=</span> <span class="token register variable">r5</span> <span class="token operator">=</span> id指针(gd), board_init_r函数的第一个参数需要用到
+    mov <span class="token register variable">r1</span>, <span class="token register variable">r6</span>                          @ <span class="token register variable">r1</span> <span class="token operator">=</span> <span class="token register variable">r6</span> <span class="token operator">=</span> 重定位后u<span class="token operator">-</span>boot的起始地址, <span class="token register variable">r1</span> <span class="token operator">=</span> addr<span class="token operator">&lt;</span><span class="token number">3</span><span class="token operator">&gt;</span>, board_init_r函数的第二个参数需要用到
+    mov pc, lr                          @ 跳转到board_init_r函数运行(在重定位后的地址空间处运行)<span class="token comment">; 之前是由board_init_f跳到relocate_code, 现在则跳到board_init_r</span>
+    
+<span class="token label function">_board_init_r_ofs:</span>
+    .word board_init_r <span class="token operator">-</span> _start
+    
+ENDPROC(relocate_code)
+</code></pre><hr>
+<h4 id="6-board_init_r">6. board_init_r </h4>
+<p>relocate_code最终将设置board_init_r函数的两个参数，id变量的地址、重定位后的uboot起始地址；返回到lowlevel_init，调用board_init_r函数。</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-void">void</span> <span class="token function">board_init_r</span><span class="token punctuation">(</span><span class="token class-name">gd_t</span> <span class="token operator">*</span>new_gd<span class="token punctuation">,</span> ulong dest_addr<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">initcall_run_list</span><span class="token punctuation">(</span>init_sequence_r<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token function">hang</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* NOTREACHED - run_main_loop() does not return */</span>
+    <span class="token function">hang</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p>对于arm架构来说，board_init_r函数的两个参数并无用处。<br>
+之前board_init_f完成了早期初始化，它在重定位前的地址处运行，主要是给gd全局变量赋值；board_init_r则继续初始化剩余的部分，运行在重定位后的地址处。board_init_r写法与board_init_f相似，都是调用一系列初始化函数，不同的是board_init_r最后会有一个for死循环（main_loop函数），来获取uboot终端输入的数据，即uboot命令行。<br>
+在board_init_r函数中，gd全局变量将进一步填充：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-typedef">typedef</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">global_data</span> 
+<span class="token punctuation">{</span>
+    <span class="token class-name">bd_t</span>        <span class="token operator">*</span>bd<span class="token punctuation">;</span>                <span class="token comment">/* = bd_t */</span>
+    ulong       flags<span class="token punctuation">;</span>              <span class="token comment">/* = GD_FLG_RELOC | GD_FLG_ENV_READY | GD_FLG_DEVINIT, 表示已重定位完毕、环境变量设置完毕、Console初始化完毕 */</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token keyword keyword-void">void</span>        <span class="token operator">*</span>jt<span class="token punctuation">;</span>                <span class="token comment">/* = malloc(XF_MAX * sizeof(void *)), 跳转表jumptable, 可详见下文解释 */</span>
+    <span class="token keyword keyword-char">char</span>        env_buf<span class="token punctuation">[</span><span class="token number">32</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span> <span class="token class-name">gd_t</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 关于gd里面的bd变量: */</span>
+<span class="token keyword keyword-typedef">typedef</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">board_data</span>
+<span class="token punctuation">{</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    ulong       bi_arch_number<span class="token punctuation">;</span>     <span class="token comment">/* = MACH_TYPE_XXX, 不同芯片, XXX不同 */</span>
+    ulong       bi_boot_params<span class="token punctuation">;</span>     <span class="token comment">/* = PHYS_SDRAM_1 + 0x100, 其中PHYS_SDRAM_1 = CONFIG_SYS_SDRAM_BASE */</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    
+<span class="token punctuation">}</span> <span class="token class-name">bd_t</span><span class="token punctuation">;</span>
+</code></pre><p>_exports.c定义了一个jumptable_init函数，先为jt申请一段空间，而jt数组中存放的内容为各个函数的地址，由EXPORT_FUNC宏对jt进行赋值。<br>
+而_exports.h中则定义了：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token function">EXPORT_FUNC</span><span class="token punctuation">(</span>get_version<span class="token punctuation">)</span><span class="token punctuation">,</span>
+<span class="token function">EXPORT_FUNC</span><span class="token punctuation">(</span>getc<span class="token punctuation">)</span><span class="token punctuation">,</span>
+<span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+</code></pre><p>在_exports.h中，EXPORT_FUNC(x)表示定义枚举变量XF_##x，用完之后undef；在_exports.c中，定义的枚举变量作为jt数组的索引，并重新定义EXPORT_FUNC(sym)作为赋值语句。这个写法比较经典，故特意写在这里，以作参考。</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* common/export.c */</span>
+
+<span class="token keyword keyword-enum">enum</span> 
+<span class="token punctuation">{</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">EXPORT_FUNC</span><span class="token expression"><span class="token punctuation">(</span>x<span class="token punctuation">)</span>      XF_</span><span class="token punctuation">##</span><span class="token expression">x<span class="token punctuation">,</span></span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;_exports.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">undef</span>  <span class="token expression">EXPORT_FUNC</span></span>
+
+    XF_MAX
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">EXPORT_FUNC</span><span class="token expression"><span class="token punctuation">(</span>sym<span class="token punctuation">)</span>    gd<span class="token operator">-&gt;</span>jt<span class="token punctuation">[</span>XF_</span><span class="token punctuation">##</span><span class="token expression">sym<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword keyword-void">void</span> <span class="token operator">*</span><span class="token punctuation">)</span>sym<span class="token punctuation">;</span></span></span>
+<span class="token keyword keyword-void">void</span> <span class="token function">jumptable_init</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    gd<span class="token operator">-&gt;</span>jt <span class="token operator">=</span> <span class="token function">malloc</span><span class="token punctuation">(</span>XF_MAX <span class="token operator">*</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;_exports.h&gt;</span></span>
+<span class="token punctuation">}</span>
+</code></pre><p>这样全局变量gd-&gt;jt[XF_MAX]就取得了_export.h中声明的各个函数地址，简化了定义的过程；但也增加了调用的复杂性——开发者必须知道sym是什么，它在调用jt数组的函数时，需要去查_export.h。万一哪天程序员不小心删掉了_export.h中的某个函数，后面的不就都错位了吗？uboot又凭什么知道它有问题呢？<br>
+于是新版本的uboot索性将枚举变量和jt数组灭掉，让jt变成一个结构体，包含以前的各种函数——指针：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;common.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;exports.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;spi.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;i2c.h&gt;</span></span>
+
+DECLARE_GLOBAL_DATA_PTR<span class="token punctuation">;</span>
+
+<span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span> <span class="token function">get_version</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-return">return</span> XF_VERSION<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">EXPORT_FUNC</span><span class="token expression"><span class="token punctuation">(</span>f<span class="token punctuation">,</span> a<span class="token punctuation">,</span> x<span class="token punctuation">,</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">)</span>  gd<span class="token operator">-&gt;</span>jt<span class="token operator">-&gt;</span>x <span class="token operator">=</span> f<span class="token punctuation">;</span></span></span>
+
+<span class="token keyword keyword-void">void</span> <span class="token function">jumptable_init</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    gd<span class="token operator">-&gt;</span>jt <span class="token operator">=</span> <span class="token function">malloc</span><span class="token punctuation">(</span><span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">jt_funcs</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;_exports.h&gt;</span></span>
+<span class="token punctuation">}</span>
+</code></pre><p>没错，jt_funcs就是这个结构体，看一下它的内容你就清楚了：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-struct">struct</span> <span class="token class-name">jt_funcs</span> <span class="token punctuation">{</span>
+<span class="token comment">/* res: 函数类型; func: 函数指针成员名; impl: 具体的函数实例 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">EXPORT_FUNC</span><span class="token expression"><span class="token punctuation">(</span>impl<span class="token punctuation">,</span> res<span class="token punctuation">,</span> func<span class="token punctuation">,</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">)</span> <span class="token function">res</span><span class="token punctuation">(</span><span class="token operator">*</span>func<span class="token punctuation">)</span><span class="token punctuation">(</span>__VA_ARGS__<span class="token punctuation">)</span><span class="token punctuation">;</span></span></span>
+
+<span class="token comment">/* gd-&gt;jt-&gt;func = impl */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;_exports.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">undef</span> <span class="token expression">EXPORT_FUNC</span></span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>其中：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* &lt;include/_exports.h&gt; */</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">ifndef</span> <span class="token expression">EXPORT_FUNC</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">EXPORT_FUNC</span><span class="token expression"><span class="token punctuation">(</span>a<span class="token punctuation">,</span> b<span class="token punctuation">,</span> c<span class="token punctuation">,</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">)</span></span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span>
+
+    <span class="token function">EXPORT_FUNC</span><span class="token punctuation">(</span>get_version<span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span><span class="token punctuation">,</span> get_version<span class="token punctuation">,</span> <span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+    <span class="token function">EXPORT_FUNC</span><span class="token punctuation">(</span>getc<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span><span class="token punctuation">,</span> getc<span class="token punctuation">,</span> <span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+    <span class="token function">EXPORT_FUNC</span><span class="token punctuation">(</span>tstc<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span><span class="token punctuation">,</span> tstc<span class="token punctuation">,</span> <span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+    <span class="token function">EXPORT_FUNC</span><span class="token punctuation">(</span>putc<span class="token punctuation">,</span> <span class="token keyword keyword-void">void</span><span class="token punctuation">,</span> putc<span class="token punctuation">,</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span><span class="token punctuation">)</span>
+    <span class="token function">EXPORT_FUNC</span><span class="token punctuation">(</span>puts<span class="token punctuation">,</span> <span class="token keyword keyword-void">void</span><span class="token punctuation">,</span> puts<span class="token punctuation">,</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token punctuation">)</span>
+<span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+</code></pre><hr>
+<h4 id="7-内核启动">7. 内核启动 </h4>
+<h5 id="71-bootm">7.1. bootm </h5>
+<p>当uboot进入命令行后，处理器的bootloader初始化工作即宣告完成，接下来只差最后一步：读取内核的大小、所在位置（内存地址），然后跳转到内核的所在位置，运行。<br>
+bootm/boot，我们在“系统烧录与启动”一章中已打过交道，当时还用过一个“run sdboot”的脚本运行指令。比如am4378是这样做的：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>setenv kernel_image zImage
+setenv devicetree_image board-am437x-develop.dtb
+setenv kernel_load_addr 0x80800000
+setenv dtb_load_addr 0x83000000
+
+setenv bootargs <span class="token string">'console=ttyS0,115200 root=/dev/mmcblk0p2 rw rootwait'</span>
+setenv sdboot <span class="token string">'if mmcinfo; then load mmc 0 ${kernel_load_addr} ${kernel_image} &amp;&amp; load mmc 0 ${dtb_load_addr} ${devicetree_image} &amp;&amp; bootz ${kernel_load_addr} - ${dtb_load_addr}; fi'</span>
+
+saveenv
+run sdboot
+</code></pre><p>运行脚本sdboot之后，首先执行“load mmc 0 xxx”，把kernel和设备树从SD卡拷贝到内存地址0x80800000和0x83000000，然后由bootz命令调取这两个地址的内容。内核就是因为这个bootz被启动的。<br>
+bootm原理、作用和bootz一样，只是不用zImage，而是在zImage前面添加一个64Bytes的头（包含zImage的基本信息），成为uImage；故内核镜像的启动地址应偏离DRAM起始地址一段空间，以便腾出位置来存放bootloader传入的参数，在bootm启动时, 需要读取这些参数。<br>
+64Bytes的头信息可以抽象为一个结构体，如下：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-typedef">typedef</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">image_header</span>
+<span class="token punctuation">{</span>
+    <span class="token class-name">uint32_t</span>    ih_magic<span class="token punctuation">;</span>           <span class="token comment">/* 魔数, 计算时使用(如除法) */</span>
+    <span class="token class-name">uint32_t</span>    ih_hcrc<span class="token punctuation">;</span>            <span class="token comment">/* 校验码 */</span>
+    <span class="token class-name">uint32_t</span>    ih_time<span class="token punctuation">;</span>            <span class="token comment">/* uImage生成的时间 */</span>
+    <span class="token class-name">uint32_t</span>    ih_size<span class="token punctuation">;</span>            <span class="token comment">/* zImage的大小 */</span>
+    <span class="token class-name">uint32_t</span>    ih_load<span class="token punctuation">;</span>            <span class="token comment">/* uImage镜像加载的地址 */</span>
+    <span class="token class-name">uint32_t</span>    ih_ep<span class="token punctuation">;</span>              <span class="token comment">/* entry point, 入口点: ih_ep = ih_load + 64Bytes(zImage的入口 = uImage偏移64Bytes) */</span>
+    <span class="token class-name">uint32_t</span>    ih_dcrc<span class="token punctuation">;</span>            <span class="token comment">/* 校验码 */</span>
+    <span class="token class-name">uint8_t</span>     ih_os<span class="token punctuation">;</span>              <span class="token comment">/* 操作系统代码 */</span>
+    <span class="token class-name">uint8_t</span>     ih_arch<span class="token punctuation">;</span>            <span class="token comment">/* 芯片架构 */</span>
+    <span class="token class-name">uint8_t</span>     ih_type<span class="token punctuation">;</span>            <span class="token comment">/* 类型 */</span>
+    <span class="token class-name">uint8_t</span>     ih_comp<span class="token punctuation">;</span>            <span class="token comment">/* 压缩方式 */</span>
+    <span class="token class-name">uint8_t</span>     ih_name<span class="token punctuation">[</span>IH_NMLEN<span class="token punctuation">]</span><span class="token punctuation">;</span>  <span class="token comment">/* uImage镜像的名称; IH_NMLEN = 64 - 7 * 4 - 4 * 1 = 32 */</span>
+
+<span class="token punctuation">}</span> <span class="token class-name">image_header_t</span><span class="token punctuation">;</span>
+</code></pre><p>借助uboot源码“/tools”目录下的mkimage工具生成uImage（随便看看即可，可能也用不到；-n，-A，...的含义，就是64Byes文件头各成员的首字母，对照看即可）：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>mkimage <span class="token parameter variable">-n</span> <span class="token string">'linux-kernel'</span> <span class="token parameter variable">-A</span> arm <span class="token parameter variable">-O</span> linux <span class="token parameter variable">-T</span> kernel <span class="token parameter variable">-C</span> none <span class="token parameter variable">-a</span> 0x30008000 <span class="token parameter variable">-e</span> 0x30008040 <span class="token parameter variable">-d</span> <span class="token parameter variable">-zImage</span> uImage
+</code></pre><p>当在uboot命令行输入bootm命令后，将调用do_bootm函数，启动内核。假设命令行输入：bootm 0x30008000，先来看do_boom函数原型：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* argc为命令行传入的字符串数量, argv则为具体内容(bootm, 0x30008000) */</span>
+<span class="token keyword keyword-int">int</span> <span class="token function">do_bootm</span><span class="token punctuation">(</span><span class="token class-name">cmd_tbl_t</span> <span class="token operator">*</span>cmdtp<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> flag<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> argc<span class="token punctuation">,</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token keyword keyword-const">const</span> argv<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>do_boom内部将依次调用函数bootm_start、bootm_load_os、do_bootm_linux，且看下文分解。</p>
+<h5 id="72-bootm_start">7.2. bootm_start </h5>
+<p>bootm_start函数体中将使用到一个bootm_header结构体变量，内容如下：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-typedef">typedef</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">bootm_headers</span>
+<span class="token punctuation">{</span>
+    <span class="token class-name">image_header_t</span>  <span class="token operator">*</span>legacy_hdr_os<span class="token punctuation">;</span>
+    <span class="token class-name">image_header_t</span>  legacy_hdr_os_copy<span class="token punctuation">;</span>
+    ulong           legacy_hdr_valid<span class="token punctuation">;</span>
+    <span class="token class-name">image_info_t</span>    os<span class="token punctuation">;</span>
+    
+    ulong       ep<span class="token punctuation">;</span>                 <span class="token comment">/* = legacy_hdr_os_copy.ih_ep */</span>
+    ulong       rd_start<span class="token punctuation">;</span>
+    ulong       rd_end<span class="token punctuation">;</span>
+    ulong       ft_len<span class="token punctuation">;</span>
+    ulong       initrd_start<span class="token punctuation">;</span>
+    ulong       initrd_end<span class="token punctuation">;</span>
+    ulong       cmdline_start<span class="token punctuation">;</span>
+    ulong       cmdline_end<span class="token punctuation">;</span>
+    <span class="token class-name">bd_t</span>        <span class="token operator">*</span>kbd<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-int">int</span>         verify<span class="token punctuation">;</span>             <span class="token comment">/* = getenv_yesno("verify"), 若环境变量"verify"存在且为'n'(即verify=n), 返回0; 否则返回1 */</span>     
+    <span class="token keyword keyword-int">int</span>         state<span class="token punctuation">;</span>              <span class="token comment">/* = BOOTM_STATE_START */</span>
+
+<span class="token punctuation">}</span> <span class="token class-name">bootm_headers_t</span>
+
+<span class="token comment">/* 定义变量 */</span>
+<span class="token class-name">bootm_headers_t</span> images<span class="token punctuation">;</span>
+</code></pre><p>其中：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-typedef">typedef</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">image_info</span>
+<span class="token punctuation">{</span>
+    ulong start<span class="token punctuation">;</span>                    <span class="token comment">/* = uImage的启动地址 = 0x30008000 */</span>
+    ulong end<span class="token punctuation">;</span>                      <span class="token comment">/* = uImage的启动地址 + size(uImage的大小) */</span>
+    ulong image_start<span class="token punctuation">;</span>              <span class="token comment">/* = zImage的启动地址 = 0x30008000 + 64Bytes */</span>
+    ulong image_len<span class="token punctuation">;</span>                <span class="token comment">/* = zImage实际大小 */</span>
+    ulong load<span class="token punctuation">;</span>                     <span class="token comment">/* = uImage的启动地址 */</span>
+    ulong comp<span class="token punctuation">;</span>                     <span class="token comment">/* = 0, 无压缩 */</span>
+    ulong type<span class="token punctuation">;</span>                     <span class="token comment">/* = 0x02 */</span>
+    ulong os<span class="token punctuation">;</span>                       <span class="token comment">/* = 5, IH_OS_LINUX */</span>
+
+<span class="token punctuation">}</span> <span class="token class-name">image_info_t</span><span class="token punctuation">;</span>
+</code></pre><p>bootm_start中调用的几个重要函数：</p>
+<ul>
+<li>1）boot_get_kernel</li>
+</ul>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/*!
+ * bootm_start调用及传参:
+ *      cmdtp: cmdtp
+ *      flag: flag
+ *      argc: argc
+ *      argv: argv
+ *      images: &amp;images
+ *      os_data: &amp;images.os.image_start
+ *      os_len: &amp;images.os.image_len
+ */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-void">void</span> <span class="token operator">*</span><span class="token function">boot_get_kernel</span><span class="token punctuation">(</span><span class="token class-name">cmd_tbl_t</span> <span class="token operator">*</span>cmdtp<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> flag<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> argc<span class="token punctuation">,</span> 
+                                <span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token keyword keyword-const">const</span> argv<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token class-name">bootm_headers_t</span> <span class="token operator">*</span>images<span class="token punctuation">,</span> 
+                                ulong <span class="token operator">*</span>os_data<span class="token punctuation">,</span> ulong <span class="token operator">*</span>os_len<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token class-name">image_header_t</span> <span class="token operator">*</span>hdr<span class="token punctuation">;</span>
+    ulong img_addr<span class="token punctuation">;</span>
+    
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token comment">/*!
+     * image_addr = (argv[1]字符串转整型数) = 0x30008000, 
+     * simple_strtoul第三个参数16即表示16进制 
+     */</span>
+    image_addr <span class="token operator">=</span> <span class="token function">simple_strtoul</span><span class="token punctuation">(</span>argv<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token constant">NULL</span><span class="token punctuation">,</span> <span class="token number">16</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    
+    <span class="token operator">*</span>os_data <span class="token operator">=</span> <span class="token operator">*</span>os_len <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 解析(image_header_t *)img_addr-&gt;ih_magic的值 */</span>
+    <span class="token keyword keyword-switch">switch</span> <span class="token punctuation">(</span><span class="token function">genimg_get_format</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span> <span class="token operator">*</span><span class="token punctuation">)</span>img_addr<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword keyword-case">case</span> IMAGE_FORMAT_LEGACY<span class="token operator">:</span>
+            <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"## Booting kernel from Legacy Image at %081x ...\n"</span><span class="token punctuation">,</span> image_addr<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            
+            hdr <span class="token operator">=</span> <span class="token function">image_get_kernel</span><span class="token punctuation">(</span>image_addr<span class="token punctuation">,</span> images<span class="token operator">-&gt;</span>verify<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>hdr<span class="token punctuation">)</span>
+                <span class="token keyword keyword-return">return</span> <span class="token constant">NULL</span><span class="token punctuation">;</span>
+                
+            <span class="token comment">/* 解析(image_header_t *)hdr-&gt;ih_type的值 */</span>
+            <span class="token keyword keyword-switch">switch</span> <span class="token punctuation">(</span><span class="token function">image_get_type</span><span class="token punctuation">(</span>hdr<span class="token punctuation">)</span><span class="token punctuation">)</span>
+            <span class="token punctuation">{</span>
+                <span class="token keyword keyword-case">case</span> IH_TYPE_KERNEL<span class="token operator">:</span>
+                <span class="token keyword keyword-case">case</span> IH_TYPE_KERNEL_NOLOAD<span class="token operator">:</span>
+                    <span class="token comment">/*!
+                     * image_get_data: (ulong)hdr + image_get_header_size(), 
+                     *      即uImage偏移64Bytes文件头的位置, 也即zImage的起始地址
+                     * image_get_data_size: 获取(image_header_t *)hdr-&gt;ih_size
+                     *      即zImage的实际大小 
+                     */</span>
+                    <span class="token operator">*</span>os_data <span class="token operator">=</span> <span class="token function">image_get_data</span><span class="token punctuation">(</span>hdr<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                    <span class="token operator">*</span>os_len  <span class="token operator">=</span> <span class="token function">image_get_data_size</span><span class="token punctuation">(</span>hdr<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                    <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+                <span class="token keyword keyword-case">case</span> IH_TYPE_MULTI<span class="token operator">:</span>
+                    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+                    <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+                <span class="token keyword keyword-case">case</span> IH_TYPE_STANDALONE<span class="token operator">:</span>
+                    <span class="token operator">*</span>os_data <span class="token operator">=</span> <span class="token function">image_get_data</span><span class="token punctuation">(</span>hdr<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                    <span class="token operator">*</span>os_len  <span class="token operator">=</span> <span class="token function">image_get_data_size</span><span class="token punctuation">(</span>hdr<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                    <span class="token keyword keyword-break">break</span>
+                <span class="token keyword keyword-default">default</span><span class="token operator">:</span>
+                    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Wrong Image Type for %s command\n"</span><span class="token punctuation">,</span> cmdtp<span class="token operator">-&gt;</span>name<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+                    <span class="token keyword keyword-return">return</span> <span class="token constant">NULL</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+            
+            <span class="token comment">/* 将hdr前64Bytes文件头拷贝到legacy_hdr_os_copy中 */</span>
+            <span class="token function">memmove</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>images<span class="token operator">-&gt;</span>legacy_hdr_os_copy<span class="token punctuation">,</span> hdr<span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token class-name">image_header_t</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            
+            <span class="token comment">/* 保存uImage镜像中64Bytes文件头的首地址 */</span>
+            images<span class="token operator">-&gt;</span>legacy_hdr_os <span class="token operator">=</span> hdr<span class="token punctuation">;</span>
+            images<span class="token operator">-&gt;</span>verify <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
+            <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+            
+        <span class="token keyword keyword-case">case</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token operator">:</span>
+            <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+            <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-default">default</span><span class="token operator">:</span>
+            <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Wrong Image Format for %s command\n"</span><span class="token punctuation">,</span> cmdtp<span class="token operator">-&gt;</span>name<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+            <span class="token keyword keyword-return">return</span> <span class="token constant">NULL</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token keyword keyword-return">return</span> <span class="token punctuation">(</span><span class="token keyword keyword-void">void</span> <span class="token operator">*</span>image_addr<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><ul>
+<li>2）image_get_kernel</li>
+</ul>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* hdr = image_get_kernel(image_addr, images-&gt;verify); */</span>
+<span class="token keyword keyword-static">static</span> <span class="token class-name">image_header_t</span> <span class="token operator">*</span><span class="token function">image_get_kernel</span><span class="token punctuation">(</span>ulong img_addr<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> verify<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token class-name">image_header_t</span> <span class="token operator">*</span>hdr <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token class-name">image_header_t</span> <span class="token operator">*</span><span class="token punctuation">)</span>img_addr<span class="token punctuation">;</span>
+    
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token comment">/*!
+     * 打印信息: Image Name, Image Type, Load Address, Entry Point, 
+     * 数据来源为(image_header_t *)img_addr, 即uImage的64Bytes文件头 
+     */</span>
+    <span class="token function">image_print_contents</span><span class="token punctuation">(</span>hdr<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>verify<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token function">puts</span><span class="token punctuation">(</span><span class="token string">"  Verifying Checksum ..."</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+        <span class="token function">puts</span><span class="token punctuation">(</span><span class="token string">"OK\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token keyword keyword-return">return</span> hdr<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><ul>
+<li>3）boot_get_ramdisk</li>
+</ul>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* ret = boot_get_ramdisk(argc, argv, &amp;images, IH_INITRD_ARCH, &amp;images.rd_start, &amp;images.rd_end) */</span>
+<span class="token keyword keyword-int">int</span> <span class="token function">boot_get_ramdisk</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> argc<span class="token punctuation">,</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token keyword keyword-const">const</span> argv<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token class-name">bootm_headers_t</span> <span class="token operator">*</span>images<span class="token punctuation">,</span>
+                            <span class="token class-name">uint8_t</span> arch<span class="token punctuation">,</span> ulong <span class="token operator">*</span>rd_start<span class="token punctuation">,</span> ulong <span class="token operator">*</span>rd_end<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><h5 id="73-bootm_load_os">7.3. bootm_load_os </h5>
+<p>直接看代码：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* ret = bootm_load_os(images.os, &amp;load_end, 1) */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> <span class="token function">bootm_load_os</span><span class="token punctuation">(</span><span class="token class-name">image_info_t</span> os<span class="token punctuation">,</span> ulong <span class="token operator">*</span>load_end<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> boot_progress<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token class-name">uint8_t</span> comp <span class="token operator">=</span> os<span class="token punctuation">.</span>comp<span class="token punctuation">;</span>
+    ulong load <span class="token operator">=</span> os<span class="token punctuation">.</span>load<span class="token punctuation">;</span>
+    ulong blob_start <span class="token operator">=</span> os<span class="token punctuation">.</span>start<span class="token punctuation">;</span>
+    ulong blob_end <span class="token operator">=</span> os<span class="token punctuation">.</span>end<span class="token punctuation">;</span>
+    ulong image_start <span class="token operator">=</span> os<span class="token punctuation">.</span>image_start<span class="token punctuation">;</span>
+    ulong image_len <span class="token operator">=</span> os<span class="token punctuation">.</span>image_len<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>type_name <span class="token operator">=</span> <span class="token function">genimg_get_type_name</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span>type<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    
+    <span class="token keyword keyword-switch">switch</span> <span class="token punctuation">(</span>comp<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword keyword-case">case</span> IH_COMP_NONE<span class="token operator">:</span>
+            <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>load <span class="token operator">==</span> blob_start <span class="token operator">||</span> load <span class="token operator">==</span> image_start<span class="token punctuation">)</span>
+            <span class="token punctuation">{</span>
+                <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"    XIP %s ..."</span><span class="token punctuation">,</span> type_name<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+            <span class="token punctuation">}</span>
+            <span class="token keyword keyword-else">else</span>
+            <span class="token punctuation">{</span>
+                <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"    Loading %s ..."</span><span class="token punctuation">,</span> type_name<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+            <span class="token punctuation">}</span>
+            <span class="token operator">*</span>load_end <span class="token operator">=</span> load <span class="token operator">+</span> image_len<span class="token punctuation">;</span>
+            <span class="token function">puts</span><span class="token punctuation">(</span><span class="token string">"OK\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+            
+        <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token punctuation">}</span>
+    
+    <span class="token comment">/* 清空cache */</span>
+    <span class="token function">flush_cache</span><span class="token punctuation">(</span>load<span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token operator">*</span>load_end <span class="token operator">-</span> load<span class="token punctuation">)</span> <span class="token operator">*</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span>ulong<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">puts</span><span class="token punctuation">(</span><span class="token string">"OK\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><h5 id="74-do_bootm_linux">7.4. do_bootm_linux </h5>
+<p>这是内核启动前的最后一步：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/*!
+ * boot_fn = boot_os[images.os.os]
+ *  ===&gt; boot_fn = boot_os[IH_OS_LINUX] = do_bootm_linux
+ * 
+ * boot_fn(0, argc, argv, &amp;images) 
+ *  ===&gt; do_bootm_linux(0, argc, argv, &amp;images) 
+ */</span>
+<span class="token keyword keyword-int">int</span> <span class="token function">do_bootm_linux</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> flag<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> argc<span class="token punctuation">,</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>argv<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token class-name">bootm_headers_t</span> <span class="token operator">*</span>images<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    
+    <span class="token function">boot_prep_linux</span><span class="token punctuation">(</span>images<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">boot_jump_linux</span><span class="token punctuation">(</span>images<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p>boot_prep_linux函数的核心就是保存uboot的各种参数，因为它的下一步是“jump linux”，跳转到内核，而之后uboot就要被卸磨杀驴了，必须要在它被抛弃之前，保存一些重要参数，像传家宝一样留给linux内核。<br>
+uboot和linux同时定义了一个tag结构体，由uboot定义一个tag结构体数组，保存自己的环境参数到数组各项中，再将tag结构体的地址传给Linux；Linux则将地址按tag结构体进行解析，从而得到uboot的各项参数。<br>
+tag结构体定义如下：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">/* tag_header有两个成员: size和tag, 一个标注大小, 一个标注类型 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag_header</span>           hdr<span class="token punctuation">;</span>        
+    
+    <span class="token keyword keyword-union">union</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag_core</span>         core<span class="token punctuation">;</span>
+        <span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag_mem32</span>        mem<span class="token punctuation">;</span>
+        <span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag_videotext</span>    videotext<span class="token punctuation">;</span>
+        <span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag_ramdisk</span>      ramdisk<span class="token punctuation">;</span>
+        <span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag_initrd</span>       initrd<span class="token punctuation">;</span>
+        <span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag_serialnr</span>     serialnr<span class="token punctuation">;</span>
+        <span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag_revision</span>     revision<span class="token punctuation">;</span>
+        <span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag_videolfb</span>     videolfb<span class="token punctuation">;</span>
+        <span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag_cmdline</span>      cmdline<span class="token punctuation">;</span>
+        <span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag_acorn</span>        acorn<span class="token punctuation">;</span>
+        <span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag_memclk</span>       memclk<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span> u<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>共用体一共11个成员，每个成员对应一个标签，存到tag::hdr::tag成员中，这样内核根据标签，就能知道共用体是被哪个成员所占据。这些标签包括：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* &lt;arch/arm/include/asm/setup.h&gt; */</span>
+
+<span class="token comment">/* 共用体为空 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">ATAG_NONE</span>           <span class="token expression"><span class="token number">0x00000000</span></span></span>
+<span class="token comment">/* 对应结构体: tag_core */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">ATAG_CORE</span>           <span class="token expression"><span class="token number">0x54410001</span></span></span>
+
+<span class="token comment">/* 对应结构体: tag_mem32 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">ATAG_MEM</span>            <span class="token expression"><span class="token number">0x54410002</span></span></span>
+
+<span class="token comment">/* 对应结构体: tag_videotext */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">ATAG_VIDEOTEXT</span>      <span class="token expression"><span class="token number">0x54410003</span></span></span>
+
+<span class="token comment">/* 对应结构体: tag_ramdisk */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">ATAG_RAMDISK</span>        <span class="token expression"><span class="token number">0x54410004</span></span></span>
+
+<span class="token comment">/* 对应结构体: tag_initrd */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">ATAG_INITRD</span>         <span class="token expression"><span class="token number">0x54410005</span></span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">ATAG_INITRD2</span>        <span class="token expression"><span class="token number">0x54420005</span></span></span>
+
+<span class="token comment">/* 对应结构体: tag_serialnr */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">ATAG_SERIAL</span>         <span class="token expression"><span class="token number">0x54410006</span></span></span>
+
+<span class="token comment">/* 对应结构体: tag_revision */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">ATAG_REVISION</span>       <span class="token expression"><span class="token number">0x54410007</span></span></span>
+
+<span class="token comment">/* 对应结构体: tag_videolfb */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">ATAG_VIDEOLFB</span>       <span class="token expression"><span class="token number">0x54410008</span></span></span>
+
+<span class="token comment">/* 对应结构体: tag_cmdline */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">ATAG_CMDLINE</span>        <span class="token expression"><span class="token number">0x54410009</span></span></span>
+
+<span class="token comment">/* 对应结构体: tag_acorn */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">ATAG_ACORN</span>          <span class="token expression"><span class="token number">0x41000101</span></span></span>
+
+<span class="token comment">/* 对应结构体: tag_memclk */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">ATAG_MEMCLK</span>         <span class="token expression"><span class="token number">0x41000402</span></span></span>
+</code></pre><p>uboot可以创建一个tag数组，大小为11，每个数组项都存放一个不同的共用体，比如我们可以这样模拟一下：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">tag_size</span><span class="token expression"><span class="token punctuation">(</span>params<span class="token punctuation">)</span>    <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag_header</span><span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span>params<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">&gt;&gt;</span> <span class="token number">2</span><span class="token punctuation">)</span></span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">tag_next</span><span class="token expression"><span class="token punctuation">(</span>params<span class="token punctuation">)</span>    <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token punctuation">(</span>params<span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token punctuation">(</span>params<span class="token punctuation">)</span><span class="token operator">-&gt;</span>hdr<span class="token punctuation">.</span>size<span class="token punctuation">)</span><span class="token punctuation">)</span></span></span>
+
+<span class="token comment">/* 随便写一个地址, tag参数全都保存到这里来 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">TAG_BASE_ADDRESS</span>    <span class="token expression"><span class="token number">0x12345678</span></span></span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-void">void</span> <span class="token function">xxxx</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag</span> <span class="token operator">*</span>tag_params <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag</span> <span class="token operator">*</span><span class="token punctuation">)</span>TAG_BASE_ADDRESS<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>tag_params<span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 1. core */</span>
+    tag_params<span class="token operator">-&gt;</span>hdr<span class="token punctuation">.</span>tag <span class="token operator">=</span> ATAG_CORE<span class="token punctuation">;</span>
+    tag_params<span class="token operator">-&gt;</span>hdr<span class="token punctuation">.</span>size <span class="token operator">=</span> <span class="token function">tag_size</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag_core</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 2. mem */</span>
+    tag_params <span class="token operator">+=</span> <span class="token function">tag_next</span><span class="token punctuation">(</span>tag_params<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    tag_params<span class="token operator">-&gt;</span>hdr<span class="token punctuation">.</span>tag <span class="token operator">=</span> ATAG_MEM<span class="token punctuation">;</span>
+    tag_params<span class="token operator">-&gt;</span>hdr<span class="token punctuation">.</span>size <span class="token operator">=</span> <span class="token function">tag_size</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag_mem32</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 3. videotext */</span>
+    tag_params <span class="token operator">+=</span> <span class="token function">tag_next</span><span class="token punctuation">(</span>tag_params<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    tag_params<span class="token operator">-&gt;</span>hdr<span class="token punctuation">.</span>tag <span class="token operator">=</span> ATAG_RAMDISK<span class="token punctuation">;</span>
+    tag_params<span class="token operator">-&gt;</span>hdr<span class="token punctuation">.</span>size <span class="token operator">=</span> <span class="token function">tag_size</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag_ramdisk</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* 11. memclk */</span>
+    tag_params <span class="token operator">+=</span> <span class="token function">tag_next</span><span class="token punctuation">(</span>tag_params<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    tag_params<span class="token operator">-&gt;</span>hdr<span class="token punctuation">.</span>tag <span class="token operator">=</span> ATAG_MEMCLK<span class="token punctuation">;</span>
+    tag_params<span class="token operator">-&gt;</span>hdr<span class="token punctuation">.</span>size <span class="token operator">=</span> <span class="token function">tag_size</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag_memclk</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p>意思大概就是这样，只需再增加各自结构体成员的填充步骤就好了。boot_prep_linux函数就是这么做的：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">tag_next</span><span class="token expression"><span class="token punctuation">(</span>t<span class="token punctuation">)</span>     <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token punctuation">(</span>u32 <span class="token operator">*</span><span class="token punctuation">)</span><span class="token punctuation">(</span>t<span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token punctuation">(</span>t<span class="token punctuation">)</span><span class="token operator">-&gt;</span>hdr<span class="token punctuation">.</span>size<span class="token punctuation">)</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* 1size = 4bytes */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">tag_size</span><span class="token expression"><span class="token punctuation">(</span>type<span class="token punctuation">)</span>  <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">tag_header</span><span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">type</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token operator">&gt;&gt;</span> <span class="token number">2</span><span class="token punctuation">)</span></span></span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-void">void</span> <span class="token function">boot_prep_linux</span><span class="token punctuation">(</span><span class="token class-name">bootm_headers_t</span> <span class="token operator">*</span>images<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">/* 取出"bootargs", 这个变量我们很熟悉了 */</span>
+    <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>commandline <span class="token operator">=</span> <span class="token function">getenv</span><span class="token punctuation">(</span><span class="token string">"bootargs"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    <span class="token comment">/*!
+     * 获取bd-&gt;bi_boot_params: 
+     *  bi_boot_params为DRAM起始地址CONFIG_SYS_SDRAM_BASE + 0x100的位置, 
+     *  用于存放bootloader的环境变量参数
+     */</span>
+
+    <span class="token comment">/*!&lt; 1. core */</span>
+    <span class="token comment">/*!
+     * 简单分析一下setup_start_tag函数
+     *      params = (struct tag *)bd-&gt;bi_boot_params;
+     *      params-&gt;hdr.tag = ATAG_CORE;
+     *      params-&gt;hdr.size = tag_size(tag_core)
+     * 
+     * 此时params使用的是联合体的第一个成员: struct tag_core core;
+     * 
+     * 填充完tag_core成员后, 将执行: 
+     *      params = tag_next(params), 地址上移, 准备初始化下一个params
+     * 后面各种setup_xxx_tag(gd-&gt;bd)函数均同理
+     */</span>
+    <span class="token function">setup_start_tag</span><span class="token punctuation">(</span>gd<span class="token operator">-&gt;</span>bd<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/*!&lt; 9. cmdline */</span>
+    <span class="token comment">/*!
+     * params-&gt;hdr.tag = ATAG_CMDLINE; 
+     * 在这里将bootargs的内容全部拷贝到cmdline.cmdline[1]数组中
+     * (该数组的长度为1, 必会造成缓冲溢出)
+     * 
+     * 因为缓冲溢出, bootargs的内容被打散成多个cmdline数组, 
+     * 数量即bootargs中字符串(去掉多余空格后)的长度strlen(p) 
+     */</span>
+    <span class="token function">setup_commandline_tag</span><span class="token punctuation">(</span>gd<span class="token operator">-&gt;</span>bd<span class="token punctuation">,</span> commandline<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* params-&gt;hdr.tag = ATAG_NONE; params-&gt;hdr.size = 0; 表示结束 */</span>
+    <span class="token function">setup_end_tag</span><span class="token punctuation">(</span>gd<span class="token operator">-&gt;</span>bd<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+<span class="token punctuation">}</span>
+</code></pre><p>最后是关键步骤：跳转到内核：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-static">static</span> <span class="token keyword keyword-void">void</span> <span class="token function">boot_jump_linux</span><span class="token punctuation">(</span><span class="token class-name">bootm_headers_t</span> <span class="token operator">*</span>images<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span> machid <span class="token operator">=</span> gd<span class="token operator">-&gt;</span>bd<span class="token operator">-&gt;</span>bi_arch_number<span class="token punctuation">;</span>
+    <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>a<span class="token punctuation">;</span>
+    <span class="token keyword keyword-void">void</span> <span class="token punctuation">(</span><span class="token operator">*</span>kernel_entry<span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> zero<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> arch<span class="token punctuation">,</span> uint params<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span> r2<span class="token punctuation">;</span>
+    
+    <span class="token comment">/* 入口点, zImage的起始地址 */</span>
+    kernel_entry <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span><span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span><span class="token punctuation">,</span> uint<span class="token punctuation">)</span><span class="token punctuation">)</span>images<span class="token operator">-&gt;</span>ep<span class="token punctuation">;</span>
+    
+    <span class="token comment">/* 使用命令行传入的machid? 若未传入, 跳过判断, 仍使用bi_arch_number的值 */</span>
+    s <span class="token operator">=</span> <span class="token function">getenv</span><span class="token punctuation">(</span><span class="token string">"machid"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>s<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token function">strict_strtoul</span><span class="token punctuation">(</span>s<span class="token punctuation">,</span> <span class="token number">16</span><span class="token punctuation">,</span> <span class="token operator">&amp;</span>machid<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"Using machid 0x%1x from enviroment\n"</span><span class="token punctuation">,</span> machid<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    
+    <span class="token comment">/*！
+     * annouce_and_cleanup, 启动内核前的准备, 在命令行终端打印uboot的最后一句信息: 
+     *      printf("\nStarting kernel ...\n\n");
+     * 调用cleanup_before_linux: 禁止i-cache, d-cache, 中断, ..., 各种禁止 
+     */</span>
+    <span class="token function">annouce_and_cleanup</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+    
+    <span class="token comment">/*！
+     * uboot环境变量参数所在的地址, 
+     * 参数已经在函数boot_prep_linux中完成赋值, 只待linux内核取用 
+     */</span>
+    r2 <span class="token operator">=</span> gd<span class="token operator">-&gt;</span>bd<span class="token operator">-&gt;</span>bi_boot_params<span class="token punctuation">;</span>
+    
+    <span class="token comment">/* 进入地址images-&gt;ep, 这是zImage的启动地址, 故zImage将运行, uboot至此被终结 */</span>
+    <span class="token function">kernel_entry</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> machid<span class="token punctuation">,</span> r2<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p>kernel_entry将进入zImage的起始地址，内核启动，uboot功成身退。</p>
+
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>

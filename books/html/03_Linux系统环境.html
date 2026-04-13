@@ -1,0 +1,952 @@
+<!DOCTYPE html><html><head>
+      <title>03_Linux系统环境</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:////home/heavenfox/.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.8.22/crossnote/dependencies/katex/katex.min.css">
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script>
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<h1 align="center">第3章 Linux系统环境</h1>
+<p align="center">作者：杨雨俊（Night-Rain.Yang）</p>
+<hr>
+<p><strong><a href="00_%E7%9B%AE%E5%BD%95.html"># 点击此处回到上层目录</a></strong></p>
+<hr>
+<p><strong>目录</strong></p>
+<ul>
+<li><a href="#1-%E6%96%87%E4%BB%B6%E7%9B%AE%E5%BD%95">1. 文件目录</a></li>
+<li><a href="#2-%E5%B8%B8%E7%94%A8%E6%96%87%E4%BB%B6">2. 常用文件</a>
+<ul>
+<li><a href="#21-etcpasswd">2.1. /etc/passwd</a></li>
+<li><a href="#22-etcshadow">2.2. /etc/shadow</a></li>
+<li><a href="#23-etcprofile">2.3. /etc/profile</a></li>
+</ul>
+</li>
+<li><a href="#3-%E7%8E%AF%E5%A2%83%E9%85%8D%E7%BD%AE">3. 环境配置</a>
+<ul>
+<li><a href="#31-%E4%BF%AE%E6%94%B9%E9%BB%98%E8%AE%A4%E5%90%AF%E5%8A%A8%E5%86%85%E6%A0%B8">3.1. 修改默认启动内核</a></li>
+</ul>
+</li>
+<li><a href="#4-%E6%A1%8C%E9%9D%A2%E7%B3%BB%E7%BB%9Fubuntu">4. 桌面系统：ubuntu</a>
+<ul>
+<li><a href="#41-%E5%8F%8C%E7%B3%BB%E7%BB%9F%E5%AE%89%E8%A3%85%E6%96%B9%E6%B3%95">4.1. 双系统安装方法</a></li>
+<li><a href="#42-python3%E4%B8%8Epyqt5">4.2. Python3与PyQt5</a></li>
+<li><a href="#43-ch34x">4.3. CH34x</a></li>
+<li><a href="#44-%E9%80%9A%E7%94%A8%E5%B7%A5%E5%85%B7">4.4. 通用工具</a></li>
+<li><a href="#45-vscode">4.5. VsCode</a></li>
+<li><a href="#46-tftp">4.6. TFTP</a></li>
+<li><a href="#47-nfs">4.7. NFS</a></li>
+<li><a href="#48-ssh">4.8. SSH</a></li>
+<li><a href="#49-git">4.9. Git</a></li>
+<li><a href="#410-vmware">4.10. VMware</a></li>
+<li><a href="#411-gdb--jlink%E8%81%94%E8%B0%83">4.11. gdb &amp; JLink联调</a></li>
+<li><a href="#412-java-jdk">4.12. java jdk</a></li>
+<li><a href="#413-petalinux">4.13. PetaLinux</a></li>
+<li><a href="#414-tips">4.14. Tips</a></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h4 id="1-文件目录">1. 文件目录 </h4>
+<pre class="language-text">（敬请期待）
+</pre>
+<hr>
+<h4 id="2-常用文件">2. 常用文件 </h4>
+<h5 id="21-etcpasswd">2.1. /etc/passwd </h5>
+<p>键入命令”cat /etc/passwd”，得到：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+bin:x:2:2:bin:/bin:/usr/sbin/nologin
+sys:x:3:3:sys:/dev:/usr/sbin/nologin
+sync:x:4:65534:sync:/bin:/bin/sync
+games:x:5:60:games:/usr/games:/usr/sbin/nologin
+man:x:6:12:man:/var/cache/man:/usr/sbin/nologin
+<span class="token punctuation">..</span>.
+</code></pre><p>以第1行为例，以冒号隔开，拆分为几个部分：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>root                <span class="token comment"># 用户名</span>
+x                   <span class="token comment"># 密码占位符</span>
+<span class="token number">0</span>                   <span class="token comment"># 用户ID</span>
+<span class="token number">0</span>                   <span class="token comment"># 组ID</span>
+root                <span class="token comment"># 用户描述</span>
+/root               <span class="token comment"># /root为用户root的主目录</span>
+/bin/bash           <span class="token comment"># shell登录器</span>
+</code></pre><h5 id="22-etcshadow">2.2. /etc/shadow </h5>
+<p>键入命令”sudo cat /etc/shadow”，得到：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>root:<span class="token variable">$y</span><span class="token variable">$j9T</span><span class="token variable">$oBl4INMNMZzDiDiIw3</span>.DE.<span class="token variable">$dBON5uN9oF9c4VT2kPr</span>/uqr4U1PxYvnccJZcmjCr/I0:19287:0:99999:7:::
+daemon:*:19213:0:99999:7:::
+bin:*:19213:0:99999:7:::
+sys:*:19213:0:99999:7:::
+sync:*:19213:0:99999:7:::
+games:*:19213:0:99999:7:::
+man:*:19213:0:99999:7:::
+</code></pre><p>以第1行为例，以冒号隔开，拆分为几个部分：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>root                <span class="token comment"># 用户名</span>
+<span class="token variable">$y</span><span class="token variable">$j9</span><span class="token punctuation">..</span>./I0         <span class="token comment"># 密码加密</span>
+<span class="token number">19287</span>               <span class="token comment"># 最近更改密码的日期</span>
+<span class="token number">0</span>                   <span class="token comment"># 第0天后可再次更改密码</span>
+<span class="token number">99999</span>               <span class="token comment"># 第99999天后必须修改密码</span>
+<span class="token number">7</span>                   <span class="token comment"># 第(99999-7)天后必须修改密码</span>
+空白1 <span class="token punctuation">(</span>设该值为x<span class="token punctuation">)</span>    <span class="token comment"># 第(99999+x)以前都可以改密码</span>
+空白2 <span class="token punctuation">(</span>设该值为y<span class="token punctuation">)</span>    <span class="token comment"># y = 99999 - (当前时间 - 密码上一次修改的时间)</span>
+空白3 <span class="token punctuation">(</span>设该值为z<span class="token punctuation">)</span>    <span class="token comment"># 无效</span>
+</code></pre><h5 id="23-etcprofile">2.3. /etc/profile </h5>
+<p>命令行显示路径及用户：打开“/etc/profile”，此时可看到最前面就有关于PS1的设置。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token keyword keyword-if">if</span> <span class="token punctuation">[</span> <span class="token string">"<span class="token environment constant">$PS1</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword keyword-then">then</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">[</span> <span class="token string">"<span class="token variable"><span class="token variable">`</span><span class="token function">id</span> <span class="token parameter variable">-u</span><span class="token variable">`</span></span>"</span> <span class="token parameter variable">-eq</span> <span class="token number">0</span> <span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword keyword-then">then</span>
+        <span class="token builtin class-name">export</span> <span class="token assign-left variable"><span class="token environment constant">PS1</span></span><span class="token operator">=</span><span class="token string">'# '</span>
+    <span class="token keyword keyword-else">else</span>
+        <span class="token builtin class-name">export</span> <span class="token assign-left variable"><span class="token environment constant">PS1</span></span><span class="token operator">=</span><span class="token string">'$ '</span>
+    <span class="token keyword keyword-fi">fi</span>
+<span class="token keyword keyword-fi">fi</span>
+</code></pre><p>root用户的id为默认为0，故当为root用户时，id -u的结果为0，PS1='# '。可将它改成如下形式（注意：“\”表示转义，如“\u”，表示引用为用户名；如果是单纯显示某个字符，不需要加“\”，如显示字符@、#、$等；如写成“#”；将会显示命令个数，而不是字符“#”）：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token keyword keyword-if">if</span> <span class="token punctuation">[</span> <span class="token string">"<span class="token environment constant">$PS1</span>"</span> <span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword keyword-then">then</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">[</span> <span class="token string">"<span class="token variable"><span class="token variable">`</span><span class="token function">id</span> <span class="token parameter variable">-u</span><span class="token variable">`</span></span>"</span> <span class="token parameter variable">-eq</span> <span class="token number">0</span> <span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword keyword-then">then</span>
+        <span class="token builtin class-name">export</span> <span class="token assign-left variable"><span class="token environment constant">PS1</span></span><span class="token operator">=</span><span class="token string">"\u@\h: \<span class="token variable"><span class="token variable">`</span>pwd<span class="token punctuation">\</span><span class="token variable">`</span></span># "</span>
+    <span class="token keyword keyword-else">else</span>
+        <span class="token builtin class-name">export</span> <span class="token assign-left variable"><span class="token environment constant">PS1</span></span><span class="token operator">=</span><span class="token string">"\u@\h: \<span class="token variable"><span class="token variable">`</span>pwd<span class="token punctuation">\</span><span class="token variable">`</span></span>$ "</span>
+    <span class="token keyword keyword-fi">fi</span>
+<span class="token keyword keyword-fi">fi</span>
+</code></pre><hr>
+<h4 id="3-环境配置">3. 环境配置 </h4>
+<h5 id="31-修改默认启动内核">3.1. 修改默认启动内核 </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token comment"># 查看可以更新的内核版本:</span>
+<span class="token function">apt-cache</span> search linux
+<span class="token comment"># 安装新内核:</span>
+<span class="token function">sudo</span> dpkg <span class="token parameter variable">-i</span> *.deb
+
+<span class="token comment"># 修改默认启动内核, 并修改grub文件的GRUB_DEFAULT</span>
+<span class="token comment"># 此项可不操作, 若新安装的内核为旧内核, 只需将更高版本的内核都卸载, 就可回退;</span>
+<span class="token comment"># 若新安装的内核为最高版本, 无需处理. ubuntu开机默认启动最高版本内核</span>
+<span class="token function">vim</span> /etc/default/grub
+<span class="token assign-left variable">GRUB_DEFAULT</span><span class="token operator">=</span><span class="token string">"0"</span><span class="token punctuation">(</span>格式可以为<span class="token string">"1&gt;2"</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 查看当前安装的内核:</span>
+dpkg --get-selections <span class="token operator">|</span> <span class="token function">grep</span> linux
+
+<span class="token comment"># 卸载无用的内核</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> remove linux-image-<span class="token operator">&lt;</span>版本<span class="token operator">&gt;</span>-generic
+<span class="token function">sudo</span> <span class="token function">apt</span> remove linux-headers-<span class="token operator">&lt;</span>版本<span class="token operator">&gt;</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> remove linux-headers-<span class="token operator">&lt;</span>版本<span class="token operator">&gt;</span>-generic
+<span class="token function">sudo</span> <span class="token function">apt</span> remove linux-modules-<span class="token operator">&lt;</span>版本<span class="token operator">&gt;</span>-generic
+
+<span class="token comment"># 更新启动引导</span>
+<span class="token function">sudo</span> <span class="token function">update-grub</span>
+
+<span class="token comment"># 重启</span>
+<span class="token function">reboot</span>
+</code></pre><hr>
+<h4 id="4-桌面系统ubuntu">4. 桌面系统：ubuntu </h4>
+<h5 id="41-双系统安装方法">4.1. 双系统安装方法 </h5>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>本方法适用于: win10与ubuntu使用不同的磁盘分区, 如: 
+在E盘压缩卷, 开辟一块空白区域后, 将ubuntu安装到此空白区域, 这样即与E盘独立开来, 当以后自己想删除ubuntu的时候, 不会影响到win10 
+
+1, 在控制面板中关闭“启用快速启动(推荐)”
+
+2, BIOS中关闭Secure Boot, 使能USB UEFI BIOS Support
+
+3, USB启动, 在"install Ubuntu"选项按下键盘e键, 在linux字段后加上nomodeset ===&gt;
+    告诉内核在系统启动并运行之前不启动视频驱动程序, 从而跳过显卡启用, 以免卡在开机界面. 
+    最终字段显示为: 
+        linux  /casper/vmlinuz  file=/cdrom/…………quiet splash nomodeset ---
+
+4, 按下F10保存, 等待安装完毕; 分区主要分:
+    /: 根目录, 类似于C盘;
+    /home: 主目录, 类似于D盘和E盘;
+    /boot: 至少512MB;
+    /swap: 1~2倍的系统内存. 
+    以上皆选择'逻辑分区', 按需分配即可. 其他的不要改, 确定后等待安装结束, 即可进入系统
+
+5, ubuntu卸载方法:
+    在win10“磁盘管理”那里将ubuntu的磁盘格式化或删除卷
+    (之前说过ubuntu与win10在不同磁盘, 所以这里格式化或删除卷均不会影响到win10)
+
+    因为efi在系统盘, 与win10共用, 不可以格式化和删除卷！需要进入efi分区找到ubuntu进行删除, 步骤如下:  
+
+    打开cmd(需以管理员身份运行)
+    输入命令:  diskpart
+    输入命令:  list disk  # 可以看到disk 1是磁盘1
+    输入命令:  select disk 1  # 选择本机带有efi系统分区的硬盘
+    列出硬盘下所有分区:  list partition # 可以看到分区1是系统, 只有260MB左右
+    输入命令:  select partition 1  # 选择efi系统分区
+    输入命令:  assign letter=p  # 为该分区指定驱动器号
+    再打开一个新的cmd窗口(需以管理员身份运行), 原来的窗口先不要关
+    在新窗口执行如下步骤: 
+    输入命令:  p:  # 进入刚才指定的驱动器
+    输入命令:  dir  # 列出所有文件和文件夹
+    输入命令:  cd efi  # 进入efi文件夹
+    输入命令:  dir  # 列出efi目录下的文件和文件夹, 可以看到有一个文件叫ubuntu
+    输入命令:  rd /s ubuntu  # 删除ubuntu系统文件
+    输入命令:  dir  # 查看是否删除成功, 此时ubuntu文件应该已经没有了
+    在原来的cmd窗口移除刚刚指定的盘符:  remove letter=p
+    卸载完毕
+</code></pre><h5 id="42-python3与pyqt5">4.2. Python3与PyQt5 </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token operator"><span class="token file-descriptor important">1</span>&gt;</span> 首先应更改pip3为国内源:
+    <span class="token function">mkdir</span> ~/.pip
+    <span class="token function">vim</span> ~/.pip/pip.conf
+
+    在~/.pip/pip.conf中输入:
+    <span class="token punctuation">[</span>global<span class="token punctuation">]</span>
+    <span class="token comment"># index-url = https://mirrors.aliyun.com/pypi/simple</span>
+    <span class="token comment"># index-url = https://pypi.tuna.tsinghua.edu.cn/simple</span>
+    index-url <span class="token operator">=</span> https://pypi.mirrors.ustc.edu.cn/simple
+    重启生效
+
+<span class="token operator"><span class="token file-descriptor important">2</span>&gt;</span> 升级pip3: <span class="token function">sudo</span> pip3 <span class="token function">install</span> <span class="token parameter variable">--upgrade</span> pip
+
+Python包的安装: 
+<span class="token operator"><span class="token file-descriptor important">4</span>&gt;</span> PyQt5:
+        <span class="token function">sudo</span> pip3 <span class="token function">install</span> pyqt5
+<span class="token operator"><span class="token file-descriptor important">5</span>&gt;</span> QtDesigner:
+        <span class="token comment"># 这条命令最后基本都会失败, 不建议使用</span>
+        <span class="token function">sudo</span> pip3 <span class="token function">install</span> pyqt5-tools                       
+    或者:      
+        <span class="token comment"># ubuntu22.04会报错, 找不到qt5-default; 可尝试下面这条命令</span>
+        <span class="token function">sudo</span> <span class="token function">apt-get</span> <span class="token function">install</span> qt5-default qttools5-dev-tools 
+    或者:
+        <span class="token comment"># qtcreator可根据实际需求选择是否安装(830MB左右)</span>
+        <span class="token function">sudo</span> <span class="token function">apt-get</span> <span class="token function">install</span> qtbase5-dev qtchooser qt5-qmake qtbase5-dev-tools qtcreator 
+</code></pre><h5 id="43-ch34x">4.3. CH34x </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>下载串口USB驱动CH34x, 在解压目录下执行sudo make, 此时会得到一个后缀为.o的可执行文件<span class="token punctuation">;</span>
+然后运行sudo <span class="token function">make</span> load, 再将ch34*.ko复制到系统驱动的目录, 比如: 
+    <span class="token function">sudo</span> <span class="token function">cp</span> <span class="token parameter variable">-v</span> ch34*.ko /lib/modules/<span class="token variable"><span class="token variable">$(</span><span class="token function">uname</span> <span class="token parameter variable">-r</span><span class="token variable">)</span></span>/kernel/drivers/usb/serial/
+然后运行:
+    <span class="token function">sudo</span> depmod <span class="token parameter variable">-a</span>
+重启即可.
+
+<span class="token punctuation">(</span>CH34x.ko的安装方法只需打开Makefile看一下就知道了<span class="token punctuation">)</span>
+
+若编译失败, 可根据报错信息修改驱动文件:
+<span class="token operator"><span class="token file-descriptor important">1</span>&gt;</span>, 如错误信息为wait_queue_t未定义, 可修改为wait_queue_entry_t<span class="token punctuation">;</span> 
+<span class="token operator"><span class="token file-descriptor important">2</span>&gt;</span>, 或者有int *指针与unsigned int *指针矛盾, 可修改相应API为static unsigned int
+<span class="token operator"><span class="token file-descriptor important">3</span>&gt;</span>, 若insmod ch34x.ko时报错<span class="token punctuation">(</span>操作不允许<span class="token punctuation">)</span>, 则进BIOS关闭电脑安全模式即可
+<span class="token operator"><span class="token file-descriptor important">4</span>&gt;</span>, 若无法识别到ttyUSB0, 可删除原装的已过时的CH341.ko
+<span class="token operator"><span class="token file-descriptor important">5</span>&gt;</span>, 对于ubuntu22.04, 若仍然无法识别dev/ttyUSB0, 终端输入命令: 
+    <span class="token function">sudo</span> <span class="token function">dmesg</span> <span class="token operator">|</span> <span class="token function">grep</span> brltty, 若显示 ---<span class="token operator">&gt;</span>
+        usb <span class="token number">1</span>-13: usbfs: interface <span class="token number">0</span> claimed by ch341 <span class="token keyword keyword-while">while</span> <span class="token string">'brltty'</span> sets config <span class="token comment">#1</span>
+    可能原因是被brltty占用了.
+    解决方法一: 直接卸载:
+        <span class="token function">sudo</span> <span class="token function">apt</span> remove brltty
+    解决方法二: 终止进程:
+        <span class="token function">sudo</span> systemctl stop brltty-udev.service
+        <span class="token function">sudo</span> systemctl mask brltty-udev.service
+        <span class="token function">sudo</span> systemctl stop brltty.service
+        <span class="token function">sudo</span> systemctl disable brltty.service
+</code></pre><h5 id="44-通用工具">4.4. 通用工具 </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token comment"># 安装you-get</span>
+<span class="token function">sudo</span> pip3 <span class="token function">install</span> you-get
+<span class="token comment"># 下载视频:</span>
+you-get <span class="token parameter variable">-o</span> <span class="token punctuation">[</span>视频存放路径<span class="token punctuation">]</span> <span class="token punctuation">[</span>视频网址<span class="token punctuation">]</span>
+<span class="token comment"># 下载会员视频(需取出火狐的cookies):</span>
+you-get <span class="token parameter variable">-i</span> cookies.sqlite <span class="token punctuation">[</span>视频网址<span class="token punctuation">]</span>
+
+<span class="token comment"># 安装桌面美化工具</span>
+<span class="token function">sudo</span> <span class="token function">apt-get</span> <span class="token function">install</span> <span class="token parameter variable">-y</span> gnome-tweaks gnome-shell-extensions gnome-tweak-tool
+
+<span class="token comment"># FTP客户端: FileZilla</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> filezilla
+
+<span class="token comment"># 安装GNU图像处理程序</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> gimp
+
+<span class="token comment"># 安装VLC播放器</span>
+<span class="token function">sudo</span> <span class="token function">apt-get</span> <span class="token function">install</span> vlc
+<span class="token comment"># 或者:</span>
+<span class="token function">sudo</span> <span class="token function">apt-get</span> <span class="token function">install</span> snapd
+<span class="token function">sudo</span> snap <span class="token function">install</span> vlc
+
+<span class="token comment"># 安装录屏软件</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> simplescreenrecorder simplescreenrecorder-lib
+
+<span class="token comment"># 安装视频编辑工具</span>
+<span class="token function">sudo</span> <span class="token function">apt-get</span> <span class="token function">install</span> handbrake-gtk
+
+<span class="token comment"># 安装图片查看工具</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> shotwell
+
+<span class="token comment"># 安装离线词典</span>
+<span class="token function">sudo</span> <span class="token function">apt-get</span> <span class="token function">install</span> goldendict
+
+<span class="token comment"># 安装截图工具</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> flameshot
+
+<span class="token comment"># fcitx和谷歌拼音(搜狗拼音, 官网下载即可)</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> fcitx
+<span class="token function">sudo</span> <span class="token function">apt-get</span> <span class="token function">install</span> fcitx-googlepinyin
+
+<span class="token comment"># 安装git(重启生效)</span>
+<span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> <span class="token function">git</span>
+</code></pre><h5 id="45-vscode">4.5. VsCode </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>vscode下载慢解决方法: 
+    将下载地址中的 az764295.vo.msecnd.net 更换为 
+    vscode.cdn.azure.cn <span class="token operator">&lt;</span>使用国内的镜像服务器加速<span class="token operator">&gt;</span>
+
+插件: 
+    C/C++<span class="token punctuation">;</span>
+    C/C++ Snippets: C/C++重用代码块<span class="token punctuation">;</span>
+    C/C++ Advanced Lint: C/C++静态检测<span class="token punctuation">;</span>
+    C/C++ Extension Pack<span class="token punctuation">;</span>
+    Code Runner: 代码运行<span class="token punctuation">;</span>
+    Include AutoComplete: 自动头文件包含<span class="token punctuation">;</span>
+    Rainbow Brackets: 彩虹花括号<span class="token punctuation">;</span>
+    Arm Assembly: 汇编语法高亮<span class="token punctuation">;</span>
+    Chinese<span class="token punctuation">(</span>Simplified<span class="token punctuation">)</span>: 中文显示<span class="token punctuation">;</span> 
+    vscode-icons: VSCode 资源管理器下各个文件夹的图标<span class="token punctuation">;</span>
+    compareit: 比较<span class="token punctuation">;</span>
+    compare Folders: 文件夹比较
+    DeviceTree: 设备树语法高亮<span class="token punctuation">;</span>
+    TabNine AI Autocpmple: AI推荐与自动补全<span class="token punctuation">;</span>
+    Increment Selection: 数字递增
+    Kconfig <span class="token keyword keyword-for">for</span> the Zephyr Project: Kconfig语法高亮<span class="token punctuation">;</span>
+
+常见问题: 
+<span class="token number">1</span><span class="token punctuation">)</span> C/C++ Advanced Lint, 打开vscode时右下角经常弹出警告, 原因是工具不完整, 可安装: 
+    <span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> llvm <span class="token parameter variable">-y</span>
+    <span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> clang <span class="token parameter variable">-y</span>
+    <span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> cppcheck
+    <span class="token function">sudo</span> pip3 <span class="token function">install</span> lizard
+    <span class="token function">sudo</span> pip3 <span class="token function">install</span> flawfinder
+<span class="token number">2</span><span class="token punctuation">)</span> 文件打开后, 若不编辑, 当打开另一个文件时, 上一个文件会自动关闭:
+    设置: 工作台 ---<span class="token operator">&gt;</span> 编辑管理 ---<span class="token operator">&gt;</span> Enable Preview, 取消勾选
+<span class="token number">3</span><span class="token punctuation">)</span> 资源管理器总是跟随当前文件位置:
+    设置: 功能 ---<span class="token operator">&gt;</span> 资源管理器 ---<span class="token operator">&gt;</span> explore:autoReveal, 选择false
+<span class="token number">4</span><span class="token punctuation">)</span> 复制vscode代码到word时会将语法高亮一起复制, 可关闭设置:
+    设置: 首选项 ---<span class="token operator">&gt;</span> Editor: Copy With Syntax Highlighting, 取消勾选
+</code></pre><p>使用vscode阅读源码，可以建立settings.json设置屏蔽，排除掉一些不相关的文件夹或文件，比如Linux源码（以imx6ull为例，其他处理器需结合自身考虑）:</p>
+<pre data-role="codeBlock" data-info="json" class="language-json json"><code><span class="token punctuation">{</span>
+    <span class="token property">"search.exclude"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+        <span class="token property">"**/node_modules"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/bower_components"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/*.code-search"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/*.cmd"</span><span class="token operator">:</span><span class="token boolean">true</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token property">"files.exclude"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+        <span class="token property">"**/.git"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/.svn"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/.hg"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/CVS"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/.DS_Store"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/Thumbs.db"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+
+        <span class="token property">"**/*.cmd"</span><span class="token operator">:</span><span class="token boolean">true</span><span class="token punctuation">,</span>
+
+        <span class="token property">"**/arch/alpha"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arc"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm64"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/avr32"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/[b-z]*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+
+        <span class="token property">"**/arch/arm/mach-[a-h]*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/mach-[k-l]*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/mach-[n-z]*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/mach-in*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/mach-io*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/mach-ix*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/mach-m[a-v]*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/plat-*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+
+        <span class="token property">"**/arch/arm/boot/dts/*.cmd"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/boot/dts/*.tmp"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/boot/dts/[a-h]*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/boot/dts/[j-r]*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/boot/dts/[t-z]*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/boot/dts/i[a-l]*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/boot/dts/i[n-z]*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/boot/dts/imx[1-5]*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/boot/dts/imx7*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/boot/dts/imx6[a-t]*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/boot/dts/imx6[v-z]*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/boot/dts/imx6ul-*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/boot/dts/imx6ull-14*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/boot/dts/imx6ull-9*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/boot/dts/s[a-j]*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/boot/dts/s[l-z]*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/boot/dts/s3*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/boot/dts/s5*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+
+        <span class="token property">"**/arch/arm/configs/[a-h]*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/configs/[j-z]*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/configs/i[n-z]*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/configs/imo*"</span><span class="token operator">:</span> <span class="token boolean">true</span><span class="token punctuation">,</span>
+        <span class="token property">"**/arch/arm/configs/imx_*"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span>
+</code></pre><h5 id="46-tftp">4.6. TFTP </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token comment">#</span>
+<span class="token comment"># 注: 服务器(电脑)的远程传输路径设定为/home/ubuntu/xxx, </span>
+<span class="token comment">#      路径下含tftp和nfs文件夹;</span>
+<span class="token comment">#      服务器ip设定为192.168.253.231</span>
+<span class="token comment">#</span>
+<span class="token comment"># 服务器安装TFTP</span>
+<span class="token function">sudo</span> <span class="token function">apt-get</span> <span class="token function">install</span> tftp-hpa tftpd-hpa
+
+<span class="token comment"># 打开配置文件件/etc/default/tftpd-hpa, 在文件结尾处添加:</span>
+<span class="token assign-left variable">TFTP_DIRECTORY</span><span class="token operator">=</span><span class="token string">"/home/ubuntu/xxx/tftp"</span>
+<span class="token assign-left variable">TFTP_OPTIONS</span><span class="token operator">=</span><span class="token string">"-l -c -s"</span>
+
+<span class="token comment"># 重启tftp</span>
+<span class="token function">sudo</span> <span class="token function">service</span> tftpd-hpa restart
+
+<span class="token comment"># 单板通过tftp下载服务器的文件</span>
+tftp <span class="token parameter variable">-g</span> <span class="token parameter variable">-r</span> zImage <span class="token number">192.168</span>.253.231
+
+<span class="token comment"># 单板通过tftp上传文件到服务器</span>
+tftp <span class="token parameter variable">-p</span> <span class="token parameter variable">-l</span> <span class="token number">123</span>.txt <span class="token number">192.168</span>.253.231
+</code></pre><h5 id="47-nfs">4.7. NFS </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token comment"># 服务器安装nfs</span>
+<span class="token function">sudo</span> <span class="token function">apt-get</span> <span class="token function">install</span> nfs-kernel-server rpcbind
+
+<span class="token comment"># 配置文件, 打开/etc/exports</span>
+<span class="token function">sudo</span> <span class="token function">vim</span> /etc/exports
+
+<span class="token comment"># 在文件结尾处中添加如下内容:</span>
+/home/ubuntu/xxx/nfs *<span class="token punctuation">(</span>rw,nohide,insecure,no_subtree_check,async,no_root_squash<span class="token punctuation">)</span>
+
+<span class="token comment"># 重启NFS服务</span>
+<span class="token function">sudo</span> /etc/init.d/nfs-kernel-server restart
+
+<span class="token comment"># 可以测试自己挂载自己</span>
+<span class="token function">sudo</span> <span class="token function">mount</span> <span class="token parameter variable">-t</span> nfs <span class="token number">127</span>:0.0.1:/home/ubuntu/xxx/nfs /mnt
+
+<span class="token comment"># 单板挂载Linux服务器:</span>
+<span class="token function">mount</span> <span class="token parameter variable">-t</span> nfs <span class="token parameter variable">-o</span> nolock,vers<span class="token operator">=</span><span class="token number">3</span> <span class="token number">192.168</span>.253.231:/home/ubuntu/xxx/nfs /mnt
+</code></pre><h5 id="48-ssh">4.8. SSH </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token comment"># 服务器安装ssh</span>
+<span class="token function">sudo</span> <span class="token function">apt-get</span> <span class="token function">install</span> openssh-server
+
+<span class="token comment"># 设置为开机自启动</span>
+<span class="token function">sudo</span> update-rc.d <span class="token function">ssh</span> defaults
+
+<span class="token comment"># 重启ssh服务</span>
+<span class="token function">sudo</span> <span class="token function">service</span> sshd restart
+
+<span class="token comment"># 检查ssh状态</span>
+<span class="token function">sudo</span> <span class="token function">service</span> sshd status
+
+<span class="token comment"># 检查ssh程序进程</span>
+<span class="token function">sudo</span> <span class="token function">ps</span> <span class="token parameter variable">-e</span> <span class="token operator">|</span> <span class="token function">grep</span> <span class="token function">ssh</span>
+</code></pre><h5 id="49-git">4.9. Git </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>若clone失败, 可添加sudo权限试试: 
+    <span class="token function">sudo</span> <span class="token function">git</span> clone xxx
+
+github连接尽量使用ssh, 不用https, 即: git@github.com
+假设本地分支为<span class="token string">"main"</span> <span class="token operator">&lt;</span>git branch <span class="token parameter variable">-M</span> main<span class="token operator">&gt;</span>
+</code></pre><p>1）设置ssh密钥</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>创建<span class="token punctuation">(</span>不断按Enter即可确认完毕<span class="token punctuation">)</span>: 
+    ssh-keygen <span class="token parameter variable">-t</span> rsa <span class="token parameter variable">-C</span> <span class="token string">"xxxxxxxx@xxx.com"</span>
+
+获得密钥<span class="token punctuation">(</span>id_rsa是私人密钥, id_rsa.pub为公开密钥<span class="token punctuation">)</span>:
+    <span class="token builtin class-name">cd</span> ~/.ssh
+    <span class="token function">ls</span>
+    <span class="token function">cat</span> id_rsa.pub
+
+复制密钥至github网站, 从<span class="token string">"Settings"</span>处进入<span class="token string">"SSH and GPG keys"</span>, 选择<span class="token string">"New SSH key"</span>, 进入粘贴, 然后点击<span class="token string">"Add SSH key"</span>完成
+</code></pre><p>2）连接github</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token comment"># "worker-name"为个人github账户名, 自行定义即可</span>
+<span class="token function">git</span> config <span class="token parameter variable">--global</span> user.name <span class="token string">"worker-name"</span>
+<span class="token function">git</span> config <span class="token parameter variable">--global</span> user.email <span class="token string">"xxxxxxxxx@xxx.com"</span>
+
+<span class="token comment"># 查看user_name</span>
+<span class="token function">git</span> config user.name
+<span class="token comment"># 查看user_email</span>
+<span class="token function">git</span> config user.email
+</code></pre><p>3）第一次创建本地连接</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>以ProjectDemo_V1.0为例:
+在github创建仓库ProjectDemo_V1.0, 得到:
+    git@github.com:worker-name/ProjectDemo_V1.0.git
+本地创建ProjectDemo_V1.0文件夹, 并进入:
+<span class="token builtin class-name">cd</span> ~/GitHub/ProjectDemo_V1.0
+
+<span class="token comment"># 初始化仓库</span>
+<span class="token function">git</span> init
+
+<span class="token comment"># 创建并写入数据到README.md</span>
+<span class="token comment"># echo "# ProjectDemo_V1.0" &gt;&gt; README.md</span>
+
+<span class="token comment"># 添加文件到暂存区: 添加readme文件</span>
+<span class="token function">git</span> <span class="token function">add</span> README.md
+
+<span class="token comment"># 将暂存区内容添加到仓库中, 并解释本次项目更新的缘由、注意事项或代码改动点</span>
+<span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"first commit"</span>
+
+<span class="token comment"># 重命名分支为"main"</span>
+<span class="token function">git</span> branch <span class="token parameter variable">-M</span> main
+
+<span class="token comment"># 设置远程连接仓库</span>
+<span class="token function">git</span> remote <span class="token function">add</span> origin git@github.com:worker-name/ProjectDemo_V1.0.git
+
+<span class="token comment"># 提交文件到github</span>
+<span class="token function">git</span> push <span class="token parameter variable">-u</span> origin main
+</code></pre><p>4）文件更新提交</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token comment"># 拉取github上的文件: 更新本地仓库</span>
+<span class="token function">git</span> pull origin main
+
+<span class="token comment"># 添加所有文件到暂存区</span>
+<span class="token function">git</span> <span class="token function">add</span> ./*
+
+<span class="token comment"># comment具体内容为: 解释本次项目更新的缘由、注意事项或代码改动点</span>
+<span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">"comment"</span>
+
+<span class="token comment"># 提交文件到github</span>
+<span class="token function">git</span> push <span class="token parameter variable">-u</span> origin main
+</code></pre><p>5）若报连接失败，可能是网络代理问题，可输入如下命令</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">git</span> config <span class="token parameter variable">--global</span> <span class="token parameter variable">--unset</span> http.https://github.com.proxy
+</code></pre><p>6）测试连接</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>输入命令: 
+    <span class="token function">ssh</span> <span class="token parameter variable">-T</span> git@github.com
+
+应显示如下数据, 表示连接成功:
+    Hi USERNAME<span class="token operator">!</span> You've successfully authenticated, but GitHub does not provide shell access.
+</code></pre><p>7）移除仓库</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>查看当前已关联仓库: 
+    <span class="token function">git</span> remote <span class="token parameter variable">-v</span>
+
+假设结果为:
+    origin  git@github.com:worker-name/ProjectDemo_V1.0.git <span class="token punctuation">(</span>fetch<span class="token punctuation">)</span>
+    origin  git@github.com:worker-name/ProjectDemo_V1.0.git <span class="token punctuation">(</span>push<span class="token punctuation">)</span>
+
+输入移除命令: 
+    <span class="token function">git</span> remote remove origin
+</code></pre><p>8）无法推送</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>出现如下问题:
+<span class="token operator">!</span> <span class="token punctuation">[</span>rejected<span class="token punctuation">]</span>        main -<span class="token operator">&gt;</span> main <span class="token punctuation">(</span>non-fast-forward<span class="token punctuation">)</span>
+error: 无法推送一些引用到 <span class="token string">'github.com:xxxxx/xxxxxxxx.git'</span>
+
+<span class="token comment"># 解决: 本地仓库与远程仓库不一致, 需要重新载入</span>
+<span class="token function">git</span> pull <span class="token parameter variable">--rebase</span> origin main
+<span class="token function">git</span> push --set-upstream origin main
+</code></pre><p>9）commit编辑器改vim</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>在.git路径下敲入命令: <span class="token function">vim</span> config. 如:
+<span class="token punctuation">[</span>core<span class="token punctuation">]</span>
+    repositoryformatversion <span class="token operator">=</span> <span class="token number">0</span>
+    filemode <span class="token operator">=</span> <span class="token boolean">true</span>
+    bare <span class="token operator">=</span> <span class="token boolean">false</span>
+    logallrefupdates <span class="token operator">=</span> <span class="token boolean">true</span>
+    <span class="token assign-left variable">editor</span><span class="token operator">=</span>vim
+<span class="token punctuation">[</span>remote <span class="token string">"origin"</span><span class="token punctuation">]</span>
+    url <span class="token operator">=</span> git@github.com:worker-name/MyDesign.git
+    fetch <span class="token operator">=</span> +refs/heads/*:refs/remotes/origin/*
+<span class="token punctuation">[</span>branch <span class="token string">"main"</span><span class="token punctuation">]</span>
+    remote <span class="token operator">=</span> origin
+    merge <span class="token operator">=</span> refs/heads/main
+</code></pre><p>10）创建并切换分支（比如develop）</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>方法1: 
+    <span class="token function">git</span> branch develop
+    <span class="token function">git</span> checkout develop
+
+方法2: 
+    <span class="token function">git</span> checkout <span class="token parameter variable">-b</span> develop
+
+或:
+    <span class="token comment"># 创建develop分支, 并将远程分支trunk的内容拉取到本地</span>
+    <span class="token function">git</span> checkout <span class="token parameter variable">-b</span> develop origin/git@github.com:worker-name/MyDesign.git
+</code></pre><p>11）将某分支的修改合并到当前分支，比如要将develop分支的内容合并到默认分支trunk中</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">git</span> merge develop           <span class="token comment"># 必须先将本地分支切换为trunk再执行此命令</span>
+</code></pre><p>12）删除某个分支，比如develop</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">git</span> branch <span class="token parameter variable">-d</span> develop       <span class="token comment"># 如有修改未合并到trunk, 无法删除</span>
+<span class="token function">git</span> branch <span class="token parameter variable">-D</span> develop       <span class="token comment"># 强制删除</span>
+</code></pre><p>13）删除文件，提交后报“尚未暂存以备提交的变更”，且github上也没有更新</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>解决方法: 
+    <span class="token function">git</span> <span class="token function">add</span> <span class="token parameter variable">--all</span>
+    再按之前的步骤commit和push即可
+</code></pre><p>14）拉取文件，报“在合并前提交或贮藏您的修改”，原因是本地的文件比远程分支的更新</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>解决方法:
+    <span class="token number">1</span><span class="token punctuation">)</span> 舍弃本地修改: 
+        <span class="token function">git</span> reset <span class="token parameter variable">--hard</span>
+
+    <span class="token number">2</span><span class="token punctuation">)</span> 手动备份本地文件: 可将本地文件剪切至其他地方, pull后再考虑是否手动对比合并<span class="token punctuation">;</span>
+
+    <span class="token number">3</span><span class="token punctuation">)</span> 自动备份本地文件
+        <span class="token comment"># 备份到git栈中</span>
+        <span class="token function">git</span> stash
+        <span class="token comment"># 拉取文件</span>
+        <span class="token function">git</span> pull origin xxx
+        <span class="token comment"># 出栈, 更新本地文件</span>
+        <span class="token function">git</span> stash pop
+        <span class="token comment"># 移除该项(如果未执行pop步骤, 或pop失败, 执行drop后将导致该文件永久丢失)</span>
+        <span class="token function">git</span> stash drop
+</code></pre><p>15）分支</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>git一般使用如下几个分支:
+    master<span class="token punctuation">(</span>生产分支, 主分支, 一般禁止直接提交内容到此处, 而应该是由其他分支合并过来<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    hotfix<span class="token punctuation">(</span>补丁分支, 当发现代码bug时, 可创建此分支, 修复bug后将其合并到master或develop<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    release<span class="token punctuation">(</span>发布分支, 与hotfix类似, 但主要用于新功能发布, 在新功能测试OK后合并到master或develop<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    develop<span class="token punctuation">(</span>开发分支, 包含所有要发布到下一个Release的代码, 即保存已开发好的相对稳定版本, 它的上级一般只有master<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    feature<span class="token punctuation">(</span>功能分支, 与release分支类似, 但主要用于新功能开发, 开发完毕后合并到develop<span class="token punctuation">)</span>
+
+各分支流程:
+    master ---<span class="token operator">&gt;</span> 创建develop
+    master ---<span class="token operator">&gt;</span> 发现bug ---<span class="token operator">&gt;</span> 创建hotfix ---<span class="token operator">&gt;</span> 修复bug ---<span class="token operator">&gt;</span> 合并: master/develop
+    develop ---<span class="token operator">&gt;</span> 各个版本迭代 ---<span class="token operator">&gt;</span> 合并: master
+    develop ---<span class="token operator">&gt;</span> 创建release ---<span class="token operator">&gt;</span> 测试OK ---<span class="token operator">&gt;</span> 合并: develop <span class="token operator">&amp;</span> master
+    develop ---<span class="token operator">&gt;</span> 创建feature ---<span class="token operator">&gt;</span> 各个feature版本迭代 ---<span class="token operator">&gt;</span> 合并: develop
+
+    master保存绝对稳定的<span class="token punctuation">[</span>最终<span class="token punctuation">]</span>版本, develop保存相对稳定的<span class="token punctuation">[</span>最新<span class="token punctuation">]</span>版本, 为保证二者的稳定性, 不允许直接对其修改, 而应是由其他分支合并<span class="token punctuation">;</span>
+    假如要开发一个新功能, 那么基于develop创建一个feature分支, 后续所有修改都提交到该分支<span class="token punctuation">(</span>各个版本, 如1.0, <span class="token number">2.0</span>, <span class="token punctuation">..</span>.<span class="token punctuation">)</span>, 功能开发完毕后合并到develop, 此时develop就是最新版本<span class="token punctuation">;</span>
+    新功能需要测试, 因为feature已合并到develop, 那么便可基于develop创建一个release分支, 提交测试, 测试OK后, 该新功能成功转正, release分支合并到develop和master, 此时master就是最终版本<span class="token punctuation">;</span>
+    master分支便可打包发布<span class="token punctuation">(</span>创建Tag: git服务器点击右侧<span class="token string">"Release"</span>, 之后右上方选择<span class="token string">"Draft a new release"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    若后续发现bug, 则基于最终版本master创建hotfix分支, 修改完毕后合并到master和develop
+
+操作:
+    <span class="token number">1</span><span class="token punctuation">)</span> 另外创建一个文件夹:
+        <span class="token function">mkdir</span> xxx
+    <span class="token number">2</span><span class="token punctuation">)</span> 切换到此文件夹内:
+        <span class="token builtin class-name">cd</span> xxx
+    <span class="token number">3</span><span class="token punctuation">)</span> 初始化git:
+        <span class="token function">git</span> init
+    <span class="token number">4</span><span class="token punctuation">)</span> 关联远程仓库:
+        <span class="token function">git</span> remote <span class="token function">add</span> origin git@github.com:worker-name/ProjectDemo_V1.0.git
+    <span class="token number">5</span><span class="token punctuation">)</span> 拉取develop分支:
+        <span class="token comment"># 远程代码将被预拉取到本地, 但本地还不会看到相关代码</span>
+        <span class="token function">git</span> fetch origin develop
+    <span class="token number">6</span><span class="token punctuation">)</span> 创建并切换到本地分支:
+        <span class="token comment"># 上一步预拉取的代码就可以看到了 </span>
+        <span class="token comment"># (origin/develop不能缺少, 因为本地分支还没有关联develop)</span>
+        <span class="token function">git</span> checkout <span class="token parameter variable">-b</span> feature origin/develop
+</code></pre><p>16）github.com无法进入</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>需修改: /etc/hosts文件
+<span class="token number">1</span><span class="token punctuation">)</span> 进入ip查询网页: https://websites.ipaddress.com/, 在domain栏输入: github.com<span class="token punctuation">;</span>
+<span class="token number">2</span><span class="token punctuation">)</span> 获取github.com的ip地址, 网页拉至下方, 找到<span class="token string">"what is ip address"</span>, 点开后得到ip<span class="token punctuation">;</span>
+<span class="token number">3</span><span class="token punctuation">)</span> 在/etc/hosts文件中增加: <span class="token punctuation">[</span>ip 地址<span class="token punctuation">]</span> github.com<span class="token punctuation">;</span>
+<span class="token number">4</span><span class="token punctuation">)</span> 重复2, <span class="token number">3</span>点步骤, 分别获取以下网址的ip:
+    www.github.com
+    github.global.ssl.fastly.net
+    assets-cdn.github.com
+<span class="token number">5</span><span class="token punctuation">)</span> 保存/etc/hosts
+    例:
+    <span class="token number">140.82</span>.114.4 github.com
+    <span class="token number">140.82</span>.114.4 www.github.com
+    <span class="token number">151.101</span>.193.194 github.global.ssl.fastly.net
+    <span class="token number">185.199</span>.108.153 assets-cdn.github.com
+</code></pre><h5 id="410-vmware">4.10. VMware </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>VMware <span class="token keyword keyword-for">for</span> Linux: 
+https://www.vmware.com/cn/products/workstation-pro/workstation-pro-evaluation.html
+
+输入命令:
+<span class="token function">sudo</span> <span class="token function">chmod</span> +x ./VMware-Workstation-Full-16.2.4-20089737.x86_64.bundle
+<span class="token function">sudo</span> ./VMware-Workstation-Full-16.2.4-20089737.x86_64.bundle
+
+若打开时要求编译模块且出错, 需先卸载VMware, 按如下指令重新操作: 
+<span class="token operator"><span class="token file-descriptor important">1</span>&gt;</span> 首先终端切换目录至~/Application, 作为git下载的路径
+<span class="token operator"><span class="token file-descriptor important">2</span>&gt;</span> <span class="token function">sudo</span> <span class="token function">git</span> clone https://github.com/mkubecek/vmware-host-modules.git
+<span class="token operator"><span class="token file-descriptor important">3</span>&gt;</span> <span class="token function">sudo</span> <span class="token function">git</span> config <span class="token parameter variable">--global</span> <span class="token parameter variable">--add</span> safe.directory ~/Application/vmware-host-modules
+<span class="token operator"><span class="token file-descriptor important">4</span>&gt;</span> <span class="token builtin class-name">cd</span> ~/Application/vmware-host-modules
+<span class="token operator"><span class="token file-descriptor important">5</span>&gt;</span> <span class="token function">sudo</span> <span class="token function">git</span> checkout workstation-16.2.4
+<span class="token operator"><span class="token file-descriptor important">6</span>&gt;</span> <span class="token function">sudo</span> <span class="token function">make</span>
+<span class="token operator"><span class="token file-descriptor important">7</span>&gt;</span> <span class="token function">sudo</span> <span class="token function">make</span> <span class="token function">install</span>
+<span class="token operator"><span class="token file-descriptor important">8</span>&gt;</span> <span class="token function">sudo</span> <span class="token function">chmod</span> +x ./VMware-Workstation-Full-16.2.4-20089737.x86_64.bundle
+<span class="token operator"><span class="token file-descriptor important">9</span>&gt;</span> <span class="token function">sudo</span> ./VMware-Workstation-Full-16.2.4-20089737.x86_64.bundle
+<span class="token number">1</span><span class="token operator"><span class="token file-descriptor important">0</span>&gt;</span> <span class="token function">sudo</span> vmware-modconfig <span class="token parameter variable">--console</span> --install-all
+
+<span class="token operator">&lt;</span> 输入密钥 <span class="token operator">&gt;</span>
+<span class="token punctuation">(</span>也可以直接跳过第3步, 但如果第5步报错的话, 还是得走第3步的命令, 将vmware-host-modules目录添加进来<span class="token punctuation">)</span>
+<span class="token punctuation">(</span>卸载: <span class="token function">sudo</span> vmware-installer <span class="token parameter variable">-u</span> vmware-workstation<span class="token punctuation">)</span>
+</code></pre><h5 id="411-gdb--jlink联调">4.11. gdb &amp; JLink联调 </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>a<span class="token punctuation">)</span> Jlink需事先启动JLinkGDBServerCLExe: 
+    <span class="token function">sudo</span> /opt/SEGGER/JLink/JLinkGDBServerCLExe <span class="token parameter variable">-device</span> MCIMX6Y2 <span class="token parameter variable">-JLinkScriptFile</span> ./scripts/jlink/MCIMX6Y2/jlink_init.jlinkscript
+    <span class="token punctuation">(</span>附jlink_init.jlinkscript文件内容, 仅针对imx6ull:
+        void ConfigTargetSettings<span class="token punctuation">(</span>void<span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            Report<span class="token punctuation">(</span><span class="token string">"Config JTAG Speed to 4000kHz"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            JTAG_Speed <span class="token operator">=</span> <span class="token number">4000</span><span class="token punctuation">;</span>
+            CORESIGHT_AddAP<span class="token punctuation">(</span><span class="token number">0</span>, CORESIGHT_AHB_AP<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            CORESIGHT_AddAP<span class="token punctuation">(</span><span class="token number">1</span>, CORESIGHT_APB_AP<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            CORESIGHT_IndexAPBAPToUse <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+     <span class="token punctuation">)</span>
+     <span class="token punctuation">(</span>又或者启动JLinkGDBServerExe, 可以看到完整的命令 <span class="token operator">&lt;</span>if是interface的缩写, 可选择JTAG/SWO/<span class="token punctuation">..</span>.<span class="token operator">&gt;</span>:
+        <span class="token parameter variable">-select</span> USB <span class="token parameter variable">-device</span> MCIMX6Y2 <span class="token parameter variable">-endian</span> little <span class="token parameter variable">-if</span> JTAG <span class="token parameter variable">-speed</span> auto <span class="token parameter variable">-noir</span> <span class="token parameter variable">-LocalhostOnly</span> <span class="token parameter variable">-nologtofile</span> <span class="token parameter variable">-port</span> <span class="token number">2331</span> <span class="token parameter variable">-SWOPort</span> <span class="token number">2332</span> <span class="token parameter variable">-TelnetPort</span> <span class="token number">2333</span><span class="token punctuation">)</span>
+
+b<span class="token punctuation">)</span> gdb连接jlink调试步骤:
+    <span class="token number">1</span><span class="token punctuation">)</span> target remote localhost:2331
+    <span class="token number">2</span><span class="token punctuation">)</span> <span class="token builtin class-name">source</span> ddr_init.script
+    <span class="token number">3</span><span class="token punctuation">)</span> <span class="token function">file</span> xxx.elf
+    <span class="token number">4</span><span class="token punctuation">)</span> load xxx.elf
+    <span class="token number">5</span><span class="token punctuation">)</span> b main
+    <span class="token number">6</span><span class="token punctuation">)</span> <span class="token builtin class-name">continue</span>
+
+c<span class="token punctuation">)</span> 查看pc寄存器: p/x <span class="token variable">$pc</span>
+d<span class="token punctuation">)</span> 设置pc寄存器的值: <span class="token builtin class-name">set</span> var <span class="token variable">$pc</span><span class="token operator">=</span>0X87800000
+
+e<span class="token punctuation">)</span> vscode <span class="token operator">&amp;</span> jlink <span class="token operator">&amp;</span> gdb联调:
+    <span class="token number">1</span><span class="token punctuation">)</span> 重要的是配置launch.json, 文件内容如下<span class="token punctuation">(</span>可执行文件为lcd.elf<span class="token punctuation">)</span>:
+    <span class="token punctuation">{</span>
+        <span class="token string">"version"</span><span class="token builtin class-name">:</span> <span class="token string">"0.2.0"</span>,
+        <span class="token string">"configurations"</span><span class="token builtin class-name">:</span> <span class="token punctuation">[</span>
+            <span class="token punctuation">{</span>
+                <span class="token string">"name"</span><span class="token builtin class-name">:</span> <span class="token string">"(gdb) 启动"</span>,
+                <span class="token string">"targetArchitecture"</span><span class="token builtin class-name">:</span> <span class="token string">"arm"</span>,
+                <span class="token string">"type"</span><span class="token builtin class-name">:</span> <span class="token string">"cppdbg"</span>,
+                <span class="token string">"request"</span><span class="token builtin class-name">:</span> <span class="token string">"launch"</span>,
+                <span class="token string">"program"</span><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${workspaceFolder}</span>/lcd.elf"</span>,
+                <span class="token string">"args"</span><span class="token builtin class-name">:</span> <span class="token punctuation">[</span><span class="token punctuation">]</span>,
+                <span class="token string">"stopAtEntry"</span><span class="token builtin class-name">:</span> false,
+                <span class="token string">"cwd"</span><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${workspaceFolder}</span>"</span>,
+                <span class="token string">"environment"</span><span class="token builtin class-name">:</span> <span class="token punctuation">[</span><span class="token punctuation">]</span>,
+                <span class="token string">"externalConsole"</span><span class="token builtin class-name">:</span> false,
+                <span class="token string">"MIMode"</span><span class="token builtin class-name">:</span> <span class="token string">"gdb"</span>,
+                <span class="token string">"miDebuggerPath"</span><span class="token builtin class-name">:</span> <span class="token string">"arm-linux-gnueabihf-gdb"</span>,
+                // <span class="token string">"miDebuggerServerAddress"</span><span class="token builtin class-name">:</span> <span class="token string">"localhost:2331"</span>,
+                <span class="token string">"setupCommands"</span><span class="token builtin class-name">:</span> <span class="token punctuation">[</span>
+                    <span class="token punctuation">{</span>
+                        <span class="token string">"description"</span><span class="token builtin class-name">:</span> <span class="token string">"set gdb print style"</span>,
+                        <span class="token string">"text"</span><span class="token builtin class-name">:</span> <span class="token string">"-enable-pretty-printing"</span>,
+                        <span class="token string">"ignoreFailures"</span><span class="token builtin class-name">:</span> <span class="token boolean">true</span>
+                    <span class="token punctuation">}</span>,
+                    <span class="token punctuation">{</span>
+                        <span class="token string">"description"</span><span class="token builtin class-name">:</span> <span class="token string">"set gdb disassembly style"</span>,
+                        <span class="token string">"text"</span><span class="token builtin class-name">:</span> <span class="token string">"-gdb-set disassembly-flavor intel"</span>,
+                        <span class="token string">"ignoreFailures"</span><span class="token builtin class-name">:</span> <span class="token boolean">true</span>
+                    <span class="token punctuation">}</span>,
+                    <span class="token punctuation">{</span>
+                        <span class="token string">"text"</span><span class="token builtin class-name">:</span> <span class="token string">"target remote localhost:2331"</span>,
+                    <span class="token punctuation">}</span>,
+                    <span class="token punctuation">{</span>
+                        <span class="token string">"text"</span><span class="token builtin class-name">:</span> <span class="token string">"source <span class="token variable">${workspaceFolder}</span>/ddr_init.script"</span>,
+                    <span class="token punctuation">}</span>,
+                    <span class="token punctuation">{</span>
+                        <span class="token string">"text"</span><span class="token builtin class-name">:</span> <span class="token string">"file <span class="token variable">${workspaceFolder}</span>/lcd.elf"</span>,
+                    <span class="token punctuation">}</span>,
+                    <span class="token punctuation">{</span>
+                        <span class="token string">"text"</span><span class="token builtin class-name">:</span> <span class="token string">"load <span class="token variable">${workspaceFolder}</span>/lcd.elf"</span>,
+                    <span class="token punctuation">}</span>,
+                    <span class="token punctuation">{</span>
+                        <span class="token string">"text"</span><span class="token builtin class-name">:</span> <span class="token string">"b main"</span>,
+                    <span class="token punctuation">}</span>
+                <span class="token punctuation">]</span>,
+
+                <span class="token string">"launchCompleteCommand"</span><span class="token builtin class-name">:</span> <span class="token string">"None"</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">]</span>
+    <span class="token punctuation">}</span>
+    <span class="token number">2</span><span class="token punctuation">)</span> 先启动JLinkGDBServerCLExe, 再在vscode中开始运行调试即可
+</code></pre><h5 id="412-java-jdk">4.12. java jdk </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token comment"># 创建安装目录</span>
+<span class="token function">sudo</span> <span class="token function">mkdir</span> /usr/local/java/
+ 
+<span class="token comment"># 下载JDK安装包, 将地址替换成要安装的版本的下载地址</span>
+<span class="token comment"># 或者直接去这个网站下载(清华大学镜像站)</span>
+<span class="token function">wget</span> https://mirrors.tuna.tsinghua.edu.cn/Adoptium/17/jdk/x64/linux/OpenJDK17U-jdk_x64_linux_hotspot_17.0.6_10.tar.gz
+
+<span class="token comment"># 解压当前目录下的JDK压缩文件到安装目录, 将下面压缩包名字替换成你下载的</span>
+<span class="token function">sudo</span> <span class="token function">tar</span> <span class="token parameter variable">-zxvf</span> OpenJDK17U-jdk_x64_linux_hotspot_17.0.6_10.tar.gz <span class="token parameter variable">-C</span> /usr/local/java/
+ 
+<span class="token comment"># 进入/usr/local/java/目录</span>
+<span class="token builtin class-name">cd</span> /usr/local/java/
+ 
+<span class="token comment"># 列出目录内的文件夹, 查看jdk名称, 这里是 jdk-17.0.8.1+1</span>
+<span class="token function">ls</span>
+ 
+<span class="token comment"># 设置环境变量</span>
+<span class="token function">sudo</span> <span class="token function">vim</span> /etc/profile
+<span class="token comment"># 在末尾添加对应变量, 将下面的jdk-17.0.8.1+1改成你前面查到的JDK文件名</span>
+<span class="token comment"># 移动到末尾</span>
+ 
+<span class="token builtin class-name">export</span> <span class="token assign-left variable">JAVA_HOME</span><span class="token operator">=</span>/usr/local/java/jdk-17.0.8.1+1
+<span class="token builtin class-name">export</span> <span class="token assign-left variable">JRE_HOME</span><span class="token operator">=</span><span class="token variable">${JAVA_HOME}</span>/jre
+<span class="token builtin class-name">export</span> <span class="token assign-left variable">CLASSPATH</span><span class="token operator">=</span>.:<span class="token variable">${JAVA_HOME}</span>/lib:<span class="token variable">${JRE_HOME}</span>/lib
+<span class="token builtin class-name">export</span> <span class="token assign-left variable"><span class="token environment constant">PATH</span></span><span class="token operator">=</span><span class="token variable">${JAVA_HOME}</span>/bin:<span class="token environment constant">$PATH</span>
+ 
+<span class="token comment"># 应用修改后的环境变量</span>
+<span class="token builtin class-name">source</span> /etc/profile
+ 
+<span class="token comment"># 软链接程序到环境变量中, 将下面的jdk-17.0.8.1+1改成前面查到的JDK文件名</span>
+<span class="token function">ln</span> <span class="token parameter variable">-sf</span> /usr/local/java/jdk-17.0.8.1+1/bin/java /usr/bin/java
+ 
+<span class="token comment"># 测试是否安装正常, 显示类似于 openjdk version "17.0.6" 2023-01-17 则为正常</span>
+<span class="token function">java</span> <span class="token parameter variable">-version</span>
+</code></pre><h5 id="413-petalinux">4.13. PetaLinux </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token operator"><span class="token file-descriptor important">1</span>&gt;</span>, 安装依赖库:
+    <span class="token function">sudo</span> <span class="token function">apt-get</span> <span class="token parameter variable">-y</span> <span class="token function">install</span> tofrodos iproute2 <span class="token function">gawk</span> gcc g++ <span class="token function">git</span> <span class="token function">make</span> net-tools <span class="token punctuation">\</span> libncurses5-dev tftpd zlib1g:i386 libssl-dev flex bison libselinux1 gnupg <span class="token function">wget</span> <span class="token punctuation">\</span> diffstat chrpath socat xterm autoconf libtool <span class="token function">tar</span> <span class="token function">unzip</span> texinfo zlib1g-dev <span class="token punctuation">\</span> gcc-multilib build-essential libsdl1.2-dev libglib2.0-dev <span class="token function">screen</span> pax <span class="token function">gzip</span> automake
+
+<span class="token operator"><span class="token file-descriptor important">2</span>&gt;</span>, 若某些包安装报错, 提示版本不对, 可通过以下方式单独安装该包:
+    <span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> <span class="token function">aptitude</span>
+    <span class="token function">sudo</span> <span class="token function">aptitude</span> <span class="token function">install</span> <span class="token operator">&lt;</span>package<span class="token operator">&gt;</span>
+
+<span class="token operator"><span class="token file-descriptor important">3</span>&gt;</span>, 安装至/opt/pkg/petalinux/2018.3目录下, 需使用普通用户安装. 为防权限不足, 需将安装目录的权限<span class="token punctuation">(</span>所有者和组<span class="token punctuation">)</span>临时交给普通用户
+    <span class="token function">sudo</span> <span class="token function">chown</span> <span class="token parameter variable">-R</span> ubuntu /opt
+    <span class="token function">sudo</span> <span class="token function">chown</span> <span class="token parameter variable">-R</span> ubuntu /opt/pkg
+    <span class="token function">sudo</span> <span class="token function">chown</span> <span class="token parameter variable">-R</span> ubuntu /opt/pkg/petalinux
+    <span class="token function">sudo</span> <span class="token function">chown</span> <span class="token parameter variable">-R</span> ubuntu /opt/pkg/petalinux/2018.3/
+    <span class="token function">sudo</span> <span class="token function">chgrp</span> <span class="token parameter variable">-R</span> ubuntu /opt
+    <span class="token function">sudo</span> <span class="token function">chgrp</span> <span class="token parameter variable">-R</span> ubuntu /opt/pkg
+    <span class="token function">sudo</span> <span class="token function">chgrp</span> <span class="token parameter variable">-R</span> ubuntu /opt/pkg/petalinux
+    <span class="token function">sudo</span> <span class="token function">chgrp</span> <span class="token parameter variable">-R</span> ubuntu /opt/pkg/petalinux/2018.3/
+
+<span class="token operator"><span class="token file-descriptor important">4</span>&gt;</span>, 还需将ubuntu的sh由dash改成bash:
+    <span class="token function">sudo</span> dpkg-reconfigure dash
+
+<span class="token operator"><span class="token file-descriptor important">5</span>&gt;</span>, 执行安装
+    ./petalinux-v2018.3-final-installer.run /opt/pkg/petalinux/2018.3
+
+<span class="token operator"><span class="token file-descriptor important">6</span>&gt;</span>, 安装时若报错, 提示python版本问题, 可用如下方法解决
+    安装python2: <span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> python2
+    修改<span class="token string">"/var/lib/dpkg/status"</span>, 在python2描述之前添加一段:
+        Package: python
+        Status: <span class="token function">install</span> ok installed
+        Maintainer: Fake Entry <span class="token operator">&lt;</span>fake@example.com<span class="token operator">&gt;</span>
+        Architecture: all
+        Version: <span class="token number">2.7</span>.18-3
+        Description: fake package <span class="token keyword keyword-for">for</span> petalinux
+    相当于造假了一个python. 此时再安装就不会报错了
+
+<span class="token operator"><span class="token file-descriptor important">7</span>&gt;</span>, 阅读安装协议, 按回车即可查看, 但不需要看完: 回车打开协议, 直接按<span class="token string">'q'</span>键退出, 按<span class="token string">'y'</span>键确定. 重复三次, 弹出来的界面选<span class="token string">"否"</span>即可
+
+<span class="token operator"><span class="token file-descriptor important">8</span>&gt;</span>, 设置环境变量:
+    <span class="token builtin class-name">source</span> /opt/pkg/petalinux/2018.3/settings.sh
+
+<span class="token operator"><span class="token file-descriptor important">9</span>&gt;</span>, 查看是否成功
+    终端输入: <span class="token builtin class-name">echo</span> <span class="token variable">$PETALINUX</span>, 应能显示安装路径/opt/pkg/petalinux/2018.3
+</code></pre><h5 id="414-tips">4.14. Tips </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>-------------------------------------------------------------------------------------------------------------
+<span class="token number">1</span>, 双系统时间不一致
+
+终端输入: timedatectl set-local-rtc <span class="token number">1</span>
+查看结果: timedatectl <span class="token operator">==</span><span class="token operator">==</span><span class="token operator">&gt;</span> 应显示 RTC <span class="token keyword keyword-in">in</span> <span class="token builtin class-name">local</span> TZ: <span class="token function">yes</span>
+
+-------------------------------------------------------------------------------------------------------------
+<span class="token number">2</span>, USB权限问题
+
+<span class="token function">sudo</span> <span class="token function">chown</span> <span class="token parameter variable">-R</span> <span class="token punctuation">[</span>用户名<span class="token punctuation">]</span> dev/ttyUSB0, 将权限从root手里夺过来即可
+
+-------------------------------------------------------------------------------------------------------------
+<span class="token number">3</span>, Windows、虚拟机、开发板三者互ping问题解决
+
+<span class="token number">3.1</span>, Windows无法ping接开发板
+在控制面板--系统和安全--Windows Defender防火墙--高级设置, 点开可以看到入站规则、出站规则相关的设置界面, 中间有个“Windows Defender防火墙属性”, 点击进入, 可以自定义“受保护的连接”, 取消勾选以太网即可. 也就是允许其他主机通过以太网入站
+
+<span class="token number">3.2</span>, 虚拟机无法ping接开发板
+将网络适配器改成桥接, 再手动设置ip即可, 如果是USB网卡, 注意此时网卡是连在主机上, 不是虚拟机
+
+<span class="token number">3.3</span>, 当虚拟机弄成桥接后, Windows无法ping接虚拟机
+在控制面板--更改适配器属性--以太网, 双击进入以太网属性弹窗, 要将“VMware Bridge Protocol”勾选, 且“DNE LightWeight Filter”要取消勾选！
+
+-------------------------------------------------------------------------------------------------------------
+<span class="token number">4</span>, ubuntu22.04桌面没有回收站
+
+安装gnome-tweak-tool, 在“扩展”程序里面设置即可
+
+-------------------------------------------------------------------------------------------------------------
+<span class="token number">5</span>, 清理虚拟机空间
+
+假设虚拟机路径为E:<span class="token punctuation">\</span>VMware, 则在VMware<span class="token punctuation">\</span>bin命令行下, 执行: 
+vmware-vdiskmanager.exe <span class="token parameter variable">-k</span> E:<span class="token punctuation">\</span>VMware<span class="token punctuation">\</span>Ubuntu20.04<span class="token punctuation">\</span>Ubuntu20.04.vmdk
+
+-------------------------------------------------------------------------------------------------------------
+<span class="token number">6</span>, linux增加字体库方法 <span class="token punctuation">(</span>一般是WPS缺少字体<span class="token punctuation">)</span>
+
+<span class="token operator"><span class="token file-descriptor important">1</span>&gt;</span>, 拷贝字体库到/usr/share/fonts路径下, 或在fonts路径下新建文件夹xxx进行存放. 需使用sudo权限
+
+<span class="token operator"><span class="token file-descriptor important">2</span>&gt;</span>, 在/usr/share/fonts/xxx路径下依次输入命令, 以生成字体索引信息、更新字体缓存:
+    <span class="token function">sudo</span> mkfontscale
+    <span class="token function">sudo</span> mkfontdir
+    <span class="token function">sudo</span> fc-cache
+
+-------------------------------------------------------------------------------------------------------------
+<span class="token number">7</span>, 软件字体太小解决方案
+
+主要是电脑分辨率较高导致, 考虑缩放软件界面. 以网易云音乐为例, 打开/usr/share/applications/netease-cloud-music.desktop, 找到Exec<span class="token operator">=</span>这一行, 修改为:
+    <span class="token assign-left variable">Exec</span><span class="token operator">=</span>netease-cloud-music --force-device-scale-factor<span class="token operator">=</span><span class="token number">1.25</span> %U
+放大了1.25倍
+
+-------------------------------------------------------------------------------------------------------------
+<span class="token number">8</span>, QQ音乐闪退问题解决
+
+打开/usr/share/applications/qqmusic.desktop文件, 修改Exec一栏为: 
+<span class="token assign-left variable">Exec</span><span class="token operator">=</span>/opt/qqmusic/qqmusic --no-sandbox %U
+
+-------------------------------------------------------------------------------------------------------------
+<span class="token number">9</span>, 向日葵桌面快捷方式, 右键没有“允许运行”选项
+
+右键属性, 其他访问设为“只读”, 并勾选“允许执行文件”
+
+-------------------------------------------------------------------------------------------------------------
+<span class="token number">10</span>, 免安装软件如何生成桌面快捷方式? 
+
+<span class="token operator"><span class="token file-descriptor important">1</span>&gt;</span> 假设可执行程序名为program, 软件包为package<span class="token punctuation">;</span> 右键设置program的属性, 只读、允许执行文件<span class="token punctuation">;</span> 
+<span class="token operator"><span class="token file-descriptor important">2</span>&gt;</span> 拷贝软件包至/opt目录下<span class="token punctuation">(</span>不拷贝也可以, 此时目录dir为软件所在的路径, 如dir <span class="token operator">=</span> /opt/package/program, 或dir <span class="token operator">=</span> /home/ubuntu/Application/package/program<span class="token punctuation">)</span><span class="token punctuation">;</span> 
+<span class="token operator"><span class="token file-descriptor important">3</span>&gt;</span> 编写桌面文本.desktop, 其中: Exec <span class="token operator">=</span> /opt/package/program 或者 Exec <span class="token operator">=</span> /home/ubuntu/Application/package/program
+<span class="token punctuation">(</span>注意: 不能写成Exec <span class="token operator">=</span> ~/Application/package/program, 该写法无法被识别<span class="token punctuation">)</span>
+<span class="token operator"><span class="token file-descriptor important">4</span>&gt;</span>复制desktop文件到/usr/share/applications目录下即可
+
+-------------------------------------------------------------------------------------------------------------
+<span class="token number">11</span>, 官网下载并安装搜狗输入法, 若报错提示未安装fcitx
+
+可尝试安装:  <span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> fcitx<span class="token punctuation">;</span>
+若安装fcitx时提示未安装依赖, 可使用<span class="token string">"sudo apt --fix-broken install"</span><span class="token builtin class-name">.</span> 然后重新安装搜狗输入法即可. 
+若发现搜狗输入法无法切换成中文, 安装以下依赖库可解决: <span class="token function">sudo</span> <span class="token function">apt</span> <span class="token function">install</span> libqt5qml5 libqt5quick5 libqt5quickwidgets5 qml-module-qtquick2 libgsettings-qt1
+
+-------------------------------------------------------------------------------------------------------------
+<span class="token number">12</span>, handbrake-gtk找不到软件包
+
+使用软件商店下载即可
+
+-------------------------------------------------------------------------------------------------------------
+<span class="token number">13</span>, 网易云音乐在ubuntu22.04系统下会运行异常
+
+需修改脚本文件/opt/netease/netease-cloud-music/netease-cloud-music.bash, 参考:
+    <span class="token comment">#!/bin/sh</span>
+    <span class="token comment"># HERE="$(dirname "$(readlink -f "${0}")")"</span>
+    <span class="token assign-left variable">HERE</span><span class="token operator">=</span>/opt/netease/netease-cloud-music
+    <span class="token builtin class-name">export</span> <span class="token assign-left variable">LD_LIBRARY_PATH</span><span class="token operator">=</span><span class="token string">"<span class="token variable">${HERE}</span>"</span>/libs
+    <span class="token builtin class-name">export</span> <span class="token assign-left variable">QT_PLUGIN_PATH</span><span class="token operator">=</span><span class="token string">"<span class="token variable">${HERE}</span>"</span>/plugins 
+    <span class="token builtin class-name">export</span> <span class="token assign-left variable">QT_QPA_PLATFORM_PLUGIN_PATH</span><span class="token operator">=</span><span class="token string">"<span class="token variable">${HERE}</span>"</span>/plugins/platforms
+    <span class="token builtin class-name">cd</span> /lib/x86_64-linux-gnu/
+    <span class="token builtin class-name">exec</span> <span class="token string">"<span class="token variable">${HERE}</span>"</span>/netease-cloud-music <span class="token variable">$@</span>
+
+-------------------------------------------------------------------------------------------------------------
+<span class="token number">14</span>, Eclipse
+
+<span class="token number">1</span><span class="token punctuation">)</span> 编译出错: arm-linux-gnueabihf-gcc: error: rdimon.specs: No such <span class="token function">file</span> or directory
+    解决: 工程右键, <span class="token string">"Properties -&gt; C/C++ Build -&gt; Settings -&gt; GNU Arm Cross C Linker -&gt; Miscellaneous"</span>, 在底下<span class="token string">"Other linker flags"</span>中删除rdimon.specs和lrdimon即可
+<span class="token number">2</span><span class="token punctuation">)</span> 删除编辑器中间的竖线: windows -<span class="token operator">&gt;</span> preferences -<span class="token operator">&gt;</span> General -<span class="token operator">&gt;</span> Editors -<span class="token operator">&gt;</span> Text Editors, 取消勾选<span class="token string">"show print margin"</span>
+<span class="token number">3</span><span class="token punctuation">)</span> debug:
+    a<span class="token punctuation">)</span> 指定jlink启动脚本: 选择甲壳虫, Debug Configuration, debugger调试栏, 在Other option添加: 
+        <span class="token parameter variable">-JLinkScriptFile</span> /home/ubuntu/Application/SEGGER/jlink_init.jlinkscript
+    b<span class="token punctuation">)</span> Jlink程序应选择JLinkGDBServerCLExe
+
+-------------------------------------------------------------------------------------------------------------
+<span class="token number">15</span>, 因意外导致磁盘挂载错误<span class="token punctuation">(</span>常见于/home<span class="token punctuation">)</span>, 导致系统启动时进入<span class="token string">"You are in emergency mode"</span>
+
+<span class="token number">1</span><span class="token punctuation">)</span> 启动后, 根据提示在shell输入journatrl -xb, 在弹出的消息中不断下拉, 找到错误描述<span class="token punctuation">(</span>红色或橙色字体<span class="token punctuation">)</span>, 错误信息会显示uuid
+<span class="token number">2</span><span class="token punctuation">)</span> 打开/etc/fstab文件, 根据uuid找到对应行, 假设uuid对应/home, 其挂载于/dev/sda3, 则退出文件后在shell输入: 
+    unmount /dev/sda3
+    <span class="token function">fsck</span> <span class="token parameter variable">-y</span> /dev/sda3
+之后reboot重启即可
+
+-------------------------------------------------------------------------------------------------------------
+<span class="token number">16</span>, Vivado无法生成比特流: IP模块过期问题, 需要获得可用的license证书
+
+登陆网站进行下载<span class="token punctuation">(</span>免费不要钱<span class="token punctuation">)</span>: http://www.xilinx.com/getlicense
+导入证书后, 还需手动Reset Output Product, 然后Generate Output Product ----<span class="token operator">&gt;</span> 即复位后重新生成顶层文件<span class="token punctuation">(</span>但不需要点击Create HDL Warpper<span class="token punctuation">)</span>
+备注:
+使用Block Design设计FPGA时, 会有一个bd文件, 而vivado在编译的时候编译的是.v文件, 因此还需将bd文件转换成可综合的verilog文件
+Generate Output Product: 用于生成bd下一层的顶层<span class="token punctuation">(</span>里面包含了你调用的所有核<span class="token punctuation">)</span>
+Create HDL Warpper:      用于生成bd上一层的顶层<span class="token punctuation">(</span>让这个bd可综合<span class="token punctuation">)</span>
+</code></pre>
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>

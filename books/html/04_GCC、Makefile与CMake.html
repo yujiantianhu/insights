@@ -1,0 +1,1669 @@
+<!DOCTYPE html><html><head>
+      <title>04_GCC、Makefile与CMake</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:////home/heavenfox/.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.8.22/crossnote/dependencies/katex/katex.min.css">
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script>
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<h1 align="center">第4章 GCC、Makefile与CMake</h1>
+<p align="center">作者：杨雨俊（Night-Rain.Yang）</p>
+<hr>
+<p><strong><a href="00_%E7%9B%AE%E5%BD%95.html"># 点击此处回到上层目录</a></strong></p>
+<hr>
+<p><strong>目录</strong></p>
+<ul>
+<li><a href="#1-gcc">1. GCC</a>
+<ul>
+<li><a href="#11-%E4%BA%A4%E5%8F%89%E7%BC%96%E8%AF%91%E5%99%A8">1.1. 交叉编译器</a></li>
+<li><a href="#12-%E9%9D%99%E6%80%81%E5%BA%93%E4%B8%8E%E5%8A%A8%E6%80%81%E5%BA%93">1.2. 静态库与动态库</a></li>
+<li><a href="#13-gdb">1.3. gdb</a></li>
+<li><a href="#14-%E5%86%85%E5%BB%BA%E5%87%BD%E6%95%B0">1.4. 内建函数</a></li>
+</ul>
+</li>
+<li><a href="#2-makefile">2. Makefile</a>
+<ul>
+<li><a href="#21-%E7%9B%AE%E6%A0%87%E4%B8%8E%E8%A7%84%E5%88%99">2.1. 目标与规则</a></li>
+<li><a href="#22-%E5%8F%98%E9%87%8F">2.2. 变量</a></li>
+<li><a href="#23-%E9%80%9A%E9%85%8D%E7%AC%A6">2.3. 通配符</a></li>
+<li><a href="#24-%E6%9D%A1%E4%BB%B6%E5%88%A4%E6%96%AD%E4%B8%8E%E5%AE%8F%E5%AE%9A%E4%B9%89">2.4. 条件判断与宏定义</a></li>
+<li><a href="#25-%E5%87%BD%E6%95%B0">2.5. 函数</a></li>
+<li><a href="#26-%E5%A4%9A%E7%BA%A7makefile">2.6. 多级Makefile</a></li>
+</ul>
+</li>
+<li><a href="#3-cmake">3. CMake</a>
+<ul>
+<li><a href="#31-%E5%86%85%E7%BD%AE%E5%8F%98%E9%87%8F">3.1. 内置变量</a></li>
+<li><a href="#32-%E5%87%BD%E6%95%B0">3.2. 函数</a></li>
+<li><a href="#33-%E4%BC%AA%E7%9B%AE%E6%A0%87">3.3. 伪目标</a></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h4 id="1-gcc">1. GCC </h4>
+<p>GCC（GNU Compiler Collection），编译工具集合，包含“编译”所有步骤：预处理、编译、汇编和链接。</p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>预处理</td>
+<td>去除注释, 展开预编译指令(宏, 条件编译, #include等)</td>
+</tr>
+<tr>
+<td>编译</td>
+<td>将C语言转换为汇编语言（.S）</td>
+</tr>
+<tr>
+<td>汇编</td>
+<td>将汇编语言转换为机器码（.o）</td>
+</tr>
+<tr>
+<td>链接</td>
+<td>将所有的.o文件（二进制文件）进行链接（根据链接脚本合并段表和重定位），生成可执行文件（.elf）；该文件内包含调试信息（如debug），也可以再手动转为.bin文件，去除调试信息</td>
+</tr>
+</tbody>
+</table>
+<p>以main.c的编译为例：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>gcc main.c <span class="token parameter variable">-E</span> main.i        <span class="token comment"># 预处理</span>
+gcc main.i <span class="token parameter variable">-S</span> main.S        <span class="token comment"># 编译</span>
+gcc main.S <span class="token parameter variable">-c</span> main.o        <span class="token comment"># 汇编</span>
+gcc main.o <span class="token parameter variable">-o</span> main.elf      <span class="token comment"># 链接</span>
+</code></pre><p>常用的开发套件，如eclipse、Code Composer Studio等，核心都是调用gcc进行编译，只是给它套了个好看、易操作的UI罢了。<br>
+不过，gcc只是编译器的其中一个，单纯用来将.c文件生成为.elf文件的；如果是C++，或者不想生成.elf，就需要从gcc家族的各个兄弟姐妹中选择合适的编译器了。它们分别是：</p>
+<table>
+<thead>
+<tr>
+<th>编译器</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>gcc</td>
+<td>C语言编译器，将.c文件生成为可执行文件.elf</td>
+</tr>
+<tr>
+<td>g++</td>
+<td>C++编译器，对标gcc</td>
+</tr>
+<tr>
+<td>ar</td>
+<td>将.c文件生成为静态库/动态库，而不是.elf</td>
+</tr>
+<tr>
+<td>objcopy</td>
+<td>将可执行文件转化为.bin</td>
+</tr>
+<tr>
+<td>objdump</td>
+<td>将可执行文件反汇编为汇编文件</td>
+</tr>
+<tr>
+<td>readelf</td>
+<td>读取.elf文件</td>
+</tr>
+<tr>
+<td>ld</td>
+<td>链接器，配合链接脚本完成段表合并和重定位，生成.elf可执行文件</td>
+</tr>
+<tr>
+<td>gdb</td>
+<td>调试器，用于.elf文件的debug</td>
+</tr>
+</tbody>
+</table>
+<h5 id="11-交叉编译器">1.1. 交叉编译器 </h5>
+<p>如果说ar、ld这些是gcc家族的兄弟姐妹，那交叉编译器就是与gcc同宗的隔壁家族。gcc编译得到的.elf文件，只能在当前机器上运行，不可以跨架构执行，比如在x86架构处理器（AMD/Intel）上使用gcc编译得到main.elf，就不能放到arm架构的处理器上执行。<br>
+于是好邻居交叉编译器就盘下了这一块生意，它允许程序在x86上编译，然后在arm上运行；至于ar、ld等功能，交叉编译器也一应俱全，与gcc别无二致。<br>
+交叉编译器家族中有好几个分支，需要视具体情况择一使用。</p>
+<table>
+<thead>
+<tr>
+<th>交叉编译</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>arm-none-eabi-</td>
+<td>适用于裸核运行, 如arm-none-eabi-gcc</td>
+</tr>
+<tr>
+<td>arm-linux-gnueabihf-</td>
+<td>适用于32位处理器, 如arm-linux-gnueabihf-gcc</td>
+</tr>
+<tr>
+<td>aarch64-none-linux-gnu</td>
+<td>适用于64位处理器, 如aarch64-none-linux-gnu-gcc</td>
+</tr>
+</tbody>
+</table>
+<p>比如gcc的各个兄弟姐妹，可以用交叉编译器举几个用例：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token comment"># ----------------------------------------------------------------------</span>
+<span class="token comment"># 编译器: </span>
+    arm-none-eabi-gcc main.c <span class="token parameter variable">-o</span> main
+
+<span class="token comment"># ----------------------------------------------------------------------</span>
+<span class="token comment"># 链接器: </span>
+    <span class="token comment"># 指定链接脚本Aboot.lds</span>
+    arm-none-eabi-ld <span class="token parameter variable">-TAboot.lds</span> main.o <span class="token parameter variable">-o</span> main     
+
+    <span class="token comment"># 指定.text段的地址0x80000000, 该值会覆盖链接脚本中所定义的地址    </span>
+    arm-none-eabi-ld <span class="token parameter variable">-Ttext</span> 0x80000000 main.o <span class="token parameter variable">-o</span> main
+
+<span class="token comment"># ----------------------------------------------------------------------</span>
+<span class="token comment"># 反汇编: </span>
+    <span class="token comment"># 查看汇编文件内容</span>
+    arm-none-eabi-objdump <span class="token parameter variable">-S</span> main.o            
+
+    <span class="token comment"># 生成汇编文件.dis; -D: 显示所有汇编信息; -m: 指定处理器架构(arm)         </span>
+    arm-none-eabi-objdump <span class="token parameter variable">-D</span> <span class="token parameter variable">-m</span> arm main.elf <span class="token operator">&gt;</span> main.dis
+
+<span class="token comment"># ----------------------------------------------------------------------</span>
+<span class="token comment"># 转换bin文件(elf文件去除调试信息):</span>
+    <span class="token comment"># 可执行文件main(elf)转换为main.bin; -O: 指定输出类型(binary二进制)</span>
+    arm-none-eabi-objcopy <span class="token parameter variable">-O</span> binary main main.bin
+
+<span class="token comment"># ----------------------------------------------------------------------</span>
+<span class="token comment"># 编译时给源代码传递宏定义: -D</span>
+    <span class="token comment"># 编译源程序时顺便传递宏"KERNEL"给代码; 需注意-DKERNEL中间没有空格</span>
+    arm-none-eabi-gcc <span class="token parameter variable">-o</span> main main.c <span class="token parameter variable">-DKERNEL</span>
+
+<span class="token comment"># ----------------------------------------------------------------------</span>
+<span class="token comment"># 查看(.rel)段的信息:</span>
+    <span class="token comment"># 查看u-boot文件的.rel段, 并输送至管道less. -r表示查看.rel</span>
+    arm-none-eabi-readelf <span class="token parameter variable">-r</span> u-boot <span class="token operator">|</span> <span class="token function">less</span>
+
+<span class="token comment"># ----------------------------------------------------------------------</span>
+<span class="token comment"># 查看可执行文件main是否含有debug信息:</span>
+    <span class="token comment"># 查看可执行文件main是否含有debug信息, 如无调试信息, 不可被gdb调试</span>
+    arm-none-eabi-readelf <span class="token parameter variable">-S</span> main <span class="token operator">|</span> <span class="token function">grep</span> debug 
+</code></pre><h5 id="12-静态库与动态库">1.2. 静态库与动态库 </h5>
+<p>（敬请期待）</p>
+<h5 id="13-gdb">1.3. gdb </h5>
+<p>（敬请期待）</p>
+<h5 id="14-内建函数">1.4. 内建函数 </h5>
+<p>（敬请期待）</p>
+<hr>
+<h4 id="2-makefile">2. Makefile </h4>
+<p>假设现在有12个文件，这样子排布：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>.
+├── dir1
+│&nbsp;&nbsp; ├── 1.c
+│&nbsp;&nbsp; ├── 2.c
+│&nbsp;&nbsp; ├── 3.c
+│&nbsp;&nbsp; ├── 4.c
+│&nbsp;&nbsp; └── 5.c
+├── dir2
+│&nbsp;&nbsp; ├── a.c
+│&nbsp;&nbsp; ├── b.c
+│&nbsp;&nbsp; └── dir3
+│&nbsp;&nbsp;     ├── 1.h
+│&nbsp;&nbsp;     ├── 2.h
+│&nbsp;&nbsp;     ├── 3.h
+│&nbsp;&nbsp;     └── 4.c
+└── main.c
+</code></pre><p>现在要将它们合并生成最终的可执行文件main.elf，可以这么做：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>arm-none-eabi-gcc dir1/1.c dir1/2.c dir1/3.c dir1/4.c dir1/5.c dir2/a.c dir2/b.c dir2/dir3/4.c main.c <span class="token parameter variable">-I</span> dri2/dir3 <span class="token parameter variable">-o</span> main.elf
+</code></pre><p>这是一串相对较长的编译命令；当我们把文件夹扩展，变成这样：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>.
+├── dir1
+│&nbsp;&nbsp; ├── 1.c
+│&nbsp;&nbsp; ├── 2.c
+│&nbsp;&nbsp; ├── 3.c
+│&nbsp;&nbsp; ├── 4.c
+│&nbsp;&nbsp; └── 5.c
+├── dir2
+│&nbsp;&nbsp; ├── a.c
+│&nbsp;&nbsp; ├── b.c
+│&nbsp;&nbsp; └── dir3
+│&nbsp;&nbsp;     ├── 1.h
+│&nbsp;&nbsp;     ├── 2.h
+│&nbsp;&nbsp;     ├── 3.h
+│&nbsp;&nbsp;     └── 4.c
+├── dir4
+│&nbsp;&nbsp; ├── 1.c
+│&nbsp;&nbsp; ├── 2.c
+│&nbsp;&nbsp; ├── 3.c
+│&nbsp;&nbsp; ├── 4.c
+│&nbsp;&nbsp; └── 5.c
+├── dir5
+│&nbsp;&nbsp; ├── 1.c
+│&nbsp;&nbsp; ├── 2.c
+│&nbsp;&nbsp; ├── 3.c
+│&nbsp;&nbsp; ├── 4.c
+│&nbsp;&nbsp; └── 5.c
+└── main.c
+</code></pre><p>可以想象最后的编译命令该有多长。<br>
+直接使用gcc，不但灵活性不高，且随着文件越多，遗漏和出错的几率也越大。最好是不管有多少个文件，都能用一条简单的指令搞定。比如写个脚本：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token shebang important">#!/bin/sh</span>
+
+<span class="token comment"># author: Yang Yujun</span>
+<span class="token comment"># created on: 2024.10.06</span>
+
+<span class="token assign-left variable">target</span><span class="token operator">=</span>main
+<span class="token assign-left variable">cc</span><span class="token operator">=</span>gcc
+
+<span class="token comment"># 搜索路径</span>
+<span class="token assign-left variable">dir</span><span class="token operator">=</span><span class="token punctuation">(</span>. dir1 dir2 dir2/dir3<span class="token punctuation">)</span>
+<span class="token assign-left variable">src</span><span class="token operator">=</span>
+<span class="token assign-left variable">heads</span><span class="token operator">=</span>
+
+<span class="token keyword keyword-for">for</span> <span class="token for-or-select variable">i</span> <span class="token keyword keyword-in">in</span> <span class="token variable">${dir<span class="token punctuation">[</span>*<span class="token punctuation">]</span>}</span><span class="token punctuation">;</span> <span class="token keyword keyword-do">do</span>
+<span class="token comment"># 取出当前路径下的所有.c</span>
+<span class="token comment"># 务必带括号, 保证src被当成数组处理 (即: 各元素间保留空格)</span>
+    <span class="token assign-left variable">src</span><span class="token operator">+=</span><span class="token punctuation">(</span><span class="token variable"><span class="token variable">`</span><span class="token function">find</span> $i <span class="token parameter variable">-maxdepth</span> <span class="token number">1</span> <span class="token parameter variable">-type</span> f <span class="token operator">|</span> <span class="token function">grep</span> <span class="token parameter variable">-E</span> <span class="token string">"\.c$"</span><span class="token variable">`</span></span><span class="token punctuation">)</span>
+
+<span class="token comment"># 如果当前路径下有.h文件, 则保存当前目录</span>
+<span class="token comment"># 各头文件路径需要加上-I前缀, 以表示指定路径</span>
+    <span class="token assign-left variable">inc</span><span class="token operator">=</span><span class="token punctuation">(</span><span class="token variable"><span class="token variable">`</span><span class="token function">find</span> $i <span class="token parameter variable">-maxdepth</span> <span class="token number">1</span> <span class="token parameter variable">-type</span> f <span class="token operator">|</span> <span class="token function">grep</span> <span class="token parameter variable">-E</span> <span class="token string">"\.h$"</span><span class="token variable">`</span></span><span class="token punctuation">)</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">[</span> <span class="token operator">!</span> <span class="token parameter variable">-z</span> <span class="token variable">$inc</span> <span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword keyword-then">then</span>
+        <span class="token assign-left variable">heads</span><span class="token operator">+=</span><span class="token punctuation">(</span>-I <span class="token variable">$i</span><span class="token punctuation">)</span>
+    <span class="token keyword keyword-fi">fi</span>
+<span class="token keyword keyword-done">done</span>
+<span class="token builtin class-name">unset</span> inc
+
+<span class="token builtin class-name">echo</span> <span class="token variable">${src<span class="token punctuation">[</span>*<span class="token punctuation">]</span>}</span>
+<span class="token builtin class-name">echo</span> <span class="token variable">${heads<span class="token punctuation">[</span>*<span class="token punctuation">]</span>}</span>
+
+<span class="token keyword keyword-if">if</span> <span class="token punctuation">[</span> <span class="token parameter variable">-a</span> <span class="token variable">$target</span> <span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword keyword-then">then</span>
+    <span class="token function">rm</span> <span class="token parameter variable">-f</span> <span class="token variable">$target</span>
+<span class="token keyword keyword-fi">fi</span>
+
+<span class="token comment"># 调用gcc, 开始编译</span>
+<span class="token variable">$cc</span> <span class="token variable">${src<span class="token punctuation">[</span>*<span class="token punctuation">]</span>}</span> <span class="token variable">${heads<span class="token punctuation">[</span>*<span class="token punctuation">]</span>}</span> <span class="token parameter variable">-o</span> <span class="token variable">$target</span>
+
+<span class="token builtin class-name">unset</span> i
+<span class="token builtin class-name">unset</span> src
+<span class="token builtin class-name">unset</span> heads
+<span class="token builtin class-name">unset</span> <span class="token function">dir</span>
+<span class="token builtin class-name">unset</span> cc
+<span class="token builtin class-name">unset</span> target
+</code></pre><p>终端输入“./cc.sh”即可编译完成；不管dir1和dir2下有几百还是上千个.c，脚本都能适用。如果再新建一个dir4，只需修改变量dir，增加新路径即可。<br>
+<a href="http://xn--cc-d29co65aolg.xn--shMakefile-xj8tf80a.sh">如果把cc.sh改成Makefile.sh</a>，本章节将到此结束……<br>
+事实上，Makefile是一个有着特定语法的编译脚本，它和shell类似，但语法不同。</p>
+<h5 id="21-目标与规则">2.1. 目标与规则 </h5>
+<p>先来看目标的写法：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token target symbol"><span class="token variable">$</span>(target)</span> <span class="token punctuation">:</span> 依赖文件的集合
+    &lt;规则&gt;
+</code></pre><p>目标target是规则（命令）执行后想要的结果，希望通过某一条规则得到target；“依赖文件集合”是规则执行所需的中间文件。比如我们用gcc来生成main.o：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>gcc main.c <span class="token parameter variable">-c</span> <span class="token parameter variable">-o</span> main.o
+</code></pre><p>如果说这里的gcc编译语句是一条规则，那main.o就是我们使用gcc最终想要得到的文件，是一个目标；main.c则是生成main.o所需的依赖文件。Makefile可以这样表示：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token target symbol">main.o</span> <span class="token punctuation">:</span> main.c
+    gcc main.c -c -o main.o
+</code></pre><p>Makefile编译时会检查依赖文件和目标文件的日期，若依赖文件的日期比目标文件新，表示需更新：编译时会生成新的目标文件，否则跳过。<br>
+不过，命令“gcc main.c -c -o main.o”已经体现了目标和依赖文件，再套用格式的话就会显得重复多余。假设需要3个依赖文件：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token target symbol">main.o</span> <span class="token punctuation">:</span> main.c 1.c 2.c
+    gcc main.c 1.c 2.c -c main.o
+</code></pre><p>其实，一般用“：”结尾的表达式也是一个目标，比如：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token target symbol">all</span><span class="token punctuation">:</span>
+    gcc main.c -c -o main.o
+</code></pre><p>这样便省去了重复写依赖文件的麻烦。但光看all这个名字，和底下gcc命令的内容并没有太大关系，类似的还有：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token target symbol">clean</span><span class="token punctuation">:</span>
+    rm -rf main.o
+</code></pre><p>故，all和clean充当了一个类似函数的作用，调用all的时候执行gcc，调用clean的时候执行rm。终端可以直接调用它们：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">make</span> all    <span class="token comment"># 执行目标all ---&gt; gcc main.c -c -o main,o</span>
+<span class="token function">make</span> clean  <span class="token comment"># 执行目标clean ---&gt; rm -rf main.o</span>
+</code></pre><p>像这种写法的目标被称为伪目标，需要手动调用才能执行。伪目标建议使用“.PHONY”进行声明，以告诉Makefile不需要依赖文件。完整的Makefile为：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code>.PHONY  all clean
+
+<span class="token target symbol">all</span><span class="token punctuation">:</span>
+    gcc main.c -c -o main.o
+
+<span class="token target symbol">clean</span><span class="token punctuation">:</span>
+    rm -rf main.o
+</code></pre><p>all是Makefile中的第一个目标，此时终端调用“make all”与调用“make”等价。除第一个目标外，其他目标都不能主动被Makefile调用，除非手动（比如clean）或者被目标all调用。</p>
+<h5 id="22-变量">2.2. 变量 </h5>
+<p>在Makefile中定义变量有4种形式，以变量ARCH为例，打算为其赋值为arm：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>形式1: ARCH ?= arm
+判断ARCH是否有值(是否初次定义), 如无值, 则ARCH定义为arm; 否则跳过此赋值语句
+
+形式2: ARCH := arm
+强制赋值, 不管ARCH有没有值, 直接令它为arm; 这个含义和数学的"="一样
+
+形式3: ARCH  = arm
+假设arm也是一个变量, 它可能是这样写的:
+    arm  := 1
+    ARCH = arm
+    arm  := 2
+    那么ARCH的最终结果为2, 而不是1; 即, ARCH就是arm的一个"影子", arm到哪它就到哪
+
+形式4: ARCH += arm
+新增赋值, 可能ARCH原来已经有值, 如ARCH := x86; 经过"+="后就变成了"x86 arm"; 如果ARCH之前无值, 则"+="类似于":="
+</code></pre><p>和shell一样，有一类变量是固有变量，即Makefile自带，并且有特殊意义的变量名。</p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$@</td>
+<td>目标文件</td>
+</tr>
+<tr>
+<td>$&lt;</td>
+<td>第一个依赖文件</td>
+</tr>
+<tr>
+<td>$^</td>
+<td>所有的依赖文件</td>
+</tr>
+<tr>
+<td>$?</td>
+<td>比目标文件新的依赖文件</td>
+</tr>
+<tr>
+<td>VPATH</td>
+<td>指定源文件的搜索目录</td>
+</tr>
+</tbody>
+</table>
+<p>比如：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token comment"># 依赖文件$&lt;: %.c; </span>
+<span class="token comment"># 目标文件$@: %.o; </span>
+<span class="token comment"># target: 目标名称</span>
+<span class="token target symbol"><span class="token variable">$</span>(target)</span> <span class="token punctuation">:</span> %.o <span class="token punctuation">:</span> %.c
+    arm-linux-gnueabihf-gcc -c -o <span class="token variable">$@</span> <span class="token variable">$&lt;</span>
+</code></pre><p>意思是每次取出一个依赖文件（.c），执行gcc编译后生成对应的目标文件（.o）。</p>
+<h5 id="23-通配符">2.3. 通配符 </h5>
+<p>通配符类似于shell里面的函数，常用的有：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>wildcard    <span class="token comment"># 提取符合格式的所有文件. 用法: $(wildcard &lt;格式&gt;); 如: $(wildcard *.c)</span>
+foreach     <span class="token comment"># 从集合中逐一取出各个元素, 暂存到临时变量; 然后执行操作 (操作可以是另一个通配符). 用法: $(foreach &lt;临时变量&gt;, &lt;集合&gt;, &lt;操作&gt;); 如: $(foreach var, $(dirs), $(widcard $(var)/*.c))</span>
+patsubst    <span class="token comment"># 格式替换. 用法: $(patsubst &lt;源格式&gt;, &lt;目标格式&gt;, &lt;文件&gt;); 如: $(patsubst %, -I %, $(incs)); %表示任意格式, 给incs集合的每个元素前都加上-I</span>
+notdir      <span class="token comment"># 去除文件的路径, 仅保留文件名. 用法: $(notdir &lt;文件&gt;); 如: $(notdir /home/123.c)</span>
+addsuffix   <span class="token comment"># 给文件加上后缀. 用法: $(addsuffix &lt;后缀&gt;, &lt;文件&gt;); 如: $(addsuffix .d, $(file))</span>
+addprefix   <span class="token comment"># 给文件加上前缀. 用法: $(addprefix &lt;前缀&gt;, &lt;文件&gt;); 如: $(addprefix ./, $(file))</span>
+</code></pre><p>可以通过一个简单示例了解它们的用法。还是之前的目录结构：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>.
+├── dir1
+│&nbsp;&nbsp; ├── 1.c
+│&nbsp;&nbsp; ├── 2.c
+│&nbsp;&nbsp; ├── 3.c
+│&nbsp;&nbsp; ├── 4.c
+│&nbsp;&nbsp; └── 5.c
+├── dir2
+│&nbsp;&nbsp; ├── a.c
+│&nbsp;&nbsp; ├── b.c
+│&nbsp;&nbsp; └── dir3
+│&nbsp;&nbsp;     ├── 1.h
+│&nbsp;&nbsp;     ├── 2.h
+│&nbsp;&nbsp;     ├── 3.h
+│&nbsp;&nbsp;     └── 4.c
+└── main.c
+</code></pre><p>在该目录下（main.c所在的路径）新建一个“Makefile”文件：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token comment"># author:     Yang Yujun</span>
+<span class="token comment"># Created on: 2024.10.07</span>
+
+<span class="token comment"># 1. Makefile变量定义</span>
+<span class="token comment"># 每行开头缩进必须使用Tab制表符, 不可以使用空格代替!!!</span>
+
+<span class="token comment"># 1.1 定义目标文件名字</span>
+Target      <span class="token operator">:=</span> main
+CC          <span class="token operator">:=</span> gcc
+
+<span class="token comment"># 1.2 将所有源文件所在目录都赋值给Src_Dirs; </span>
+<span class="token comment"># "."表示当前目录, 即文件夹的根目录(main.c所在位置); </span>
+<span class="token comment"># (如果要换行, 行末需要加反斜杠, 类似C语言的#define)</span>
+Src_Dirs    <span class="token operator">:=</span> . dir1 dir2 \
+               dir2/dir3
+
+<span class="token comment"># 1.3 在本例子中, 头文件路径和源文件路径一样; 若不一样, 需仿照Src_Dirs的写法</span>
+Inc_Dirs    <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span>Src_Dirs<span class="token punctuation">)</span>
+
+<span class="token comment"># 1.4 将所有源文件取出</span>
+<span class="token comment"># foreach:  循环提取, 将$(Src_Dirs)中的每一个文件夹名字提取出来, 赋给$(dir); </span>
+<span class="token comment">#           比如$(dir) = folder1</span>
+<span class="token comment"># wildcard: 提取, 将所有满足某种格式的文件全部提取出来; </span>
+<span class="token comment">#           这里提取的是$(dir)文件夹下的所有源文件</span>
+Srcs        <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">foreach</span> dir, <span class="token variable">$</span><span class="token punctuation">(</span>Src_Dirs<span class="token punctuation">)</span>, <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">wildcard</span> <span class="token variable">$</span><span class="token punctuation">(</span>dir<span class="token punctuation">)</span>/*.c<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 1.5 接下来处理头文件, 编译时若要指定头文件, 要带"-I"前缀</span>
+<span class="token comment"># patsubst: 格式替换, 将符合"%"格式的文件替换为"-I %"; </span>
+<span class="token comment">#           其实"%"即代表任何格式, 故此处可为所有头文件加上"-I"</span>
+Incs        <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %, -I %, <span class="token variable">$</span><span class="token punctuation">(</span>Inc_Dirs<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 1.6 源文件生成目标文件, 还需要先编译成.o文件; </span>
+<span class="token comment"># 这里定义一下.o文件的名字, 其实就是源文件将.c改成.o</span>
+<span class="token comment"># 后缀名更改, 可以使用".c=.o", 即后缀名换成.o, 文件名不变</span>
+Objs        <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %, %, <span class="token variable">$</span><span class="token punctuation">(</span>Srcs<span class="token punctuation">:</span>.c<span class="token operator">=</span>.o<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 1.7 VPATH用来指定源文件的搜索目录, 文件夹较多时需要使用到此功能</span>
+VPATH       <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span>Src_Dirs<span class="token punctuation">)</span>
+
+<span class="token comment"># ==============================================================================</span>
+<span class="token comment"># 2. 以下为Makefile的主体部分</span>
+
+<span class="token comment"># 2.1 声明一下伪目标, 避免重名引起误会</span>
+<span class="token builtin-target builtin">.PHONY</span><span class="token punctuation">:</span> clean debug
+
+<span class="token comment"># 2.2 伪目标: 依赖文件为$(Objs); 将寻找$(Objs)的位置</span>
+<span class="token target symbol"><span class="token variable">$</span>(Target)</span><span class="token punctuation">:</span> <span class="token variable">$</span><span class="token punctuation">(</span>Objs<span class="token punctuation">)</span>
+    <span class="token variable">$</span><span class="token punctuation">(</span>CC<span class="token punctuation">)</span> -o <span class="token variable">$</span><span class="token punctuation">(</span>Target<span class="token punctuation">)</span> <span class="token variable">$^</span>
+    
+<span class="token comment"># 2.2 目标: $(Objs); 真正目标是生成各个.c对应的.o文件, 依赖文件是所有的.c文件</span>
+<span class="token comment"># "$(Objs)"可写可不写, 对于Target来说, 依赖文件都是$(Objs), 即.o的集合</span>
+<span class="token target symbol"><span class="token variable">$</span>(Objs)</span><span class="token punctuation">:</span> %.o <span class="token punctuation">:</span> %.c
+    <span class="token variable">$</span><span class="token punctuation">(</span>CC<span class="token punctuation">)</span> <span class="token variable">$</span><span class="token punctuation">(</span>Incs<span class="token punctuation">)</span> -c -o <span class="token variable">$@</span> <span class="token variable">$&lt;</span>
+    
+<span class="token comment"># 2.3 伪目标clean, 不在上述的目标范围内, 不会主动运行; 可使用命令"make clean"来执行它</span>
+<span class="token comment"># for为shell的功能, Makefile需要"$$"来引用临时变量var</span>
+<span class="token target symbol">clean</span><span class="token punctuation">:</span>
+    for var in <span class="token variable">$</span><span class="token punctuation">(</span>Src_Dirs<span class="token punctuation">)</span><span class="token punctuation">;</span> do rm -rf <span class="token variable">$$var/*.o;</span> done
+    rm -rf <span class="token variable">$</span><span class="token punctuation">(</span>Target<span class="token punctuation">)</span>
+
+<span class="token comment"># 2.4 伪目标debug, 调试使用</span>
+<span class="token target symbol">debug</span><span class="token punctuation">:</span>
+    <span class="token operator">@</span>echo <span class="token string">"Objs =======&gt; "</span> <span class="token variable">$</span><span class="token punctuation">(</span>Objs<span class="token punctuation">)</span>
+</code></pre><p>可以对比之前写的shell编译脚本“<a href="http://cc.sh">cc.sh</a>”，原理大同小异。</p>
+<h5 id="24-条件判断与宏定义">2.4. 条件判断与宏定义 </h5>
+<p>类似于C语言的条件编译；<br>
+判断相等：ifeq；<br>
+不相等：ifneq。<br>
+假设先定义一个变量ARCH（ARCH := arm）：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token comment"># ARCH和空值做比较, 可用来判断ARCH是否已定义过; 若等于空值(未定义), 则判断成功</span>
+<span class="token comment"># 或者写成: ifndef $(ARCH)</span>
+ifeq  <span class="token punctuation">(</span><span class="token variable"><span class="token variable">$(</span>ARCH<span class="token variable">)</span></span>,<span class="token punctuation">)</span>
+
+<span class="token comment"># 判断ARCH是否等于arm; 这里肯定是判断成功了</span>
+ifeq  <span class="token punctuation">(</span><span class="token variable"><span class="token variable">$(</span>ARCH<span class="token variable">)</span></span>, arm<span class="token punctuation">)</span>
+
+<span class="token comment"># 和ifeq ($(ARCH),)同理; 若不等于空值(已定义), 则判断成功</span>
+ifneq <span class="token punctuation">(</span><span class="token variable"><span class="token variable">$(</span>ARCH<span class="token variable">)</span></span>,<span class="token punctuation">)</span>
+
+<span class="token comment"># 判断ARCH是否不等于arm; 我们这里已经定义了ARCH等于arm, 所以此判断不为真</span>
+ifneq <span class="token punctuation">(</span><span class="token variable"><span class="token variable">$(</span>ARCH<span class="token variable">)</span></span>, arm<span class="token punctuation">)</span>
+</code></pre><p>格式和条件编译类似，需使用格式：ifeq ... else ... endif。<br>
+除了ifeq之外，Makefile也支持ifdef/ifndef，效果同ifeq判断变量是否为空。<br>
+Makefile可以接受外部传入的宏定义，比如之前的Makefile，编译器可以增加可选功能：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token keyword keyword-ifdef">ifdef</span> CONFIG_ARCH
+<span class="token keyword keyword-ifeq">ifeq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_ARCH<span class="token punctuation">)</span>, arm<span class="token punctuation">)</span>
+CC          <span class="token operator">:=</span> arm-linux-gnueabihf-gcc
+<span class="token keyword keyword-else">else</span>
+CC          <span class="token operator">:=</span> gcc
+<span class="token keyword keyword-endif">endif</span>
+<span class="token keyword keyword-else">else</span>
+CC          <span class="token operator">:=</span> gcc
+<span class="token keyword keyword-endif">endif</span>
+</code></pre><p>编译时在终端输入：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">make</span> <span class="token assign-left variable">CONFIG_ARCH</span><span class="token operator">=</span>arm
+</code></pre><p>最终将使用编译器arm-linux-gnueabihf-gcc，而不是gcc。<br>
+Makefile也可以给编译的依赖文件、目标文件传入宏定义，使用“-D”前缀即可。比如有一个文件template.c：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* template.c */</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;stdio.h&gt;</span></span>
+
+<span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> argc<span class="token punctuation">,</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token operator">*</span>argv<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">ifdef</span> <span class="token expression">CONFIG_PRINT</span></span>
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"welcome to test!\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span>
+
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p>显然当前文件并没有定义宏CONFIG_PRINT，无法打印；然后我们给它写一个简单Makefile：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token keyword keyword-ifdef">ifdef</span> CONFIG_ARCH
+<span class="token keyword keyword-ifeq">ifeq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_ARCH<span class="token punctuation">)</span>, arm<span class="token punctuation">)</span>
+CC          <span class="token operator">:=</span> arm-linux-gnueabihf-gcc
+<span class="token keyword keyword-else">else</span>
+CC          <span class="token operator">:=</span> gcc
+<span class="token keyword keyword-endif">endif</span>
+<span class="token keyword keyword-else">else</span>
+CC          <span class="token operator">:=</span> gcc
+<span class="token keyword keyword-endif">endif</span>
+
+<span class="token target symbol">all</span><span class="token punctuation">:</span>
+    <span class="token variable">$</span><span class="token punctuation">(</span>CC<span class="token punctuation">)</span> template.c -DCONFIG_PRINT -o template.elf
+</code></pre><p>宏CONFIG_PRINT最终通过Makefile传入template.c，printf函数正常调用。</p>
+<h5 id="25-函数">2.5. 函数 </h5>
+<p>Makefile也可以创建内部函数，使用“define”即可。有点像python的“def”。如：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token comment"># 函数print</span>
+<span class="token keyword keyword-define">define</span> print
+    <span class="token operator">@</span>echo <span class="token variable">$</span><span class="token punctuation">(</span>0<span class="token punctuation">)</span>, <span class="token variable">$</span><span class="token punctuation">(</span>1<span class="token punctuation">)</span>, <span class="token variable">$</span><span class="token punctuation">(</span>2<span class="token punctuation">)</span>
+<span class="token keyword keyword-endef">endef</span>
+</code></pre><p>调用函数可以使用“$(call &lt;函数名&gt;)”，如：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token comment"># 打印: print, welcome, xiaoming</span>
+<span class="token comment"># $0 = print, $1 = "welcome", $2 = "xiaoming"</span>
+<span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">call</span> print, <span class="token string">"welcome"</span>, <span class="token string">"xiaoming"</span><span class="token punctuation">)</span>
+</code></pre><p>完整示例如下：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token comment"># author:     Yang Yujun</span>
+<span class="token comment"># Created on: 2024.10.07</span>
+
+TARGET  <span class="token operator">:=</span> template
+CC      <span class="token operator">:=</span> gcc
+
+<span class="token comment"># 定义函数"compile"</span>
+<span class="token keyword keyword-define">define</span> compile
+    <span class="token variable">$</span><span class="token punctuation">(</span>CC<span class="token punctuation">)</span> <span class="token variable">$</span><span class="token punctuation">(</span>1<span class="token punctuation">)</span> -DCONFIG_PRINT -o <span class="token variable">$</span><span class="token punctuation">(</span>2<span class="token punctuation">)</span>
+<span class="token keyword keyword-endef">endef</span>
+
+<span class="token comment"># 定义函数"clear"</span>
+<span class="token keyword keyword-define">define</span> clear
+    rm -rf <span class="token variable">$</span><span class="token punctuation">(</span>1<span class="token punctuation">)</span>
+<span class="token keyword keyword-endef">endef</span>
+
+<span class="token comment"># call</span>
+<span class="token comment"># 参数0: $0 = clear</span>
+<span class="token comment"># 参数1: $1 = $(TARGET).elf</span>
+<span class="token comment"># 使用my_clear来替代整个调用</span>
+my_clear <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">call</span> clear, <span class="token variable">$</span><span class="token punctuation">(</span>TARGET<span class="token punctuation">)</span>.elf<span class="token punctuation">)</span>
+
+<span class="token comment"># call</span>
+<span class="token comment"># 参数0: $0 = compile</span>
+<span class="token comment"># 参数1: $1 = $(TARGET).c</span>
+<span class="token comment"># 参数2: $2 = $(TARGET).elf</span>
+<span class="token target symbol">all</span><span class="token punctuation">:</span>
+    <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">call</span> compile, <span class="token variable">$</span><span class="token punctuation">(</span>TARGET<span class="token punctuation">)</span>.c, <span class="token variable">$</span><span class="token punctuation">(</span>TARGET<span class="token punctuation">)</span>.elf<span class="token punctuation">)</span>
+
+<span class="token target symbol">clean</span><span class="token punctuation">:</span>
+    <span class="token variable">$</span><span class="token punctuation">(</span>my_clear<span class="token punctuation">)</span>
+
+<span class="token comment"># 函数print</span>
+<span class="token keyword keyword-define">define</span> print
+    <span class="token operator">@</span>echo <span class="token variable">$</span><span class="token punctuation">(</span>0<span class="token punctuation">)</span>, <span class="token variable">$</span><span class="token punctuation">(</span>1<span class="token punctuation">)</span>, <span class="token variable">$</span><span class="token punctuation">(</span>2<span class="token punctuation">)</span>
+<span class="token keyword keyword-endef">endef</span>
+
+<span class="token target symbol">debug</span><span class="token punctuation">:</span>
+    <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">call</span> print, <span class="token string">"welcome"</span>, <span class="token string">"xiaoming"</span><span class="token punctuation">)</span>
+</code></pre><h5 id="26-多级makefile">2.6. 多级Makefile </h5>
+<p>有时候源文件处于多个文件夹内，比如前面的例子：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>.
+├── dir1
+│&nbsp;&nbsp; ├── 1.c
+│&nbsp;&nbsp; ├── 2.c
+│&nbsp;&nbsp; ├── 3.c
+│&nbsp;&nbsp; ├── 4.c
+│&nbsp;&nbsp; └── 5.c
+├── dir2
+│&nbsp;&nbsp; ├── a.c
+│&nbsp;&nbsp; ├── b.c
+│&nbsp;&nbsp; └── dir3
+│&nbsp;&nbsp;     ├── 1.h
+│&nbsp;&nbsp;     ├── 2.h
+│&nbsp;&nbsp;     ├── 3.h
+│&nbsp;&nbsp;     └── 4.c
+└── main.c
+</code></pre><p>如果只有一个Makefile，将面临几个问题：<br>
+1）该Makefile需要知道有多少层文件夹，每层都有哪些文件夹；当某个文件夹新增子文件夹后，可能需要对应修改Makefile；<br>
+2）无法自由选择哪些.c文件需要编译，哪些不需要（并不是所有的源文件都要参与编译）。<br>
+当前文件夹下有多少子文件夹，哪些文件需要编译，其实最清楚的就是“当前文件夹”自己，就好像一个单位有10个部门，每个部门又各有10个组，单位的总经理，甚至部门经理都不一定知道某个组的员工叫什么，长什么样，但该组的组长一定知道；绩效考核一般也由组长来评定，而各组组长的考核又交给部门经理来评定，最后由总经理来评各部门经理。不考虑人为因素的情况下，这样做是比较容易管理员工的方式。<br>
+“当前文件夹”要管理手下的文件和子文件夹，就需要创建一个属于自己的Makefile，然后做三件事情：</p>
+<ul>
+<li>能够被上层Makefile调用；</li>
+<li>能够编译当前文件夹的各个文件；</li>
+<li>能够调用下层Makefile。</li>
+</ul>
+<p>前文各种引例都是实现的第2点，已无需再做过多表述；先来看第3点。顶层Makefile一般使用“-C”进入到下层文件夹。如：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">make</span> <span class="token parameter variable">-C</span> dir1
+</code></pre><p>从而执行到dir1目录的Makefile（需dir1目录下也存在一个Makefile，否则报错）。相对地，dir1/Makefile就可以被上层调用。<br>
+子层Makefile需要编译当前文件夹下的源文件，并传递给顶层，由顶层Makefile来链接各级的.o文件，合并生成最终的可执行文件。即子层Makefile也要有相应的目标和规则，再就是需要一个全局变量，传递给各自的.o文件。<br>
+看个例子。首先各级子目录都准备一个Makefile：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>.
+├── dir1
+│&nbsp;&nbsp; ├── 1.c
+│&nbsp;&nbsp; ├── 2.c
+│&nbsp;&nbsp; ├── 3.c
+│&nbsp;&nbsp; ├── 4.c
+│&nbsp;&nbsp; ├── 5.c
+│&nbsp;&nbsp; └── Makefile
+├── dir2
+│&nbsp;&nbsp; ├── a.c
+│&nbsp;&nbsp; ├── b.c
+│&nbsp;&nbsp; ├── dir3
+│&nbsp;&nbsp; │&nbsp;&nbsp; ├── 1.h
+│&nbsp;&nbsp; │&nbsp;&nbsp; ├── 2.h
+│&nbsp;&nbsp; │&nbsp;&nbsp; ├── 3.h
+│&nbsp;&nbsp; │&nbsp;&nbsp; ├── 4.c
+│&nbsp;&nbsp; │&nbsp;&nbsp; └── Makefile
+│&nbsp;&nbsp; └── Makefile
+├── main.c
+└── Makefile
+</code></pre><p>处于最底层的子目录（比如这里的dir3）首先将自身目录下的所有.c文件编译成对应的.o，然后将这些.o合并为一个总的.o文件（就叫它built-in.o）；然后上一层目录（dir2）也将自身目录下所有的.c文件编译成对应的.o，再和它下一级目录（dir3）的built-in.o合并，生成一个新的built-in.o，这个新文件即代表了本目录下所有的.o文件(包括下级目录的所有.o）；以此类推，从底层直至顶层，最终工程目录（即main.c所在目录）下也得到一个built-in.o。查看最终工程目录结构：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>.
+├── built-in.o
+├── dir1
+│&nbsp;&nbsp; ├── 1.c
+│&nbsp;&nbsp; ├── 1.o
+│&nbsp;&nbsp; ├── 2.c
+│&nbsp;&nbsp; ├── 2.o
+│&nbsp;&nbsp; ├── 3.c
+│&nbsp;&nbsp; ├── 3.o
+│&nbsp;&nbsp; ├── 4.c
+│&nbsp;&nbsp; ├── 4.o
+│&nbsp;&nbsp; ├── 5.c
+│&nbsp;&nbsp; ├── 5.o
+│&nbsp;&nbsp; ├── built-in.o
+│&nbsp;&nbsp; └── Makefile
+├── dir2
+│&nbsp;&nbsp; ├── a.c
+│&nbsp;&nbsp; ├── a.o
+│&nbsp;&nbsp; ├── b.c
+│&nbsp;&nbsp; ├── b.o
+│&nbsp;&nbsp; ├── built-in.o
+│&nbsp;&nbsp; ├── dir3
+│&nbsp;&nbsp; │&nbsp;&nbsp; ├── 1.h
+│&nbsp;&nbsp; │&nbsp;&nbsp; ├── 2.h
+│&nbsp;&nbsp; │&nbsp;&nbsp; ├── 3.h
+│&nbsp;&nbsp; │&nbsp;&nbsp; ├── 4.c
+│&nbsp;&nbsp; │&nbsp;&nbsp; ├── 4.o
+│&nbsp;&nbsp; │&nbsp;&nbsp; ├── built-in.o
+│&nbsp;&nbsp; │&nbsp;&nbsp; └── Makefile
+│&nbsp;&nbsp; └── Makefile
+├── main.c
+├── main.o
+└── Makefile
+</code></pre><p>即：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token comment"># 1) .c ===&gt; .o</span>
+dir3: <span class="token number">4</span>.c <span class="token operator">==</span><span class="token operator">=</span><span class="token operator">&gt;</span> <span class="token number">4</span>.o
+dir2: a.c b.c <span class="token operator">==</span><span class="token operator">=</span><span class="token operator">&gt;</span> a.o b.o
+dir1: <span class="token number">1</span>.c <span class="token number">2</span>.c <span class="token number">3</span>.c <span class="token number">4</span>.c <span class="token number">5</span>.c <span class="token operator">==</span><span class="token operator">=</span><span class="token operator">&gt;</span> <span class="token number">1</span>.o <span class="token number">2</span>.o <span class="token number">3</span>.o <span class="token number">4</span>.o <span class="token number">5</span>.o
+顶层: main.c <span class="token operator">==</span><span class="token operator">=</span><span class="token operator">&gt;</span> main.o
+
+<span class="token comment"># 2) .o ===&gt; built-in.o</span>
+dir3: <span class="token number">4</span>.o <span class="token operator">==</span><span class="token operator">=</span><span class="token operator">&gt;</span> built-in.o
+dir2: dir3/built-in.o a.o b.o <span class="token operator">==</span><span class="token operator">=</span><span class="token operator">&gt;</span> built-in.o
+dir1: <span class="token number">1</span>.o <span class="token number">2</span>.o <span class="token number">3</span>.o <span class="token number">4</span>.o <span class="token number">5</span>.o <span class="token operator">==</span><span class="token operator">=</span><span class="token operator">&gt;</span> built-in.o
+顶层: dir1/built-in.o dir2/built-in.o main.o <span class="token operator">==</span><span class="token operator">=</span><span class="token operator">&gt;</span> built-in.o
+
+<span class="token comment"># 3) built.o ===&gt; main.elf</span>
+顶层: ./built-in.o <span class="token operator">==</span><span class="token operator">=</span><span class="token operator">&gt;</span> main.elf
+</code></pre><p>依照这一整套思路，接下来完成各级Makefile。先看顶层实现：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token comment"># Author:       Yang Yujun</span>
+<span class="token comment"># Created on:   2024.10.08</span>
+
+<span class="token comment"># 1. Makefile变量定义</span>
+TARGET      <span class="token operator">:=</span>  main
+BUILT_IN    <span class="token operator">:=</span>  built-in.o
+
+COMPILE     <span class="token operator">:=</span>
+
+<span class="token comment"># 适应arm, arm64, x86 (默认为x86), 选择对应编译器</span>
+<span class="token keyword keyword-ifdef">ifdef</span> CONFIG_ARCH
+<span class="token keyword keyword-ifeq">ifeq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_ARCH<span class="token punctuation">)</span>, arm<span class="token punctuation">)</span>
+COMPILE     <span class="token operator">:=</span>  arm-linux-gnueabihf-
+<span class="token keyword keyword-else">else</span> <span class="token keyword keyword-ifeq">ifeq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_ARCH<span class="token punctuation">)</span>, arm64<span class="token punctuation">)</span>
+COMPILE     <span class="token operator">:=</span>  aarch64-none-linux-gnu-
+<span class="token keyword keyword-endif">endif</span>
+<span class="token keyword keyword-endif">endif</span>
+
+CC          <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>COMPILE<span class="token punctuation">)</span>gcc
+LD          <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>COMPILE<span class="token punctuation">)</span>ld
+
+DIRS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">shell</span> pwd<span class="token punctuation">)</span>
+SRC_DIRS    <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/dir1    \
+                <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/dir2
+INC_DIRS    <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/dir2/dir3
+INCS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %, -I %, <span class="token variable">$</span><span class="token punctuation">(</span>INC_DIRS<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+SRCS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">wildcard</span> <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/*.c<span class="token punctuation">)</span>
+OBJS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %, %, <span class="token variable">$</span><span class="token punctuation">(</span>SRCS<span class="token punctuation">:</span>.c<span class="token operator">=</span>.o<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 得到依赖文件; .d文件表示当前.c文件包含的所有头文件路径(含C标准库头文件)</span>
+<span class="token comment"># 有时候修改.h, 并不能让.c重新编译, 这时候就要依靠.d文件</span>
+DEPS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">addsuffix</span> .d, <span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token comment"># 当前路径需编译生成的目标built-in.o</span>
+BUILT       <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/<span class="token variable">$</span><span class="token punctuation">(</span>BUILT_IN<span class="token punctuation">)</span>
+
+<span class="token comment"># 下级目录已编译好的的built-in.o</span>
+<span class="token keyword keyword-ifneq">ifneq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span>,<span class="token punctuation">)</span>
+SUB_BUILT   <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %, %/<span class="token variable">$</span><span class="token punctuation">(</span>BUILT_IN<span class="token punctuation">)</span>, <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-else">else</span>
+SUB_BUILT   <span class="token operator">:=</span>
+<span class="token keyword keyword-endif">endif</span>
+
+<span class="token comment"># 变量导出作为全局变量, 下层Makefile也能使用</span>
+<span class="token keyword keyword-export">export</span> CC LD INCS BUILT_IN
+
+<span class="token comment"># ==============================================================================</span>
+<span class="token comment"># 2. Makefile主体</span>
+<span class="token comment"># all目标必须防止include前面, 否则无法成为第一目标 (保证make和make all等价)</span>
+<span class="token target symbol">all</span><span class="token punctuation">:</span> <span class="token variable">$</span><span class="token punctuation">(</span>TARGET<span class="token punctuation">)</span>
+
+<span class="token comment"># 和C语言的#include完全相同, DEPS会被完全展开在此</span>
+<span class="token comment"># include: 如果包含的内容暂时不存在, make进程会立即报错并终止;</span>
+<span class="token comment"># -include: 如果包含的内容暂时不存在, make会暂时容忍, 等各个目标执行完之后再回来检查</span>
+<span class="token comment"># include前面不可以使用制表符缩进!</span>
+<span class="token keyword keyword--include">-include</span> <span class="token variable">$</span><span class="token punctuation">(</span>DEPS<span class="token punctuation">)</span>
+
+<span class="token comment"># 空目标, 无依赖文件, 也没有规则, 无法确定是不是最新, 故每次make时都会重新编译此目标</span>
+<span class="token target symbol">force</span><span class="token punctuation">:</span>
+<span class="token builtin-target builtin">.PHONY</span><span class="token punctuation">:</span> all force clean dep_clean debug
+
+<span class="token comment"># 将最终的built-in.o编译为main; 加上force作为依赖, 每次make时都会重新编译TARGET</span>
+<span class="token comment"># 因为.o被中转太多, 可能.c已经更新, 但BUILT还没有编译换新, 导致TARGET认为不需要更新,</span>
+<span class="token comment"># 于是BUILT规则不执行, 连累.o也不更新; 需加上force强制解除这一串不良反应</span>
+<span class="token target symbol"><span class="token variable">$</span>(TARGET)</span><span class="token punctuation">:</span> <span class="token variable">$</span><span class="token punctuation">(</span>BUILT<span class="token punctuation">)</span> force
+    <span class="token variable">$</span><span class="token punctuation">(</span>CC<span class="token punctuation">)</span> -o <span class="token variable">$@</span> <span class="token variable">$</span><span class="token punctuation">(</span>BUILT<span class="token punctuation">)</span>
+
+<span class="token comment"># built-in.o由下级目录的built-in.o和本目录所有.o合并得到</span>
+<span class="token target symbol"><span class="token variable">$</span>(BUILT)</span><span class="token punctuation">:</span> <span class="token variable">$</span><span class="token punctuation">(</span>SUB_BUILT<span class="token punctuation">)</span> <span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span> force
+    <span class="token variable">$</span><span class="token punctuation">(</span>LD<span class="token punctuation">)</span> -r -o <span class="token variable">$@</span> <span class="token variable">$</span><span class="token punctuation">(</span>SUB_BUILT<span class="token punctuation">)</span> <span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span>
+
+<span class="token comment"># 去下级目录执行Makefile, 让下级目录的built-in.o先生成</span>
+<span class="token target symbol"><span class="token variable">$</span>(SUB_BUILT)</span> <span class="token punctuation">:</span> force
+    <span class="token operator">@</span>for var in <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">;</span> do make -C <span class="token variable">$$var</span> all<span class="token punctuation">;</span> done
+    
+<span class="token comment"># 编译本目录下的.c</span>
+<span class="token comment"># -MD等价于: -M -MF $@.d</span>
+<span class="token comment"># -M: 自带-E选项, 如: gcc -M main.c, 等价于gcc -M -E main.c, 即预处理</span>
+<span class="token comment">#       最终将显示main.c的头文件依赖关系(包括C标准库) ("-M"不会生成.d文件)</span>
+<span class="token comment"># -MM: 功能同-M, 但不包括C标准库</span>
+<span class="token comment"># -MF: 生成依赖文件.d, 用于指定文件名称. 如: gcc -M -MF main.c.d main.c</span>
+<span class="token comment">#       相当于将-M输出的内容保存到main.c.d中去</span>
+<span class="token comment"># -MD: -M -MF的合体, 但不含-E选项, 使用gcc时会直接编译生成可执行文件</span>
+<span class="token comment">#       不需要指定.d文件名, 直接自动使用.o文件名称, 如: gcc -MD main.c</span>
+<span class="token comment">#       将得到两个文件: main.d和main.o</span>
+<span class="token comment"># gcc -Wp,-MD,main.o.d -c -o main.o main.c: 使用-Wp -MD来指定.d文件的名称</span>
+<span class="token target symbol"><span class="token variable">$</span>(OBJS)</span><span class="token punctuation">:</span> %.o <span class="token punctuation">:</span> %.c force
+    <span class="token variable">$</span><span class="token punctuation">(</span>CC<span class="token punctuation">)</span> -Wp,-MD,<span class="token variable">$@.d</span> <span class="token variable">$</span><span class="token punctuation">(</span>INCS<span class="token punctuation">)</span> -c -o <span class="token variable">$@</span> <span class="token variable">$&lt;</span>
+    
+<span class="token comment"># 清除也需要递归执行, 先清下级目录的</span>
+<span class="token target symbol">clean</span><span class="token punctuation">:</span>
+    <span class="token operator">@</span>for var in <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">;</span> do make -C <span class="token variable">$$var</span> clean<span class="token punctuation">;</span> done
+    rm -rf *.o *.d
+    rm -rf <span class="token variable">$</span><span class="token punctuation">(</span>TARGET<span class="token punctuation">)</span>
+
+<span class="token target symbol">dep_clean</span><span class="token punctuation">:</span>
+    <span class="token operator">@</span>for var in <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">;</span> do make -C <span class="token variable">$$var</span> dep_clean<span class="token punctuation">;</span> done
+    rm -rf *.d
+
+<span class="token target symbol">debug</span><span class="token punctuation">:</span>
+    <span class="token operator">@</span>for var in <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">;</span> do make -C <span class="token variable">$$var</span> debug<span class="token punctuation">;</span> done
+    <span class="token operator">@</span>echo <span class="token string">"OBJS         ===&gt;"</span> <span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span>
+    <span class="token operator">@</span>echo <span class="token string">"DEPS         ===&gt;"</span> <span class="token variable">$</span><span class="token punctuation">(</span>DEPS<span class="token punctuation">)</span>
+    <span class="token operator">@</span>echo <span class="token string">"SUB_BUILT    ===&gt;"</span> <span class="token variable">$</span><span class="token punctuation">(</span>SUB_BUILT<span class="token punctuation">)</span>
+    <span class="token operator">@</span>echo <span class="token string">"BUILT        ===&gt;"</span> <span class="token variable">$</span><span class="token punctuation">(</span>BUILT<span class="token punctuation">)</span>
+</code></pre><p>顶层Makefile使用“-C”进入子目录dir1和dir2，执行它们的Makefile。现在看dir1目录下的Makefile：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token comment"># 1. Makefile变量定义</span>
+DIRS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">shell</span> pwd<span class="token punctuation">)</span>
+SRC_DIRS    <span class="token operator">:=</span>
+
+SRCS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">wildcard</span> <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/*.c<span class="token punctuation">)</span>
+OBJS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %, %, <span class="token variable">$</span><span class="token punctuation">(</span>SRCS<span class="token punctuation">:</span>.c<span class="token operator">=</span>.o<span class="token punctuation">)</span><span class="token punctuation">)</span>
+DEPS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">addsuffix</span> .d, <span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span><span class="token punctuation">)</span>
+BUILT       <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/<span class="token variable">$</span><span class="token punctuation">(</span>BUILT_IN<span class="token punctuation">)</span>
+
+<span class="token keyword keyword-ifneq">ifneq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span>,<span class="token punctuation">)</span>
+SUB_BUILT   <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %, %/<span class="token variable">$</span><span class="token punctuation">(</span>BUILT_IN<span class="token punctuation">)</span>, <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-else">else</span>
+SUB_BUILT   <span class="token operator">:=</span>
+<span class="token keyword keyword-endif">endif</span>
+
+<span class="token comment"># 变量导出作为全局变量, 下层Makefile也能使用</span>
+<span class="token keyword keyword-export">export</span> CC LD INCS BUILT_IN
+
+<span class="token comment"># ==============================================================================</span>
+<span class="token comment"># 2. Makefile主体</span>
+<span class="token target symbol">all</span><span class="token punctuation">:</span> <span class="token variable">$</span><span class="token punctuation">(</span>BUILT<span class="token punctuation">)</span>
+<span class="token keyword keyword--include">-include</span> <span class="token variable">$</span><span class="token punctuation">(</span>DEPS<span class="token punctuation">)</span>
+
+<span class="token target symbol">force</span><span class="token punctuation">:</span>
+<span class="token builtin-target builtin">.PHONY</span><span class="token punctuation">:</span> all force clean dep_clean debug
+
+<span class="token target symbol"><span class="token variable">$</span>(BUILT)</span><span class="token punctuation">:</span> <span class="token variable">$</span><span class="token punctuation">(</span>SUB_BUILT<span class="token punctuation">)</span> <span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span> force
+    <span class="token variable">$</span><span class="token punctuation">(</span>LD<span class="token punctuation">)</span> -r -o <span class="token variable">$@</span> <span class="token variable">$</span><span class="token punctuation">(</span>SUB_BUILT<span class="token punctuation">)</span> <span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span>
+
+<span class="token target symbol"><span class="token variable">$</span>(SUB_BUILT)</span><span class="token punctuation">:</span> force
+    <span class="token operator">@</span>for var in <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">;</span> do make -C <span class="token variable">$$var</span> all<span class="token punctuation">;</span> done
+    
+<span class="token target symbol"><span class="token variable">$</span>(OBJS)</span><span class="token punctuation">:</span> %.o <span class="token punctuation">:</span> %.c force
+    <span class="token variable">$</span><span class="token punctuation">(</span>CC<span class="token punctuation">)</span> -Wp,-MD,<span class="token variable">$@.d</span> <span class="token variable">$</span><span class="token punctuation">(</span>INCS<span class="token punctuation">)</span> -c -o <span class="token variable">$@</span> <span class="token variable">$&lt;</span>
+    
+<span class="token target symbol">clean</span><span class="token punctuation">:</span>
+    <span class="token operator">@</span>for var in <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">;</span> do make -C <span class="token variable">$$var</span> clean<span class="token punctuation">;</span> done
+    rm -rf *.o *.d
+
+<span class="token target symbol">dep_clean</span><span class="token punctuation">:</span>
+    <span class="token operator">@</span>for var in <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">;</span> do make -C <span class="token variable">$$var</span> dep_clean<span class="token punctuation">;</span> done
+    rm -rf *.d
+
+<span class="token target symbol">debug</span><span class="token punctuation">:</span>
+    <span class="token operator">@</span>for var in <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">;</span> do make -C <span class="token variable">$$var</span> debug<span class="token punctuation">;</span> done
+    <span class="token operator">@</span>echo <span class="token string">"OBJS         ===&gt;"</span> <span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span>
+    <span class="token operator">@</span>echo <span class="token string">"DEPS         ===&gt;"</span> <span class="token variable">$</span><span class="token punctuation">(</span>DEPS<span class="token punctuation">)</span>
+    <span class="token operator">@</span>echo <span class="token string">"SUB_BUILT    ===&gt;"</span> <span class="token variable">$</span><span class="token punctuation">(</span>SUB_BUILT<span class="token punctuation">)</span>
+    <span class="token operator">@</span>echo <span class="token string">"BUILT        ===&gt;"</span> <span class="token variable">$</span><span class="token punctuation">(</span>BUILT<span class="token punctuation">)</span>
+</code></pre><p>和顶层写极为相似，只是少了生成TARGET的步骤。后面的dir2、dir3和dir1更是一模一样，只有SRC_DIRS可能不同，因为这里是填下级目录列表的。比如dir2要用于检索dir3：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token comment"># 1. Makefile变量定义</span>
+DIRS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">shell</span> pwd<span class="token punctuation">)</span>
+SRC_DIRS    <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/dir3
+</code></pre><p>最终相当于同一份Makefile拷贝4份。<br>
+重复的规则和变量定义对开发者来说并不友好，最好是写一份公共的Makefile，然后各级Makefile通过include或直接调用的方式取用里面的规则，这样各级Makefile的内容就简化了。</p>
+<p>方法1：通过include的方式引入公共Makefile：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token comment"># -----------------------------------------------------------------------------</span>
+<span class="token comment"># 公共Makefile: Makefile.include</span>
+<span class="token comment">#</span>
+<span class="token comment"># Author:       Yang Yujun</span>
+<span class="token comment"># Created on:   2024.10.08</span>
+
+<span class="token comment"># 1. Makefile变量定义</span>
+DIRS        <span class="token operator">?=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">shell</span> pwd<span class="token punctuation">)</span>
+<span class="token comment"># 指定子目录 (一般由各级Makefile自己指定, 此处保留不做处理)</span>
+SRC_DIRS    <span class="token operator">?=</span>
+
+SRCS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">wildcard</span> <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/*.c<span class="token punctuation">)</span>
+OBJS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %, %, <span class="token variable">$</span><span class="token punctuation">(</span>SRCS<span class="token punctuation">:</span>.c<span class="token operator">=</span>.o<span class="token punctuation">)</span><span class="token punctuation">)</span>
+DEPS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">addsuffix</span> .d, <span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span><span class="token punctuation">)</span>
+BUILT       <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/<span class="token variable">$</span><span class="token punctuation">(</span>BUILT_IN<span class="token punctuation">)</span>
+
+<span class="token keyword keyword-ifneq">ifneq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span>,<span class="token punctuation">)</span>
+SUB_BUILT   <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %, %/<span class="token variable">$</span><span class="token punctuation">(</span>BUILT_IN<span class="token punctuation">)</span>, <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-else">else</span>
+SUB_BUILT   <span class="token operator">:=</span>
+<span class="token keyword keyword-endif">endif</span>
+
+<span class="token comment"># 变量导出作为全局变量, 下层Makefile也能使用</span>
+<span class="token keyword keyword-export">export</span> CC LD INCS BUILT_IN MK_INC
+
+<span class="token comment"># 2. Makefile主体</span>
+<span class="token target symbol">build</span><span class="token punctuation">:</span> <span class="token variable">$</span><span class="token punctuation">(</span>BUILT<span class="token punctuation">)</span>
+<span class="token keyword keyword--include">-include</span> <span class="token variable">$</span><span class="token punctuation">(</span>DEPS<span class="token punctuation">)</span>
+
+<span class="token target symbol">force</span><span class="token punctuation">:</span>
+<span class="token builtin-target builtin">.PHONY</span><span class="token punctuation">:</span> build force clean dep_clean debug
+
+<span class="token target symbol"><span class="token variable">$</span>(BUILT)</span><span class="token punctuation">:</span> <span class="token variable">$</span><span class="token punctuation">(</span>SUB_BUILT<span class="token punctuation">)</span> <span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span> force
+    <span class="token variable">$</span><span class="token punctuation">(</span>LD<span class="token punctuation">)</span> -r -o <span class="token variable">$@</span> <span class="token variable">$</span><span class="token punctuation">(</span>SUB_BUILT<span class="token punctuation">)</span> <span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span>
+
+<span class="token target symbol"><span class="token variable">$</span>(SUB_BUILT)</span><span class="token punctuation">:</span> force
+    <span class="token operator">@</span>for var in <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">;</span> do make -C <span class="token variable">$$var</span> build<span class="token punctuation">;</span> done
+    
+<span class="token target symbol"><span class="token variable">$</span>(OBJS)</span><span class="token punctuation">:</span> %.o <span class="token punctuation">:</span> %.c force
+    <span class="token variable">$</span><span class="token punctuation">(</span>CC<span class="token punctuation">)</span> -Wp,-MD,<span class="token variable">$@.d</span> <span class="token variable">$</span><span class="token punctuation">(</span>INCS<span class="token punctuation">)</span> -c -o <span class="token variable">$@</span> <span class="token variable">$&lt;</span>
+    
+<span class="token target symbol">clean</span><span class="token punctuation">:</span>
+    <span class="token operator">@</span>for var in <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">;</span> do make -C <span class="token variable">$$var</span> clean<span class="token punctuation">;</span> done
+    rm -rf *.o *.d
+
+<span class="token target symbol">dep_clean</span><span class="token punctuation">:</span>
+    <span class="token operator">@</span>for var in <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">;</span> do make -C <span class="token variable">$$var</span> dep_clean<span class="token punctuation">;</span> done
+    rm -rf *.d
+
+<span class="token target symbol">debug</span><span class="token punctuation">:</span>
+    <span class="token operator">@</span>for var in <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">;</span> do make -C <span class="token variable">$$var</span> debug<span class="token punctuation">;</span> done
+    <span class="token operator">@</span>echo <span class="token string">"OBJS         ===&gt;"</span> <span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span>
+    <span class="token operator">@</span>echo <span class="token string">"DEPS         ===&gt;"</span> <span class="token variable">$</span><span class="token punctuation">(</span>DEPS<span class="token punctuation">)</span>
+    <span class="token operator">@</span>echo <span class="token string">"SUB_BUILT    ===&gt;"</span> <span class="token variable">$</span><span class="token punctuation">(</span>SUB_BUILT<span class="token punctuation">)</span>
+<span class="token operator">@</span>echo <span class="token string">"BUILT        ===&gt;"</span> <span class="token variable">$</span><span class="token punctuation">(</span>BUILT<span class="token punctuation">)</span>
+
+<span class="token comment"># -----------------------------------------------------------------------------</span>
+<span class="token comment"># 顶层Makefile</span>
+<span class="token comment">#</span>
+<span class="token comment"># Author:       Yang Yujun</span>
+<span class="token comment"># Created on:   2024.10.08</span>
+
+<span class="token comment"># 1. Makefile变量定义</span>
+TARGET      <span class="token operator">:=</span>  main
+BUILT_IN    <span class="token operator">:=</span>  built-in.o
+INCLUDE_MK  <span class="token operator">:=</span>  Makefile.<span class="token keyword keyword-include">include</span>
+
+COMPILE     <span class="token operator">:=</span>
+
+<span class="token comment"># 适应arm, arm64, x86 (默认为x86), 选择对应编译器</span>
+<span class="token keyword keyword-ifdef">ifdef</span> CONFIG_ARCH
+<span class="token keyword keyword-ifeq">ifeq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_ARCH<span class="token punctuation">)</span>, arm<span class="token punctuation">)</span>
+COMPILE     <span class="token operator">:=</span>  arm-linux-gnueabihf-
+<span class="token keyword keyword-else">else</span> <span class="token keyword keyword-ifeq">ifeq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_ARCH<span class="token punctuation">)</span>, arm64<span class="token punctuation">)</span>
+COMPILE     <span class="token operator">:=</span>  aarch64-none-linux-gnu-
+<span class="token keyword keyword-endif">endif</span>
+<span class="token keyword keyword-endif">endif</span>
+
+CC          <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>COMPILE<span class="token punctuation">)</span>gcc
+LD          <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>COMPILE<span class="token punctuation">)</span>ld
+
+DIRS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">shell</span> pwd<span class="token punctuation">)</span>
+
+<span class="token comment"># 指定子目录</span>
+SRC_DIRS    <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/dir1    \
+                <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/dir2
+
+<span class="token comment"># 指定头文件目录</span>
+INC_DIRS    <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/dir2/dir3
+INCS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %, -I %, <span class="token variable">$</span><span class="token punctuation">(</span>INC_DIRS<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 指定Makefile.include所在路径</span>
+MK_INC      <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/<span class="token variable">$</span><span class="token punctuation">(</span>INCLUDE_MK<span class="token punctuation">)</span>
+
+<span class="token comment"># 2. Makefile主体</span>
+<span class="token comment"># all目标必须放在include前面, 否则无法成为第一目标 (保证make和make all等价)</span>
+<span class="token target symbol">all</span><span class="token punctuation">:</span> <span class="token variable">$</span><span class="token punctuation">(</span>TARGET<span class="token punctuation">)</span>
+
+<span class="token comment"># 包含Makefile.include</span>
+<span class="token keyword keyword-include">include</span> <span class="token variable">$</span><span class="token punctuation">(</span>MK_INC<span class="token punctuation">)</span>
+
+<span class="token comment"># 将最终的built-in.o编译为main (elf)</span>
+<span class="token target symbol"><span class="token variable">$</span>(TARGET)</span><span class="token punctuation">:</span> build force
+    <span class="token variable">$</span><span class="token punctuation">(</span>CC<span class="token punctuation">)</span> -o <span class="token variable">$@</span> <span class="token variable">$</span><span class="token punctuation">(</span>BUILT<span class="token punctuation">)</span>    
+
+<span class="token target symbol">distclean</span><span class="token punctuation">:</span>
+    make clean
+rm -rf <span class="token variable">$</span><span class="token punctuation">(</span>TARGET<span class="token punctuation">)</span>
+
+<span class="token comment"># -----------------------------------------------------------------------------</span>
+<span class="token comment"># Makefile (子层dir1)</span>
+<span class="token comment">#</span>
+<span class="token comment"># Author:       Yang Yujun</span>
+<span class="token comment"># Created on:   2024.10.08</span>
+
+<span class="token comment"># 指定子目录</span>
+SRC_DIRS    <span class="token operator">:=</span>
+
+<span class="token comment"># 包含Makefile.include</span>
+<span class="token keyword keyword-include">include</span> <span class="token variable">$</span><span class="token punctuation">(</span>MK_INC<span class="token punctuation">)</span>
+
+<span class="token comment"># -----------------------------------------------------------------------------</span>
+<span class="token comment"># Makefile (子层dir2)</span>
+<span class="token comment">#</span>
+<span class="token comment"># Author:       Yang Yujun</span>
+<span class="token comment"># Created on:   2024.10.08</span>
+
+<span class="token comment"># 指定子目录</span>
+SRC_DIRS    <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">shell</span> pwd<span class="token punctuation">)</span>/dir3
+
+<span class="token comment"># 包含Makefile.include</span>
+<span class="token keyword keyword-include">include</span> <span class="token variable">$</span><span class="token punctuation">(</span>MK_INC<span class="token punctuation">)</span>
+
+<span class="token comment"># -----------------------------------------------------------------------------</span>
+<span class="token comment"># Makefile (子层dir3)</span>
+<span class="token comment">#</span>
+<span class="token comment"># Author:       Yang Yujun</span>
+<span class="token comment"># Created on:   2024.10.08</span>
+
+<span class="token comment"># 指定子目录</span>
+SRC_DIRS    <span class="token operator">:=</span>
+
+<span class="token comment"># 包含Makefile.include</span>
+<span class="token keyword keyword-include">include</span> <span class="token variable">$</span><span class="token punctuation">(</span>MK_INC<span class="token punctuation">)</span>
+</code></pre><p>方法2：通过指定调用公共Makefile的方式（需使用“make -f”）：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token comment"># -----------------------------------------------------------------------------</span>
+<span class="token comment"># 公共Makefile: Makefile.build</span>
+<span class="token comment">#</span>
+<span class="token comment"># Author:       Yang Yujun</span>
+<span class="token comment"># Created on:   2024.10.08</span>
+
+<span class="token comment"># 目标要放在include之前, 否则build无法被当成第一目标</span>
+<span class="token target symbol">_build</span><span class="token punctuation">:</span>
+<span class="token keyword keyword-include">include</span> Makefile
+
+<span class="token comment"># 1. Makefile变量定义</span>
+DIRS        <span class="token operator">?=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">shell</span> pwd<span class="token punctuation">)</span>
+<span class="token comment"># 指定子目录 (一般由各级Makefile自己指定, 此处保留不做处理)</span>
+SRC_DIRS    <span class="token operator">?=</span>
+
+SRCS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">wildcard</span> <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/*.c<span class="token punctuation">)</span>
+OBJS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %, %, <span class="token variable">$</span><span class="token punctuation">(</span>SRCS<span class="token punctuation">:</span>.c<span class="token operator">=</span>.o<span class="token punctuation">)</span><span class="token punctuation">)</span>
+DEPS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">addsuffix</span> .d, <span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span><span class="token punctuation">)</span>
+BUILT       <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/<span class="token variable">$</span><span class="token punctuation">(</span>BUILT_IN<span class="token punctuation">)</span>
+
+<span class="token keyword keyword-ifneq">ifneq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span>,<span class="token punctuation">)</span>
+SUB_BUILT   <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %, %/<span class="token variable">$</span><span class="token punctuation">(</span>BUILT_IN<span class="token punctuation">)</span>, <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-else">else</span>
+SUB_BUILT   <span class="token operator">:=</span>
+<span class="token keyword keyword-endif">endif</span>
+
+<span class="token comment"># 变量导出作为全局变量, 下层Makefile也能使用</span>
+<span class="token keyword keyword-export">export</span> CC LD INCS BUILT_IN MK_BUILD
+
+<span class="token comment"># 2. Makefile主体</span>
+<span class="token keyword keyword--include">-include</span> <span class="token variable">$</span><span class="token punctuation">(</span>DEPS<span class="token punctuation">)</span>
+
+<span class="token target symbol">_force</span><span class="token punctuation">:</span>
+<span class="token builtin-target builtin">.PHONY</span><span class="token punctuation">:</span> _build _force _clean dep_clean _debug
+
+<span class="token comment"># 依赖文件$(BUILT)不可以是多个built-in.o, 以免重复调用目标$(BUILT)</span>
+<span class="token target symbol">_build</span><span class="token punctuation">:</span> <span class="token variable">$</span><span class="token punctuation">(</span>BUILT<span class="token punctuation">)</span> <span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span> _force
+    <span class="token variable">$</span><span class="token punctuation">(</span>LD<span class="token punctuation">)</span> -r -o <span class="token variable">$</span><span class="token punctuation">(</span>BUILT<span class="token punctuation">)</span> <span class="token variable">$</span><span class="token punctuation">(</span>SUB_BUILT<span class="token punctuation">)</span> <span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span>
+
+<span class="token target symbol"><span class="token variable">$</span>(BUILT)</span><span class="token punctuation">:</span> _force
+    <span class="token operator">@</span>for var in <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">;</span> do make -C <span class="token variable">$$var</span> -f <span class="token variable">$</span><span class="token punctuation">(</span>MK_BUILD<span class="token punctuation">)</span> _build<span class="token punctuation">;</span> done
+    
+<span class="token target symbol"><span class="token variable">$</span>(OBJS)</span><span class="token punctuation">:</span> %.o <span class="token punctuation">:</span> %.c _force
+    <span class="token variable">$</span><span class="token punctuation">(</span>CC<span class="token punctuation">)</span> -Wp,-MD,<span class="token variable">$@.d</span> <span class="token variable">$</span><span class="token punctuation">(</span>INCS<span class="token punctuation">)</span> -c -o <span class="token variable">$@</span> <span class="token variable">$&lt;</span>
+    
+<span class="token target symbol">_clean</span><span class="token punctuation">:</span>
+    <span class="token operator">@</span>for var in <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">;</span> do make -C <span class="token variable">$$var</span> -f <span class="token variable">$</span><span class="token punctuation">(</span>MK_BUILD<span class="token punctuation">)</span> _clean<span class="token punctuation">;</span> done
+    rm -rf *.o *.d
+
+<span class="token target symbol">dep_clean</span><span class="token punctuation">:</span>
+    <span class="token operator">@</span>for var in <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">;</span> do make -C <span class="token variable">$$var</span> -f <span class="token variable">$</span><span class="token punctuation">(</span>MK_BUILD<span class="token punctuation">)</span> dep_clean<span class="token punctuation">;</span> done
+    rm -rf *.d
+
+<span class="token target symbol">_debug</span><span class="token punctuation">:</span>
+    <span class="token operator">@</span>for var in <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">;</span> do make -C <span class="token variable">$$var</span> -f <span class="token variable">$</span><span class="token punctuation">(</span>MK_BUILD<span class="token punctuation">)</span> _debug<span class="token punctuation">;</span> done
+    <span class="token operator">@</span>echo <span class="token string">"OBJS         ===&gt;"</span> <span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span>
+    <span class="token operator">@</span>echo <span class="token string">"DEPS         ===&gt;"</span> <span class="token variable">$</span><span class="token punctuation">(</span>DEPS<span class="token punctuation">)</span>
+    <span class="token operator">@</span>echo <span class="token string">"SUB_BUILT    ===&gt;"</span> <span class="token variable">$</span><span class="token punctuation">(</span>SUB_BUILT<span class="token punctuation">)</span>
+<span class="token operator">@</span>echo <span class="token string">"BUILT        ===&gt;"</span> <span class="token variable">$</span><span class="token punctuation">(</span>BUILT<span class="token punctuation">)</span>
+
+<span class="token comment"># -----------------------------------------------------------------------------</span>
+<span class="token comment"># 顶层Makefile</span>
+<span class="token comment">#</span>
+<span class="token comment"># Author:       Yang Yujun</span>
+<span class="token comment"># Created on:   2024.10.08</span>
+
+<span class="token comment"># 1. Makefile变量定义</span>
+TARGET      <span class="token operator">:=</span>  main
+BUILT_IN    <span class="token operator">:=</span>  built-in.o
+BUILD_MK    <span class="token operator">:=</span>  Makefile.build
+
+COMPILE     <span class="token operator">:=</span>
+
+<span class="token comment"># 适应arm, arm64, x86 (默认为x86), 选择对应编译器</span>
+<span class="token keyword keyword-ifdef">ifdef</span> CONFIG_ARCH
+<span class="token keyword keyword-ifeq">ifeq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_ARCH<span class="token punctuation">)</span>, arm<span class="token punctuation">)</span>
+COMPILE     <span class="token operator">:=</span>  arm-linux-gnueabihf-
+<span class="token keyword keyword-else">else</span> <span class="token keyword keyword-ifeq">ifeq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_ARCH<span class="token punctuation">)</span>, arm64<span class="token punctuation">)</span>
+COMPILE     <span class="token operator">:=</span>  aarch64-none-linux-gnu-
+<span class="token keyword keyword-endif">endif</span>
+<span class="token keyword keyword-endif">endif</span>
+
+CC          <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>COMPILE<span class="token punctuation">)</span>gcc
+LD          <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>COMPILE<span class="token punctuation">)</span>ld
+
+DIRS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">shell</span> pwd<span class="token punctuation">)</span>
+
+<span class="token comment"># 指定子目录</span>
+SRC_DIRS    <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/dir1    \
+                <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/dir2
+
+<span class="token comment"># 指定头文件目录</span>
+INC_DIRS    <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/dir2/dir3
+INCS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %, -I %, <span class="token variable">$</span><span class="token punctuation">(</span>INC_DIRS<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+BUILT       <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/<span class="token variable">$</span><span class="token punctuation">(</span>BUILT_IN<span class="token punctuation">)</span>
+
+<span class="token comment"># 指定Makefile.build所在路径</span>
+MK_BUILD    <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/<span class="token variable">$</span><span class="token punctuation">(</span>BUILD_MK<span class="token punctuation">)</span>
+
+<span class="token comment"># 2. Makefile主体</span>
+<span class="token comment"># all目标必须放在前面, 否则无法成为第一目标 (保证make和make all等价)</span>
+<span class="token target symbol">all</span><span class="token punctuation">:</span> <span class="token variable">$</span><span class="token punctuation">(</span>TARGET<span class="token punctuation">)</span>
+<span class="token target symbol">force</span><span class="token punctuation">:</span>
+<span class="token builtin-target builtin">.PHONY</span><span class="token punctuation">:</span> all force clean distclean debug
+
+<span class="token comment"># 将最终的built-in.o编译为main (elf)</span>
+<span class="token target symbol"><span class="token variable">$</span>(TARGET)</span><span class="token punctuation">:</span> <span class="token variable">$</span><span class="token punctuation">(</span>BUILT<span class="token punctuation">)</span> force
+    <span class="token variable">$</span><span class="token punctuation">(</span>CC<span class="token punctuation">)</span> -o <span class="token variable">$@</span> <span class="token variable">$</span><span class="token punctuation">(</span>BUILT<span class="token punctuation">)</span>
+
+<span class="token comment"># 指定通用Makefile生成built-in.o</span>
+<span class="token target symbol"><span class="token variable">$</span>(BUILT)</span><span class="token punctuation">:</span> force
+    make -f <span class="token variable">$</span><span class="token punctuation">(</span>MK_BUILD<span class="token punctuation">)</span> _build
+
+<span class="token target symbol">clean</span><span class="token punctuation">:</span>
+    make -f <span class="token variable">$</span><span class="token punctuation">(</span>MK_BUILD<span class="token punctuation">)</span> _clean
+
+<span class="token target symbol">distclean</span><span class="token punctuation">:</span>
+    make clean
+    rm -rf <span class="token variable">$</span><span class="token punctuation">(</span>TARGET<span class="token punctuation">)</span>
+
+<span class="token target symbol">debug</span><span class="token punctuation">:</span>
+    make -f <span class="token variable">$</span><span class="token punctuation">(</span>MK_BUILD<span class="token punctuation">)</span> _debug
+
+<span class="token comment"># -----------------------------------------------------------------------------</span>
+<span class="token comment"># Makefile (子层dir1)</span>
+<span class="token comment">#</span>
+<span class="token comment"># Author:       Yang Yujun</span>
+<span class="token comment"># Created on:   2024.10.08</span>
+
+<span class="token comment"># 指定子目录</span>
+SRC_DIRS    <span class="token operator">:=</span>
+
+<span class="token comment"># -----------------------------------------------------------------------------</span>
+<span class="token comment"># Makefile (子层dir2)</span>
+<span class="token comment">#</span>
+<span class="token comment"># Author:       Yang Yujun</span>
+<span class="token comment"># Created on:   2024.10.08</span>
+
+<span class="token comment"># 指定子目录</span>
+SRC_DIRS    <span class="token operator">:=</span> <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">shell</span> pwd<span class="token punctuation">)</span>/dir3
+
+<span class="token comment"># -----------------------------------------------------------------------------</span>
+<span class="token comment"># Makefile (子层dir3)</span>
+<span class="token comment">#</span>
+<span class="token comment"># Author:       Yang Yujun</span>
+<span class="token comment"># Created on:   2024.10.08</span>
+
+<span class="token comment"># 指定子目录</span>
+SRC_DIRS    <span class="token operator">:=</span>
+</code></pre><p>不管是方式1还是方式2，都是将DIRS和SRC_DIRS路径下的.c全部编译为.o，虽然看起来很方便，但无法自由选择哪些.c应该编译，哪些不需要；比如一个工程项目，有全志芯片的初始化代码，有瑞芯微的初始化代码，当用户使用ti芯片时，全志和瑞芯微的初始化代码都不应该被调用，因为芯片型号根本不对版。那既然都不调用，干脆连编译都剔除掉，不正好节省最终.bin可执行文件的资源吗？<br>
+从前面的各个Makefile可知，.o用OBJS变量来存储，我们干脆把它单独拿出来，不再通过patsubst获取.o集合。如下：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token comment"># -----------------------------------------------------------------------------</span>
+<span class="token comment"># 公共Makefile: Makefile.include</span>
+<span class="token comment">#</span>
+<span class="token comment"># Author:       Yang Yujun</span>
+<span class="token comment"># Created on:   2024.10.08</span>
+
+<span class="token comment"># 目标要放在include之前, 否则build无法被当成第一目标</span>
+<span class="token target symbol">_build</span><span class="token punctuation">:</span>
+
+SRC_DIRS    <span class="token operator">:=</span>
+OBJS        <span class="token operator">:=</span>
+
+<span class="token keyword keyword-include">include</span> Makefile
+
+<span class="token comment"># 1. Makefile变量定义</span>
+DIRS        <span class="token operator">?=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">shell</span> pwd<span class="token punctuation">)</span>
+BUILT       <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/<span class="token variable">$</span><span class="token punctuation">(</span>BUILT_IN<span class="token punctuation">)</span>
+
+<span class="token keyword keyword-ifneq">ifneq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span>,<span class="token punctuation">)</span>
+DEPS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">addsuffix</span> .d, <span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-else">else</span>
+DEPS        <span class="token operator">:=</span>
+<span class="token keyword keyword-endif">endif</span>
+
+<span class="token keyword keyword-ifneq">ifneq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span>,<span class="token punctuation">)</span>
+SUB_BUILT   <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %, %/<span class="token variable">$</span><span class="token punctuation">(</span>BUILT_IN<span class="token punctuation">)</span>, <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-else">else</span>
+SUB_BUILT   <span class="token operator">:=</span>
+<span class="token keyword keyword-endif">endif</span>
+
+<span class="token comment"># 变量导出作为全局变量, 下层Makefile也能使用</span>
+<span class="token keyword keyword-export">export</span> CC LD INCS BUILT_IN MK_BUILD
+
+<span class="token comment"># 2. Makefile主体</span>
+<span class="token keyword keyword-ifneq">ifneq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>DEPS<span class="token punctuation">)</span>,<span class="token punctuation">)</span>
+<span class="token keyword keyword--include">-include</span> <span class="token variable">$</span><span class="token punctuation">(</span>DEPS<span class="token punctuation">)</span>
+<span class="token keyword keyword-endif">endif</span>
+
+<span class="token target symbol">_force</span><span class="token punctuation">:</span>
+<span class="token builtin-target builtin">.PHONY</span><span class="token punctuation">:</span> _build _force _clean dep_clean _debug
+
+<span class="token comment"># 依赖文件$(BUILT)不可以是多个built-in.o, 以免重复调用目标$(BUILT)</span>
+<span class="token target symbol">_build</span><span class="token punctuation">:</span> <span class="token variable">$</span><span class="token punctuation">(</span>BUILT<span class="token punctuation">)</span> <span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span> _force
+    <span class="token variable">$</span><span class="token punctuation">(</span>LD<span class="token punctuation">)</span> -r -o <span class="token variable">$</span><span class="token punctuation">(</span>BUILT<span class="token punctuation">)</span> <span class="token variable">$</span><span class="token punctuation">(</span>SUB_BUILT<span class="token punctuation">)</span> <span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span>
+
+<span class="token target symbol"><span class="token variable">$</span>(BUILT)</span><span class="token punctuation">:</span> _force
+    <span class="token operator">@</span>for var in <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">;</span> do make -C <span class="token variable">$$var</span> -f <span class="token variable">$</span><span class="token punctuation">(</span>MK_BUILD<span class="token punctuation">)</span> _build<span class="token punctuation">;</span> done
+    
+<span class="token target symbol"><span class="token variable">$</span>(OBJS)</span><span class="token punctuation">:</span> %.o <span class="token punctuation">:</span> %.c _force
+    <span class="token variable">$</span><span class="token punctuation">(</span>CC<span class="token punctuation">)</span> -Wp,-MD,<span class="token variable">$@.d</span> <span class="token variable">$</span><span class="token punctuation">(</span>INCS<span class="token punctuation">)</span> -c -o <span class="token variable">$@</span> <span class="token variable">$&lt;</span>
+    
+<span class="token target symbol">_clean</span><span class="token punctuation">:</span>
+    <span class="token operator">@</span>for var in <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">;</span> do make -C <span class="token variable">$$var</span> -f <span class="token variable">$</span><span class="token punctuation">(</span>MK_BUILD<span class="token punctuation">)</span> _clean<span class="token punctuation">;</span> done
+    rm -rf *.o *.d
+
+<span class="token target symbol">dep_clean</span><span class="token punctuation">:</span>
+    <span class="token operator">@</span>for var in <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">;</span> do make -C <span class="token variable">$$var</span> -f <span class="token variable">$</span><span class="token punctuation">(</span>MK_BUILD<span class="token punctuation">)</span> dep_clean<span class="token punctuation">;</span> done
+    rm -rf *.d
+
+<span class="token target symbol">_debug</span><span class="token punctuation">:</span>
+    <span class="token operator">@</span>for var in <span class="token variable">$</span><span class="token punctuation">(</span>SRC_DIRS<span class="token punctuation">)</span><span class="token punctuation">;</span> do make -C <span class="token variable">$$var</span> -f <span class="token variable">$</span><span class="token punctuation">(</span>MK_BUILD<span class="token punctuation">)</span> _debug<span class="token punctuation">;</span> done
+    <span class="token operator">@</span>echo <span class="token string">"OBJS         ===&gt;"</span> <span class="token variable">$</span><span class="token punctuation">(</span>OBJS<span class="token punctuation">)</span>
+    <span class="token operator">@</span>echo <span class="token string">"DEPS         ===&gt;"</span> <span class="token variable">$</span><span class="token punctuation">(</span>DEPS<span class="token punctuation">)</span>
+    <span class="token operator">@</span>echo <span class="token string">"SUB_BUILT    ===&gt;"</span> <span class="token variable">$</span><span class="token punctuation">(</span>SUB_BUILT<span class="token punctuation">)</span>
+    <span class="token operator">@</span>echo <span class="token string">"_BUILT       ===&gt;"</span> <span class="token variable">$</span><span class="token punctuation">(</span>_BUILT<span class="token punctuation">)</span>
+
+<span class="token comment"># -----------------------------------------------------------------------------</span>
+<span class="token comment"># 顶层Makefile</span>
+<span class="token comment">#</span>
+<span class="token comment"># Author:       Yang Yujun</span>
+<span class="token comment"># Created on:   2024.10.08</span>
+
+<span class="token comment"># 1. Makefile变量定义</span>
+TARGET      <span class="token operator">:=</span>  main
+BUILT_IN    <span class="token operator">:=</span>  built-in.o
+BUILD_MK    <span class="token operator">:=</span>  Makefile.build
+
+COMPILE     <span class="token operator">:=</span>
+
+<span class="token comment"># 适应arm, arm64, x86 (默认为x86), 选择对应编译器</span>
+<span class="token keyword keyword-ifdef">ifdef</span> CONFIG_ARCH
+<span class="token keyword keyword-ifeq">ifeq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_ARCH<span class="token punctuation">)</span>, arm<span class="token punctuation">)</span>
+COMPILE     <span class="token operator">:=</span>  arm-linux-gnueabihf-
+<span class="token keyword keyword-else">else</span> <span class="token keyword keyword-ifeq">ifeq</span> <span class="token punctuation">(</span><span class="token variable">$</span><span class="token punctuation">(</span>CONFIG_ARCH<span class="token punctuation">)</span>, arm64<span class="token punctuation">)</span>
+COMPILE     <span class="token operator">:=</span>  aarch64-none-linux-gnu-
+<span class="token keyword keyword-endif">endif</span>
+<span class="token keyword keyword-endif">endif</span>
+
+CC          <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>COMPILE<span class="token punctuation">)</span>gcc
+LD          <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>COMPILE<span class="token punctuation">)</span>ld
+
+DIRS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">shell</span> pwd<span class="token punctuation">)</span>
+
+<span class="token comment"># 指定子目录</span>
+SRC_DIRS    <span class="token operator">+=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/dir1    \
+                <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/dir2
+OBJS        <span class="token operator">+=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/main.o
+
+<span class="token comment"># 指定头文件目录</span>
+INC_DIRS    <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/dir2/dir3
+INCS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">patsubst</span> %, -I %, <span class="token variable">$</span><span class="token punctuation">(</span>INC_DIRS<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+BUILT       <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/<span class="token variable">$</span><span class="token punctuation">(</span>BUILT_IN<span class="token punctuation">)</span>
+
+<span class="token comment"># 指定Makefile.build所在路径</span>
+MK_BUILD    <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/<span class="token variable">$</span><span class="token punctuation">(</span>BUILD_MK<span class="token punctuation">)</span>
+
+<span class="token comment"># 2. Makefile主体</span>
+<span class="token comment"># all目标必须放在前面, 否则无法成为第一目标 (保证make和make all等价)</span>
+<span class="token target symbol">all</span><span class="token punctuation">:</span> <span class="token variable">$</span><span class="token punctuation">(</span>TARGET<span class="token punctuation">)</span>
+<span class="token target symbol">force</span><span class="token punctuation">:</span>
+<span class="token builtin-target builtin">.PHONY</span><span class="token punctuation">:</span> all force clean distclean debug
+
+<span class="token comment"># 将最终的built-in.o编译为main (elf)</span>
+<span class="token target symbol"><span class="token variable">$</span>(TARGET)</span><span class="token punctuation">:</span> <span class="token variable">$</span><span class="token punctuation">(</span>BUILT<span class="token punctuation">)</span> force
+    <span class="token variable">$</span><span class="token punctuation">(</span>CC<span class="token punctuation">)</span> -o <span class="token variable">$@</span> <span class="token variable">$</span><span class="token punctuation">(</span>BUILT<span class="token punctuation">)</span>
+
+<span class="token comment"># 指定通用Makefile生成built-in.o</span>
+<span class="token target symbol"><span class="token variable">$</span>(BUILT)</span><span class="token punctuation">:</span> force
+    make -f <span class="token variable">$</span><span class="token punctuation">(</span>MK_BUILD<span class="token punctuation">)</span> _build
+
+<span class="token target symbol">clean</span><span class="token punctuation">:</span>
+    make -f <span class="token variable">$</span><span class="token punctuation">(</span>MK_BUILD<span class="token punctuation">)</span> _clean
+
+<span class="token target symbol">distclean</span><span class="token punctuation">:</span>
+    make clean
+    rm -rf <span class="token variable">$</span><span class="token punctuation">(</span>TARGET<span class="token punctuation">)</span>
+
+<span class="token target symbol">debug</span><span class="token punctuation">:</span>
+    make -f <span class="token variable">$</span><span class="token punctuation">(</span>MK_BUILD<span class="token punctuation">)</span> _debug
+
+<span class="token comment"># -----------------------------------------------------------------------------</span>
+<span class="token comment"># Makefile (子层dir1)</span>
+<span class="token comment">#</span>
+<span class="token comment"># Author:       Yang Yujun</span>
+<span class="token comment"># Created on:   2024.10.08</span>
+
+DIRS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">shell</span> pwd<span class="token punctuation">)</span>
+
+<span class="token comment"># 指定子目录</span>
+SRC_DIRS    <span class="token operator">+=</span>
+
+<span class="token comment"># 指定需编译的文件</span>
+OBJS            <span class="token operator">+=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/1.o <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/2.o <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/3.o
+OBJS            <span class="token operator">+=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/4.o <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/5.o
+
+<span class="token comment"># -----------------------------------------------------------------------------</span>
+<span class="token comment"># Makefile (子层dir2)</span>
+<span class="token comment">#</span>
+<span class="token comment"># Author:       Yang Yujun</span>
+<span class="token comment"># Created on:   2024.10.08</span>
+
+DIRS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">shell</span> pwd<span class="token punctuation">)</span>
+
+<span class="token comment"># 指定子目录</span>
+SRC_DIRS    <span class="token operator">+=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/dir3
+
+<span class="token comment"># 指定需编译的文件</span>
+OBJS            <span class="token operator">+=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/a.o <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/b.o
+
+<span class="token comment"># -----------------------------------------------------------------------------</span>
+<span class="token comment"># Makefile (子层dir3)</span>
+<span class="token comment">#</span>
+<span class="token comment"># Author:       Yang Yujun</span>
+<span class="token comment"># Created on:   2024.10.08</span>
+
+DIRS        <span class="token operator">:=</span>  <span class="token variable">$</span><span class="token punctuation">(</span><span class="token function">shell</span> pwd<span class="token punctuation">)</span>
+
+<span class="token comment"># 指定子目录</span>
+SRC_DIRS    <span class="token operator">+=</span>
+
+<span class="token comment"># 指定需编译的文件</span>
+OBJS        <span class="token operator">+=</span>  <span class="token variable">$</span><span class="token punctuation">(</span>DIRS<span class="token punctuation">)</span>/4.o
+</code></pre><p>以后我们要经常和这一种Makefile构建方式打交道（即单独配置OBJS），事实上，uboot和linux内核也常使用该方式。<br>
+值得一提的是，这几套Makefile在make时可能会报警告：覆盖关于目标“xxxx/built-in.o”的配方，这是因为Makefile.build和顶层Makefile定义了同一个<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>B</mi><mi>U</mi><mi>I</mi><mi>L</mi><mi>T</mi><mo stretchy="false">)</mo><mtext>目标，在</mtext><mi>i</mi><mi>n</mi><mi>c</mi><mi>l</mi><mi>u</mi><mi>d</mi><mi>e</mi><mi>M</mi><mi>a</mi><mi>k</mi><mi>e</mi><mi>f</mi><mi>i</mi><mi>l</mi><mi>e</mi><mtext>之后引发了目标重复，即配方覆盖。要消除这个警告也简单，将顶层</mtext><mi>M</mi><mi>a</mi><mi>k</mi><mi>f</mi><mi>i</mi><mi>l</mi><mi>e</mi><mtext>的</mtext></mrow><annotation encoding="application/x-tex">(BUILT)目标，在include Makefile之后引发了目标重复，即配方覆盖。要消除这个警告也简单，将顶层Makfile的</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mord mathnormal" style="margin-right:0.10903em;">U</span><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="mord mathnormal">L</span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="mclose">)</span><span class="mord cjk_fallback">目标，在</span><span class="mord mathnormal">in</span><span class="mord mathnormal">c</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">u</span><span class="mord mathnormal">d</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span><span class="mord mathnormal" style="margin-right:0.03148em;">ak</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">e</span><span class="mord cjk_fallback">之后引发了目标重复，即配方覆盖。要消除这个警告也简单，将顶层</span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span><span class="mord mathnormal" style="margin-right:0.03148em;">ak</span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">e</span><span class="mord cjk_fallback">的</span></span></span></span>(BUILT)目标与$(TARGET)目标合并即可：</p>
+<pre data-role="codeBlock" data-info="Makefile" class="language-makefile Makefile"><code><span class="token comment"># 顶层Makefile</span>
+
+<span class="token comment"># 将最终的built-in.o编译为main (elf)</span>
+<span class="token comment"># 指定通用Makefile生成built-in.o</span>
+<span class="token target symbol"><span class="token variable">$</span>(TARGET)</span><span class="token punctuation">:</span> force
+    make -f <span class="token variable">$</span><span class="token punctuation">(</span>MK_BUILD<span class="token punctuation">)</span> _build
+    <span class="token variable">$</span><span class="token punctuation">(</span>CC<span class="token punctuation">)</span> -o <span class="token variable">$</span><span class="token punctuation">(</span>TARGET<span class="token punctuation">)</span> <span class="token variable">$</span><span class="token punctuation">(</span>BUILT<span class="token punctuation">)</span>
+</code></pre><hr>
+<h4 id="3-cmake">3. CMake </h4>
+<p>鉴于汇编的复杂，引入了C语言编程的方式，也就是通过编写C语言来自动生成汇编代码；而鉴于Makefile的复杂，出现了许多Makefile的自动生成工具，CMake就是其中之一。<br>
+Makefile是一个调用gcc的自动化编译脚本，CMake则是调用make的自动化编译脚本，即通过写CMake脚本的方式生成Makefile，再由Makefile完全代码编译工作，也就是传说中的“套娃”。CMake有自己特定的语法，但大多数都是封装好的函数，编写时更多关注函数的作用和传参格式，不需要细啃像Makefile里面的规则、通配符……。</p>
+<h5 id="31-内置变量">3.1. 内置变量 </h5>
+<p>使用CMake之前需要先了解一些固有变量，身为一个脚本，拥有自己的固有变量是很正常的事情，毕竟shell和Makefile这两位大哥都具备这一点。<br>
+与<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">@</mi><mtext>、</mtext></mrow><annotation encoding="application/x-tex">@、</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">@</span><span class="mord cjk_fallback">、</span></span></span></span>0这种奇怪的变量名字不同，CMake的固有变量有着一股浓浓的环境变量的味道。且看：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>CMAKE_SYSTEM                <span class="token comment"># 系统名称, 含版本号</span>
+CMAKE_SYSTEM_NAME           <span class="token comment"># 系统名称, 如linux</span>
+CMAKE_SYSTEM_VERSION        <span class="token comment"># 系统版本号</span>
+CMAKE_SYSTEM_PROCESSOR      <span class="token comment"># 处理器名称</span>
+UNIX                        <span class="token comment"># bool, 在所有类UNIX平台为TRUE</span>
+WIN32                       <span class="token comment"># bool, 在所有win32平台为TRUE</span>
+CMAKE_MAJOR_VERSION         <span class="token comment"># cmake主版本号, 如2.8.6中的2</span>
+CMAKE_MINOR_VERSION         <span class="token comment"># cmake次版本号, 如2.8.6中的8</span>
+CMAKE_PATCH_VERSION         <span class="token comment"># cmake补丁等级, 如2.8.6中的6</span>
+PROJECT_NAME                <span class="token comment"># 返回通过PROJECT定义的项目名称</span>
+CMAKE_C_COMPILE             <span class="token comment"># C编译器, 默认/usr/bin/gcc</span>
+CMAKE_CXX_COMPILE           <span class="token comment"># C++编译器, 默认/usr/bin/g++</span>
+CMAKE_C_FLAGS               <span class="token comment"># 编译C文件时的选项, 默认为空, 可通过set添加, 如: set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -O2 -g")</span>
+CMAKE_CXX_FLAGS             <span class="token comment"># 编译C++文件时的选项, 类似CMAKE_C_FLAGS</span>
+CMAKE_INCLUDE_PATH          <span class="token comment"># 添加头文件搜索路径, 默认为空; 配合find_file()以及find_path()使用</span>
+CMAKE_LIBRARY_PATH          <span class="token comment"># 添加库文件搜索路径, 默认为空; 配合find_library()使用</span>
+CMAKE_INSTALL_PREFIX        <span class="token comment"># 定义cmake安装的路径, 默认/usr/local</span>
+PROJECT_BINARY_DIR          <span class="token comment"># 运行cmake命令的目录. 通常是${PROJECT_SOURCE_DIR}/build, 同CMAKE_BINARY_DIR, &lt;projectname&gt;_BINARY_DIR</span>
+PROJECT_SOURCE_DIR          <span class="token comment"># 工程的根目录, 即源码所在目录; 同CMAKE_SOURCE_DIR, &lt;projectname&gt;_SOURCE_DIR</span>
+CMAKE_CURRENT_SOURCE_DIR    <span class="token comment"># 当前处理的CMakeList.txt所在的路径</span>
+CMAKE_CURRENT_BINARY_DIR    <span class="token comment"># target编译目录. set(EXECUTABLE_OUTPUT_PATH)不会影响此变量, 仅改变最终目标文件的存储路径</span>
+CMAKE_BUILD_TYPE            <span class="token comment"># 控制构建类型: None(default), Debug(生成调试信息), Release(发布版本). 此变量不会在configure的时候自动初始化, 需手动设置; 可在cmake时指定: cmake -DCMAKE_BUILD_TYPE=Debug</span>
+BUILD_SHARED_LIBS           <span class="token comment"># 将所有程序库的target设置为共享库. 如果未设置, 默认编译生成静态库</span>
+EXECUTABLE_OUTPUT_PATH      <span class="token comment"># 定义目标二进制可执行文件的存放位置, 默认为空</span>
+LIBRARY_OUTPUT_PATH         <span class="token comment"># 定义目标链接库文件的存放位置, 默认为空</span>
+</code></pre><h5 id="32-函数">3.2. 函数 </h5>
+<p>CMake大部分操作都是通过调用函数并传参实现的，包括变量定义、添加头文件路径、设置目标文件的名称等。常用函数如下：</p>
+<pre data-role="codeBlock" data-info="cmake" class="language-cmake cmake"><code><span class="token comment"># 最小版本要求</span>
+<span class="token keyword keyword-cmake_minimum_required">cmake_minimum_required</span><span class="token punctuation">(</span><span class="token property">VERSION</span> <span class="token number">3.0</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 设置工程名, 将影响PROJECT_SOURCE_DIR, PROJECT_BINARY_DIR, PROJECT_NAME</span>
+<span class="token keyword keyword-project">project</span><span class="token punctuation">(</span>&lt;project_name<span class="token punctuation">&gt;</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 将符合pattern格式的文件存储到var. </span>
+<span class="token comment"># GLOB表示仅当前路径; GLOB_RECURSE表示当前路径及其子路径</span>
+<span class="token keyword keyword-file">file</span><span class="token punctuation">(</span>GLOB/GLOB_SOURCE &lt;var<span class="token punctuation">&gt;</span> &lt;pattern<span class="token punctuation">&gt;</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 搜索dir路径下所有的源文件, 保存到var</span>
+<span class="token keyword keyword-aux_source_directory">aux_source_directory</span><span class="token punctuation">(</span>&lt;dir<span class="token punctuation">&gt;</span>, &lt;var<span class="token punctuation">&gt;</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 将源文件集合sources添加到静态(STATIC)/动态(SHARED)库编译选项, 由var变量表示</span>
+<span class="token keyword keyword-add_library">add_library</span><span class="token punctuation">(</span>&lt;var<span class="token punctuation">&gt;</span> <span class="token namespace">STATIC</span>/<span class="token namespace">SHARED</span> <span class="token punctuation">${</span>sources<span class="token punctuation">}</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 将源文件集合sources添加到可执行程序编译选项, 由var变量表示</span>
+<span class="token keyword keyword-add_executable">add_executable</span><span class="token punctuation">(</span>&lt;var<span class="token punctuation">&gt;</span> <span class="token punctuation">${</span>sources<span class="token punctuation">}</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 指定头文件路径</span>
+<span class="token keyword keyword-include_directories">include_directories</span><span class="token punctuation">(</span>&lt;dirs<span class="token punctuation">&gt;</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 为特定的target指定头文件路径</span>
+<span class="token keyword keyword-target_include_directories">target_include_directories</span><span class="token punctuation">(</span>&lt;target<span class="token punctuation">&gt;</span> <span class="token namespace">PUBLIC</span>/<span class="token namespace">INTERFACE</span>/<span class="token namespace">PRIVATE</span> &lt;iterms<span class="token punctuation">&gt;</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 链接库(库当前不存在, 需在make阶段生成)</span>
+<span class="token keyword keyword-link_libraries">link_libraries</span><span class="token punctuation">(</span>&lt;iterms<span class="token punctuation">&gt;</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 链接库(库已存在)</span>
+<span class="token function">find_libraries</span><span class="token punctuation">(</span>&lt;iterms<span class="token punctuation">&gt;</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 为特定的target指定链接库</span>
+<span class="token keyword keyword-target_link_libraries">target_link_libraries</span><span class="token punctuation">(</span>&lt;target<span class="token punctuation">&gt;</span> &lt;iterms<span class="token punctuation">&gt;</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 使target目标依赖于target-main目标, 以保证target-main在target之前创建</span>
+<span class="token keyword keyword-add_dependencies">add_dependencies</span><span class="token punctuation">(</span>&lt;target<span class="token punctuation">&gt;</span> &lt;target-main<span class="token punctuation">&gt;</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 子目录, 用于编译时向下推进: 故子目录下必须含有CMakeLists.txt文件</span>
+<span class="token function">add_subdirectories</span><span class="token punctuation">(</span>&lt;dir<span class="token punctuation">&gt;</span><span class="token punctuation">)</span>
+
+<span class="token comment"># aaa路径下xxx.cmake的内容将被直接包含进来</span>
+<span class="token keyword keyword-include">include</span><span class="token punctuation">(</span>&lt;aaa/xxx.cmake<span class="token punctuation">&gt;</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 效果同include(aaa/xxx.cmake)</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">CMAKE_MODULE_PATH</span> <span class="token punctuation">${</span><span class="token variable">CMAKE_MODULE_PATH</span><span class="token punctuation">}</span> aaa<span class="token punctuation">)</span>
+<span class="token keyword keyword-include">include</span><span class="token punctuation">(</span>&lt;xxx<span class="token punctuation">&gt;</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 定义并设置变量的值</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span>&lt;var<span class="token punctuation">&gt;</span> &lt;value<span class="token punctuation">&gt;</span> ...<span class="token punctuation">)</span>
+
+<span class="token comment"># CACHE可以将变量定义在缓存文件CmakeCache.txt中, 下次编译时可读取</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span>&lt;var<span class="token punctuation">&gt;</span> &lt;value<span class="token punctuation">&gt;</span> ... <span class="token variable">CACHE</span> &lt;type<span class="token punctuation">&gt;</span> &lt;docstring<span class="token punctuation">&gt;</span> FORCE<span class="token punctuation">)</span>
+
+<span class="token comment"># 定义选项option_name, 可在编译时改变选项值, 如: cmake .. -Doption_name=ON</span>
+<span class="token function">add_option</span><span class="token punctuation">(</span>&lt;option_name<span class="token punctuation">&gt;</span> <span class="token boolean">ON</span>/<span class="token boolean">OFF</span><span class="token punctuation">)</span>
+
+<span class="token comment"># msg为打印信息; 此外效果同add_option</span>
+<span class="token keyword keyword-option">option</span><span class="token punctuation">(</span>&lt;option_name<span class="token punctuation">&gt;</span> <span class="token string">"msg"</span> <span class="token boolean">ON</span>/<span class="token boolean">OFF</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 添加编译参数, args可为: -g -Wall -std=c++11 -fexec-charset=GB2312 ...</span>
+<span class="token function">add_compile_option</span><span class="token punctuation">(</span>&lt;args<span class="token punctuation">&gt;</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 条件语句, ()内容为条件变量</span>
+<span class="token keyword keyword-if">if</span><span class="token punctuation">(</span>&lt;cond<span class="token punctuation">&gt;</span><span class="token punctuation">)</span> ... <span class="token keyword keyword-else">else</span><span class="token punctuation">(</span><span class="token punctuation">)</span> ... <span class="token keyword keyword-endif">endif</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 循环体, 可将每个dir路径取出, 存到var</span>
+<span class="token keyword keyword-foreach">foreach</span><span class="token punctuation">(</span>&lt;var<span class="token punctuation">&gt;</span> &lt;dirs<span class="token punctuation">&gt;</span><span class="token punctuation">)</span> ... <span class="token keyword keyword-endforeach">endforeach</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 打印, fmt用法类似printf. </span>
+<span class="token comment"># 例: message(STATUS "CMAKE_SYSTEM_PROCESSOR is: " ${CMAKE_SYSTEM_PROCESSOR})</span>
+<span class="token keyword keyword-message">message</span><span class="token punctuation">(</span>STATUS &lt;fmt ...<span class="token punctuation">&gt;</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 添加宏, 如: add_definitions(-DDEBUG)</span>
+<span class="token keyword keyword-add_definitions">add_definitions</span><span class="token punctuation">(</span>-D&lt;macro<span class="token punctuation">&gt;</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 设置iterm的属性, 比如名字(OUTPUT_NAME)</span>
+<span class="token keyword keyword-set_target_properties">set_target_properties</span><span class="token punctuation">(</span>&lt;iterm<span class="token punctuation">&gt;</span> <span class="token namespace">PROPERTIES</span> <span class="token property">OUTPUT_NAME</span> <span class="token string">"name"</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 获取绝对路径名, 将dir对应的绝对路径保存到var</span>
+<span class="token keyword keyword-get_filename_component">get_filename_component</span><span class="token punctuation">(</span>&lt;var<span class="token punctuation">&gt;</span> &lt;dir<span class="token punctuation">&gt;</span> ABSOLUTE<span class="token punctuation">)</span>
+
+<span class="token comment"># 伪目标target, 操作命令为opt, 可以有多个opt, 但需要COMMAND来指定; </span>
+<span class="token comment"># COMMENT为运行命令时的打印输出</span>
+<span class="token keyword keyword-add_custom_target">add_custom_target</span><span class="token punctuation">(</span>&lt;target<span class="token punctuation">&gt;</span> COMMAND &lt;opt<span class="token punctuation">&gt;</span> ... COMMENT <span class="token string">"msg"</span><span class="token punctuation">)</span>
+</code></pre><h5 id="33-伪目标">3.3. 伪目标 </h5>
+<p>CMake的伪目标最终就是Makefile的伪目标，通过前面的函数介绍，可知add_custom_target就是配置伪目标的具体函数。看几个例子：</p>
+<ul>
+<li>伪目标：make self-clean</li>
+</ul>
+<pre data-role="codeBlock" data-info="cmake" class="language-cmake cmake"><code><span class="token keyword keyword-add_custom_target">add_custom_target</span><span class="token punctuation">(</span>
+    self-clean
+    COMMAND make clean
+    COMMAND rm -rf <span class="token punctuation">${</span><span class="token variable">EXECUTABLE_OUTPUT_PATH</span><span class="token punctuation">}</span>/*
+    COMMAND rm -rf <span class="token punctuation">${</span>EXECUTABLE_ABOVE_DIR<span class="token punctuation">}</span>/<span class="token punctuation">${</span><span class="token variable">PROJECT_NAME</span><span class="token punctuation">}</span>
+    COMMENT <span class="token string">"make clean self"</span>
+<span class="token punctuation">)</span>
+</code></pre><ul>
+<li>伪目标：make distclean</li>
+</ul>
+<pre data-role="codeBlock" data-info="cmake" class="language-cmake cmake"><code><span class="token comment"># DEPENDS: make distclean依赖于 make self-clean, </span>
+<span class="token comment">#       ===&gt; 故当执行make distclean时, make self-clean也会执行</span>
+<span class="token keyword keyword-add_custom_target">add_custom_target</span><span class="token punctuation">(</span>
+    distclean
+    COMMAND rm -rf <span class="token punctuation">${</span><span class="token variable">PROJECT_BINARY_DIR</span><span class="token punctuation">}</span>/*
+    COMMENT <span class="token string">"make clean all output files"</span>
+    <span class="token property">DEPENDS</span> self-clean                                                  
+<span class="token punctuation">)</span>
+</code></pre><ul>
+<li>编译时同时运行的命令，在可执行文件生成后转化为.bin</li>
+</ul>
+<pre data-role="codeBlock" data-info="cmake" class="language-cmake cmake"><code><span class="token comment"># TARGET: POST_BUILD, 在执行TARGET中的所有其它规则后运行</span>
+<span class="token keyword keyword-add_custom_command">add_custom_command</span><span class="token punctuation">(</span>
+    TARGET <span class="token punctuation">${</span><span class="token variable">PROJECT_NAME</span><span class="token punctuation">}</span>                  
+    POST_BUILD
+    COMMAND <span class="token punctuation">${</span><span class="token variable">CMAKE_OBJCOPY</span><span class="token punctuation">}</span> -O binary \
+        <span class="token punctuation">${</span>EXECUTABLE_TARGET_OBJ<span class="token punctuation">}</span> <span class="token punctuation">${</span>EXECUTABLE_TARGET_OBJ<span class="token punctuation">}</span>.bin
+    COMMENT <span class="token string">"Output binary file"</span>
+<span class="token punctuation">)</span>
+</code></pre><ul>
+<li>伪目标：拷贝可执行文件（编译时运行）</li>
+</ul>
+<pre data-role="codeBlock" data-info="cmake" class="language-cmake cmake"><code><span class="token comment"># ALL: 编译(make all)过程中同步执行, 可以不用手动敲make copy</span>
+<span class="token keyword keyword-add_custom_target">add_custom_target</span><span class="token punctuation">(</span>
+    copy
+    ALL                                                                 
+    COMMAND cp <span class="token punctuation">${</span>EXECUTABLE_TARGET_OBJ<span class="token punctuation">}</span>     <span class="token punctuation">${</span>EXECUTABLE_ABOVE_DIR<span class="token punctuation">}</span>
+    COMMAND cp <span class="token punctuation">${</span>EXECUTABLE_TARGET_OBJ<span class="token punctuation">}</span>.bin <span class="token punctuation">${</span>EXECUTABLE_ABOVE_DIR<span class="token punctuation">}</span>
+<span class="token punctuation">)</span>
+</code></pre><p>最后通过一个简单的示例来了解CMake的配置过程。为了便于比较，还是使用这个工程：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>.
+├── build
+├── CMakeLists.txt
+├── dir1
+│&nbsp;&nbsp; ├── 1.c
+│&nbsp;&nbsp; ├── 2.c
+│&nbsp;&nbsp; ├── 3.c
+│&nbsp;&nbsp; ├── 4.c
+│&nbsp;&nbsp; └── 5.c
+├── dir2
+│&nbsp;&nbsp; ├── a.c
+│&nbsp;&nbsp; ├── b.c
+│&nbsp;&nbsp; └── dir3
+│&nbsp;&nbsp;     ├── 1.h
+│&nbsp;&nbsp;     ├── 2.h
+│&nbsp;&nbsp;     ├── 3.h
+│&nbsp;&nbsp;     └── 4.c
+└── main.c
+</code></pre><p>这次我们新增了CMake脚本“CMakeLists.txt”，并创建了一个build目录，用来存放cmake带来的编译中间文件，以及cmake的cache数据。打开CMakeLists.txt，写入以下编译脚本：</p>
+<pre data-role="codeBlock" data-info="cmake" class="language-cmake cmake"><code><span class="token comment">#</span>
+<span class="token comment"># CMakeLists.txt</span>
+<span class="token comment">#</span>
+<span class="token comment"># author:      Yang Yujun</span>
+<span class="token comment"># created on:  2024.10.09</span>
+
+<span class="token comment"># 最小支持系统版本</span>
+<span class="token keyword keyword-cmake_minimum_required">cmake_minimum_required</span><span class="token punctuation">(</span><span class="token property">VERSION</span> <span class="token number">3.0</span> FATAL_ERROR<span class="token punctuation">)</span>
+
+<span class="token comment"># 编译信息</span>
+<span class="token comment"># 必须放在cmake_minimum_required之后, project之前)</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span>ARCH                    x86-x64<span class="token punctuation">)</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token property">TYPE</span>                    amd<span class="token punctuation">)</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span>VENDOR                  r5600u<span class="token punctuation">)</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span>COMPILER_VER            gcc-<span class="token number">11.3.0</span><span class="token punctuation">)</span>
+
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">CMAKE_SYSTEM_NAME</span>       <span class="token string">"Linux"</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">CMAKE_SYSTEM_PROCESSOR</span>  <span class="token string">"x86"</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">CMAKE_C_COMPILER</span>        gcc<span class="token punctuation">)</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">CMAKE_CXX_COMPILER</span>      g++<span class="token punctuation">)</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">CMAKE_OBJCOPY</span>           objcopy<span class="token punctuation">)</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">CMAKE_OBJDUMP</span>           objdump<span class="token punctuation">)</span>
+
+<span class="token comment"># 通用名称</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">PROJECT_NAME</span>            main<span class="token punctuation">)</span>
+
+<span class="token comment"># 目标文件名</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span>PROJECT_EXEC_FILE       <span class="token punctuation">${</span><span class="token variable">PROJECT_NAME</span><span class="token punctuation">}</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 工程名</span>
+<span class="token keyword keyword-project">project</span><span class="token punctuation">(</span><span class="token punctuation">${</span>PROJECT_EXEC_FILE<span class="token punctuation">}</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 允许编译时输出详细过程信息</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">CMAKE_VERBOSE_MAKEFILE</span> <span class="token boolean">ON</span><span class="token punctuation">)</span>
+<span class="token comment"># 支持语言: C/C++, 汇编</span>
+<span class="token keyword keyword-enable_language">enable_language</span><span class="token punctuation">(</span>C CXX ASM<span class="token punctuation">)</span>
+
+<span class="token comment"># 开关, 允许cmake时传入宏CMAKE_BUILD_TYPE, 可选debug或release</span>
+<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">NOT</span> <span class="token variable">CMAKE_BUILD_TYPE</span> <span class="token operator">STREQUAL</span> <span class="token string">"debug"</span><span class="token punctuation">)</span>
+    <span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">CMAKE_BUILD_TYPE</span> release <span class="token variable">CACHE</span> STRING <span class="token string">"Build Type"</span> FORCE<span class="token punctuation">)</span>
+<span class="token keyword keyword-else">else</span> <span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">CMAKE_BUILD_TYPE</span> debug <span class="token variable">CACHE</span> STRING <span class="token string">"Build Type"</span> FORCE<span class="token punctuation">)</span>
+<span class="token keyword keyword-endif">endif</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 设置编译选项: gcc ${CMAKE_C_FLAGS} -o $@ $&lt;</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">CMAKE_C_FLAGS</span> <span class="token string">"<span class="token interpolation"><span class="token punctuation">${</span><span class="token variable">CMAKE_C_FLAGS</span><span class="token punctuation">}</span></span> -g3 -O0 -Wall"</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">CMAKE_C_FLAGS</span> <span class="token string">"<span class="token interpolation"><span class="token punctuation">${</span><span class="token variable">CMAKE_C_FLAGS</span><span class="token punctuation">}</span></span> -Wl,--build-id=none"</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">CMAKE_C_FLAGS</span> <span class="token string">"<span class="token interpolation"><span class="token punctuation">${</span><span class="token variable">CMAKE_C_FLAGS</span><span class="token punctuation">}</span></span> -Wundef"</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">CMAKE_C_FLAGS</span> <span class="token string">"<span class="token interpolation"><span class="token punctuation">${</span><span class="token variable">CMAKE_C_FLAGS</span><span class="token punctuation">}</span></span> -Wstrict-prototypes"</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">CMAKE_C_FLAGS</span> <span class="token string">"<span class="token interpolation"><span class="token punctuation">${</span><span class="token variable">CMAKE_C_FLAGS</span><span class="token punctuation">}</span></span> -Wno-trigraphs"</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">CMAKE_C_FLAGS</span> <span class="token string">"<span class="token interpolation"><span class="token punctuation">${</span><span class="token variable">CMAKE_C_FLAGS</span><span class="token punctuation">}</span></span> -fno-strict-aliasing"</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">CMAKE_C_FLAGS</span> <span class="token string">"<span class="token interpolation"><span class="token punctuation">${</span><span class="token variable">CMAKE_C_FLAGS</span><span class="token punctuation">}</span></span> -fno-common"</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">CMAKE_C_FLAGS</span> <span class="token string">"<span class="token interpolation"><span class="token punctuation">${</span><span class="token variable">CMAKE_C_FLAGS</span><span class="token punctuation">}</span></span> -Werror-implicit-function-declaration"</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">CMAKE_C_FLAGS</span> <span class="token string">"<span class="token interpolation"><span class="token punctuation">${</span><span class="token variable">CMAKE_C_FLAGS</span><span class="token punctuation">}</span></span> -fno-tree-scev-cprop"</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 头文件路径</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span>include_dirs
+    <span class="token punctuation">${</span><span class="token variable">PROJECT_SOURCE_DIR</span><span class="token punctuation">}</span>/dir2/dir3
+<span class="token punctuation">)</span>
+
+<span class="token comment"># 源文件路径</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span>source_dirs
+    <span class="token punctuation">${</span><span class="token variable">PROJECT_SOURCE_DIR</span><span class="token punctuation">}</span>
+    <span class="token punctuation">${</span><span class="token variable">PROJECT_SOURCE_DIR</span><span class="token punctuation">}</span>/dir1
+    <span class="token punctuation">${</span><span class="token variable">PROJECT_SOURCE_DIR</span><span class="token punctuation">}</span>/dir2
+    <span class="token punctuation">${</span><span class="token variable">PROJECT_SOURCE_DIR</span><span class="token punctuation">}</span>/dir2/dir3
+<span class="token punctuation">)</span>
+
+<span class="token comment"># 设置目标文件路径 (直接放在工程路径下)</span>
+<span class="token keyword keyword-set">set</span><span class="token punctuation">(</span><span class="token variable">EXECUTABLE_OUTPUT_PATH</span>  <span class="token punctuation">${</span><span class="token variable">PROJECT_SOURCE_DIR</span><span class="token punctuation">}</span><span class="token punctuation">)</span>
+
+<span class="token comment"># CMAKE_SOURCE_DIR:         CMakeLists.txt所在路径(也等于: PROJECT_SOURCE_DIR)</span>
+<span class="token comment"># PROJECT_SOURCE_DIR:       工程路径</span>
+<span class="token comment"># PROJECT_BINARY_DIR:       Makefile所在路径 (一般位于"PROJECT_SOURCE_DIR/build")</span>
+<span class="token comment"># EXECUTABLE_OUTPUT_PATH:   输出文件存放路径</span>
+<span class="token keyword keyword-message">message</span><span class="token punctuation">(</span>STATUS <span class="token string">"CMAKE_SYSTEM_PROCESSOR is: "</span> <span class="token punctuation">${</span><span class="token variable">CMAKE_SYSTEM_PROCESSOR</span><span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-message">message</span><span class="token punctuation">(</span>STATUS <span class="token string">"CMAKE_SYSTEM_NAME      is: "</span> <span class="token punctuation">${</span><span class="token variable">CMAKE_SYSTEM_NAME</span><span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-message">message</span><span class="token punctuation">(</span>STATUS <span class="token string">"CMAKE_SOURCE_DIR       is: "</span> <span class="token punctuation">${</span><span class="token variable">CMAKE_SOURCE_DIR</span><span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-message">message</span><span class="token punctuation">(</span>STATUS <span class="token string">"PROJECT_SOURCE_DIR     is: "</span> <span class="token punctuation">${</span><span class="token variable">PROJECT_SOURCE_DIR</span><span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-message">message</span><span class="token punctuation">(</span>STATUS <span class="token string">"PROJECT_BINARY_DIR     is: "</span> <span class="token punctuation">${</span><span class="token variable">PROJECT_BINARY_DIR</span><span class="token punctuation">}</span><span class="token punctuation">)</span>
+<span class="token keyword keyword-message">message</span><span class="token punctuation">(</span>STATUS <span class="token string">"EXECUTABLE_OUTPUT_PATH is: "</span> <span class="token punctuation">${</span><span class="token variable">EXECUTABLE_OUTPUT_PATH</span><span class="token punctuation">}</span><span class="token punctuation">)</span>
+
+<span class="token comment"># ----------------------------------------------------------------</span>
+<span class="token comment">#                           CMake</span>
+<span class="token comment"># ----------------------------------------------------------------</span>
+<span class="token comment"># 补充编译选项: 以gb2312编码输出</span>
+<span class="token keyword keyword-add_compile_options">add_compile_options</span><span class="token punctuation">(</span>-fexec-charset=GB2312<span class="token punctuation">)</span>
+
+<span class="token comment"># 添加宏, 可传给各个源文件</span>
+<span class="token keyword keyword-option">option</span><span class="token punctuation">(</span>USER_DEFINE <span class="token string">"Define User Command"</span> on<span class="token punctuation">)</span>
+<span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>USER_DEFINE<span class="token punctuation">)</span>
+    <span class="token keyword keyword-add_definitions">add_definitions</span><span class="token punctuation">(</span>-DCONFIG_ARCH=x86<span class="token punctuation">)</span>
+<span class="token keyword keyword-endif">endif</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+<span class="token comment"># add_subdirectory()</span>
+
+<span class="token comment"># 包含头文件路径</span>
+<span class="token keyword keyword-include_directories">include_directories</span><span class="token punctuation">(</span><span class="token punctuation">${</span>include_dirs<span class="token punctuation">}</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 包含标准库源文件路径 (一般是.a或.so)</span>
+<span class="token keyword keyword-link_directories">link_directories</span><span class="token punctuation">(</span>/usr/lib 
+                   /lib<span class="token punctuation">)</span>
+
+<span class="token comment"># 逐个取出源文件 (.c)</span>
+<span class="token comment"># aux_source_directory每次只能添加一个路径</span>
+<span class="token keyword keyword-foreach">foreach</span> <span class="token punctuation">(</span>item <span class="token punctuation">${</span>source_dirs<span class="token punctuation">}</span><span class="token punctuation">)</span>
+    <span class="token keyword keyword-aux_source_directory">aux_source_directory</span><span class="token punctuation">(</span><span class="token punctuation">${</span>item<span class="token punctuation">}</span> sources<span class="token punctuation">)</span>
+<span class="token keyword keyword-endforeach">endforeach</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 打印源文件集合</span>
+<span class="token comment"># message(STATUS "sources  is: " ${sources})</span>
+
+<span class="token comment"># 添加到可执行文件的编译依赖中</span>
+<span class="token keyword keyword-add_executable">add_executable</span><span class="token punctuation">(</span><span class="token punctuation">${</span>PROJECT_EXEC_FILE<span class="token punctuation">}</span> <span class="token punctuation">${</span>sources<span class="token punctuation">}</span><span class="token punctuation">)</span>
+
+<span class="token comment"># 链接库</span>
+<span class="token keyword keyword-target_link_libraries">target_link_libraries</span><span class="token punctuation">(</span><span class="token punctuation">${</span>PROJECT_EXEC_FILE<span class="token punctuation">}</span> -lc -lm -lgcc<span class="token punctuation">)</span>
+
+<span class="token comment"># 伪目标 .PHONY: self-clean (delete .elf, .img, .dis)</span>
+<span class="token keyword keyword-add_custom_target">add_custom_target</span><span class="token punctuation">(</span>
+    self-clean
+    COMMAND make clean
+    COMMAND rm -rf <span class="token punctuation">${</span><span class="token variable">EXECUTABLE_OUTPUT_PATH</span><span class="token punctuation">}</span>/<span class="token punctuation">${</span>PROJECT_EXEC_FILE<span class="token punctuation">}</span>
+    COMMENT <span class="token string">"make clean self"</span>
+<span class="token punctuation">)</span>
+
+<span class="token comment"># 伪目标 .PHONY: distclean (delete build/*)</span>
+<span class="token comment"># 依赖于self-clean, 故self-clean也会一起执行</span>
+<span class="token keyword keyword-add_custom_target">add_custom_target</span><span class="token punctuation">(</span>
+    distclean
+    COMMAND rm -rf <span class="token punctuation">${</span><span class="token variable">PROJECT_BINARY_DIR</span><span class="token punctuation">}</span>/*
+    COMMENT <span class="token string">"make clean all output files"</span>
+    <span class="token property">DEPENDS</span> self-clean
+<span class="token punctuation">)</span>
+
+<span class="token comment"># end of file</span>
+</code></pre><p>保存CMakeLists.txt，在build目录右键打开终端，此时路径处于build目录下，输入：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>cmake <span class="token assign-left variable">CMAKE_BUILD_TYPE</span><span class="token operator">=</span>debug <span class="token punctuation">..</span>
+</code></pre><p>build目录下将自动生成一个Makefile文件，直接再输入“make”命令即可启动编译。</p>
+
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>

@@ -1,0 +1,979 @@
+<!DOCTYPE html><html><head>
+      <title>19_摄像头与图像处理</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:////home/heavenfox/.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.8.22/crossnote/dependencies/katex/katex.min.css">
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script>
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<h1 align="center">第19章 摄像头与图像处理</h1>
+<p align="center">作者：杨雨俊（Night-Rain.Yang）</p>
+<hr>
+<p><strong><a href="00_%E7%9B%AE%E5%BD%95.html"># 点击此处回到上层目录</a></strong></p>
+<hr>
+<p><strong>目录</strong></p>
+<ul>
+<li><a href="#1-v4l2">1. v4l2</a>
+<ul>
+<li><a href="#11-video_device">1.1. video_device</a></li>
+<li><a href="#12-v4l2_device%E4%B8%8Ev4l2_subdev">1.2. v4l2_device与v4l2_subdev</a></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h4 id="1-v4l2">1. v4l2 </h4>
+<p>video for linux 2，简称v4l2，是linux2.0版本后出现的视频驱动框架。和显示屏驱动framebuffer一样，这是一个字符设备驱动，负责应用层和驱动层的中间过程。<br>
+应用层或许比较通俗易懂，可以从应用程序入手。且看示例：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-struct">struct</span> <span class="token class-name">camera_info</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span> fd<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> width<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> height<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">camera_data</span> data<span class="token punctuation">[</span>CAMERA_BUFF_COUNT<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> data_lenth<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-void">void</span> <span class="token operator">*</span>rgb_data<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> data_size<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_capability</span> v4l2_cap<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_format</span> v4l2_fmt<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_fmtdesc</span> v4l2_desc<span class="token punctuation">;</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">IS_PTR_ERR</span><span class="token expression"><span class="token punctuation">(</span>ptr<span class="token punctuation">)</span>             <span class="token punctuation">(</span><span class="token operator">!</span><span class="token punctuation">(</span>ptr<span class="token punctuation">)</span> <span class="token operator">||</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>ptr<span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token punctuation">(</span><span class="token keyword keyword-void">void</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token operator">~</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span></span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">CAMERA_BUFF_COUNT</span>           <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span></span></span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> <span class="token function">cameraAppInit</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">camera_info</span> <span class="token operator">*</span>camera<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span> fd<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_capability</span> v4l2_cap<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_format</span> v4l2_fmt<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_fmtdesc</span> v4l2_desc<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_requestbuffers</span> v4l2_req<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_buffer</span> v4l2_buf<span class="token punctuation">;</span>
+    bool isSupportCap<span class="token punctuation">,</span> isSupportStream<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> type<span class="token punctuation">,</span> width<span class="token punctuation">,</span> height<span class="token punctuation">;</span>
+    <span class="token keyword keyword-void">void</span> <span class="token operator">*</span>buffer<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> buffer_size<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> ret<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">IS_PTR_ERR</span><span class="token punctuation">(</span>camera<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span>ENOMEM<span class="token punctuation">;</span>
+
+    fd <span class="token operator">=</span> <span class="token function">open</span><span class="token punctuation">(</span><span class="token string">"/dev/video0"</span><span class="token punctuation">,</span> O_RDWR<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>fd <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span>ENODEV<span class="token punctuation">;</span>
+
+    <span class="token function">memset</span><span class="token punctuation">(</span>camera<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token operator">*</span>camera<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/*!&lt; ----------------------------------------------------------------- */</span>
+    <span class="token comment">/*!&lt; 1. 查询摄像头基本信息: 版本, 驱动名称, 总线名称, ... */</span>
+    ret <span class="token operator">=</span> <span class="token function">ioctl</span><span class="token punctuation">(</span>fd<span class="token punctuation">,</span> VIDIOC_QUERYCAP<span class="token punctuation">,</span> <span class="token operator">&amp;</span>v4l2_cap<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-goto">goto</span> fail<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 是否支持图像捕获 */</span>
+    isSupportCap <span class="token operator">=</span> <span class="token operator">!</span><span class="token operator">!</span><span class="token punctuation">(</span>v4l2_cap<span class="token punctuation">.</span>capabilities <span class="token operator">&amp;</span> V4L2_CAP_VIDEO_CAPTURE<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token comment">/* 是否支持流输出 */</span>
+    isSupportStream <span class="token operator">=</span> <span class="token operator">!</span><span class="token operator">!</span><span class="token punctuation">(</span>v4l2_cap<span class="token punctuation">.</span>capabilities <span class="token operator">&amp;</span> V4L2_CAP_STREAMING<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>isSupportCap <span class="token operator">||</span> <span class="token operator">!</span>isSupportStream<span class="token punctuation">)</span>
+        <span class="token keyword keyword-goto">goto</span> fail<span class="token punctuation">;</span>
+
+    <span class="token function">printf</span><span class="token punctuation">(</span><span class="token string">"driver name: %s, card name: %s, bus info: %s, version: %d\n"</span><span class="token punctuation">,</span>
+        v4l2_cap<span class="token punctuation">.</span>driver<span class="token punctuation">,</span> v4l2_cap<span class="token punctuation">.</span>card<span class="token punctuation">,</span> v4l2_cap<span class="token punctuation">.</span>bus_info<span class="token punctuation">,</span> v4l2_cap<span class="token punctuation">.</span>version<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/*!&lt; ----------------------------------------------------------------- */</span>
+    <span class="token comment">/*!&lt; 2. 获取并设置摄像头参数: 如分辨率  */</span>
+    <span class="token comment">/* 获取图像格式: v4l2_pix_format */</span>
+    v4l2_fmt<span class="token punctuation">.</span>type <span class="token operator">=</span> V4L2_BUF_TYPE_VIDEO_CAPTURE<span class="token punctuation">;</span>
+
+    ret <span class="token operator">=</span> <span class="token function">ioctl</span><span class="token punctuation">(</span>fd<span class="token punctuation">,</span> VIDIOC_G_FMT<span class="token punctuation">,</span> <span class="token operator">&amp;</span>v4l2_fmt<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-goto">goto</span> fail<span class="token punctuation">;</span>
+
+    <span class="token comment">/* for example: 2K摄像头, width = 2560, height = 1440 */</span>
+    width <span class="token operator">=</span> v4l2_fmt<span class="token punctuation">.</span>fmt<span class="token punctuation">.</span>pix<span class="token punctuation">.</span>width<span class="token punctuation">;</span>
+    height <span class="token operator">=</span> v4l2_fmt<span class="token punctuation">.</span>fmt<span class="token punctuation">.</span>pix<span class="token punctuation">.</span>height<span class="token punctuation">;</span>
+
+    <span class="token comment">/*!&lt; ----------------------------------------------------------------- */</span>
+    <span class="token comment">/* 获取摄像头所支持的所有格式, 从index = 0开始, 返回负值结束 */</span>
+    v4l2_desc<span class="token punctuation">.</span>type <span class="token operator">=</span> V4L2_BUF_TYPE_VIDEO_CAPTURE<span class="token punctuation">;</span>
+    v4l2_desc<span class="token punctuation">.</span>index <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span><span class="token number">0</span> <span class="token operator">&lt;=</span> <span class="token function">ioctl</span><span class="token punctuation">(</span>fd<span class="token punctuation">,</span> VIDIOC_ENUM_FMT<span class="token punctuation">,</span> <span class="token operator">&amp;</span>v4l2_desc<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        v4l2_desc<span class="token punctuation">.</span>index<span class="token operator">++</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/*!&lt; ----------------------------------------------------------------- */</span>
+    <span class="token comment">/* 3. 申请数据缓冲队列 */</span>
+    v4l2_req<span class="token punctuation">.</span>type <span class="token operator">=</span> V4L2_BUF_TYPE_VIDEO_CAPTURE<span class="token punctuation">;</span>
+    v4l2_req<span class="token punctuation">.</span>memory <span class="token operator">=</span> V4L2_MEMORY_MMAP<span class="token punctuation">;</span>
+    v4l2_req<span class="token punctuation">.</span>count <span class="token operator">=</span> CAMERA_BUFF_COUNT<span class="token punctuation">;</span>
+
+    ret <span class="token operator">=</span> <span class="token function">ioctl</span><span class="token punctuation">(</span>fd<span class="token punctuation">,</span> VIDIOC_REQBUFS<span class="token punctuation">,</span> <span class="token operator">&amp;</span>v4l2_req<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-goto">goto</span> fail<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 缓冲队列项 */</span>
+    <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> v4l2_req<span class="token punctuation">.</span>count<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">memset</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>v4l2_buf<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span>v4l2_buf<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        v4l2_buf<span class="token punctuation">.</span>type <span class="token operator">=</span> v4l2_req<span class="token punctuation">.</span>type<span class="token punctuation">;</span>
+        v4l2_buf<span class="token punctuation">.</span>memory <span class="token operator">=</span> v4l2_req<span class="token punctuation">.</span>memory<span class="token punctuation">;</span>
+        v4l2_buf<span class="token punctuation">.</span>index <span class="token operator">=</span> i<span class="token punctuation">;</span>
+
+        <span class="token comment">/* 获取图像帧的信息: 如帧长度 */</span>
+        ret <span class="token operator">=</span> <span class="token function">ioctl</span><span class="token punctuation">(</span>fd<span class="token punctuation">,</span> VIDIOC_QUERYBUF<span class="token punctuation">,</span> <span class="token operator">&amp;</span>v4l2_buf<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span>
+            <span class="token keyword keyword-goto">goto</span> fail1<span class="token punctuation">;</span>
+
+        <span class="token comment">/* 映射到用户空间 */</span>
+        buffer <span class="token operator">=</span> <span class="token function">mmap</span><span class="token punctuation">(</span><span class="token constant">NULL</span><span class="token punctuation">,</span> v4l2_buf<span class="token punctuation">.</span>length<span class="token punctuation">,</span> 
+                    PROT_READ <span class="token operator">|</span> PROT_WRITE<span class="token punctuation">,</span> MAP_SHARED<span class="token punctuation">,</span> fd<span class="token punctuation">,</span> v4l2_buf<span class="token punctuation">.</span>m<span class="token punctuation">.</span>offset<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">IS_PTR_ERR</span><span class="token punctuation">(</span>buffer<span class="token punctuation">)</span><span class="token punctuation">)</span>
+            <span class="token keyword keyword-goto">goto</span> fail1<span class="token punctuation">;</span>
+
+        camera<span class="token operator">-&gt;</span>data<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>buffer <span class="token operator">=</span> buffer<span class="token punctuation">;</span>
+        camera<span class="token operator">-&gt;</span>data<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>buffer_size <span class="token operator">=</span> v4l2_buf<span class="token punctuation">.</span>length<span class="token punctuation">;</span>
+
+        <span class="token comment">/*  */</span>
+        ret <span class="token operator">=</span> <span class="token function">ioctl</span><span class="token punctuation">(</span>fd<span class="token punctuation">,</span> VIDIOC_QBUF<span class="token punctuation">,</span> <span class="token operator">&amp;</span>v4l2_buf<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span>
+            <span class="token keyword keyword-goto">goto</span> fail1<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">/*!&lt; ----------------------------------------------------------------- */</span>
+    <span class="token comment">/* 4. 开启视频流 */</span>
+    type <span class="token operator">=</span> V4L2_BUF_TYPE_VIDEO_CAPTURE<span class="token punctuation">;</span>
+
+    ret <span class="token operator">=</span> <span class="token function">ioctl</span><span class="token punctuation">(</span>fd<span class="token punctuation">,</span> VIDIOC_STREAMON<span class="token punctuation">,</span> <span class="token operator">&amp;</span>type<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-goto">goto</span> fail1<span class="token punctuation">;</span>
+
+    <span class="token comment">/*!&lt; ----------------------------------------------------------------- */</span>
+    camera<span class="token operator">-&gt;</span>fd <span class="token operator">=</span> fd<span class="token punctuation">;</span>
+    camera<span class="token operator">-&gt;</span>width <span class="token operator">=</span> width<span class="token punctuation">;</span>
+    camera<span class="token operator">-&gt;</span>height <span class="token operator">=</span> height<span class="token punctuation">;</span>
+    camera<span class="token operator">-&gt;</span>data_lenth <span class="token operator">=</span> v4l2_req<span class="token punctuation">.</span>count<span class="token punctuation">;</span>
+    <span class="token function">memcpy</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>camera<span class="token operator">-&gt;</span>v4l2_cap<span class="token punctuation">,</span> <span class="token operator">&amp;</span>v4l2_cap<span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span>v4l2_cap<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">memcpy</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>camera<span class="token operator">-&gt;</span>v4l2_desc<span class="token punctuation">,</span> <span class="token operator">&amp;</span>v4l2_desc<span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span>v4l2_desc<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">memcpy</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>camera<span class="token operator">-&gt;</span>v4l2_fmt<span class="token punctuation">,</span> <span class="token operator">&amp;</span>v4l2_fmt<span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span>v4l2_fmt<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+fail1<span class="token operator">:</span>
+    <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> camera<span class="token operator">-&gt;</span>data_lenth<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>camera<span class="token operator">-&gt;</span>data<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>buffer<span class="token punctuation">)</span>
+            <span class="token function">munmap</span><span class="token punctuation">(</span>camera<span class="token operator">-&gt;</span>data<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>buffer<span class="token punctuation">,</span> camera<span class="token operator">-&gt;</span>data<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">.</span>buffer_size<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+fail<span class="token operator">:</span>
+    <span class="token function">close</span><span class="token punctuation">(</span>fd<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span> <span class="token operator">-</span>EIO<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">/* 读取一帧图像, 并显示到屏幕 */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> <span class="token function">cameraAppReadBuffer</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">camera_info</span> <span class="token operator">*</span>camera<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_buffer</span> v4l2_buf<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> ret<span class="token punctuation">;</span>
+
+    <span class="token function">memset</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>v4l2_buf<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span>v4l2_buf<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    v4l2_buf<span class="token punctuation">.</span>type <span class="token operator">=</span> V4L2_BUF_TYPE_VIDEO_CAPTURE<span class="token punctuation">;</span>
+    v4l2_buf<span class="token punctuation">.</span>memory <span class="token operator">=</span> V4L2_MEMORY_MMAP<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 从帧缓冲队列中出队 */</span>
+    ret <span class="token operator">=</span> <span class="token function">ioctl</span><span class="token punctuation">(</span>camera<span class="token operator">-&gt;</span>fd<span class="token punctuation">,</span> VIDIOC_DQBUF<span class="token punctuation">,</span> <span class="token operator">&amp;</span>v4l2_buf<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span>EIO<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 转化一帧摄像头数据为rgb, 转存至camera-&gt;rgb_data; 并显示到屏幕 */</span>
+    <span class="token function">cameraYuvConvertRgb</span><span class="token punctuation">(</span>camera<span class="token punctuation">,</span> camera<span class="token operator">-&gt;</span>data<span class="token punctuation">[</span>v4l2_buf<span class="token punctuation">.</span>index<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">displayVideoToScreen</span><span class="token punctuation">(</span>camera<span class="token operator">-&gt;</span>rgb_data<span class="token punctuation">,</span> camera<span class="token operator">-&gt;</span>data_size<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 入队 */</span>
+    ret <span class="token operator">=</span> <span class="token function">ioctl</span><span class="token punctuation">(</span>camera<span class="token operator">-&gt;</span>fd<span class="token punctuation">,</span> VIDIOC_QBUF<span class="token punctuation">,</span> <span class="token operator">&amp;</span>v4l2_buf<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span>EIO<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p>使用了大量的ioctl来获取不同的信息，根据命令来选择：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* &lt;uapi/linux/videodev2.h&gt; */</span><span class="token operator">:</span>
+
+<span class="token comment">/* 查询设备的属性/能力/功能 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">VIDIOC_QUERYCAP</span>             <span class="token expression"><span class="token function">_IOR</span><span class="token punctuation">(</span></span><span class="token char">'V'</span><span class="token expression"><span class="token punctuation">,</span>  <span class="token number">0</span><span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_capability</span><span class="token punctuation">)</span></span></span>
+
+<span class="token comment">/* 列出设备支持的像素格式(RGB, YUYV, ...) */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">VIDIOC_ENUM_FMT</span>             <span class="token expression"><span class="token function">_IOWR</span><span class="token punctuation">(</span></span><span class="token char">'V'</span><span class="token expression"><span class="token punctuation">,</span>  <span class="token number">2</span><span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_fmtdesc</span><span class="token punctuation">)</span></span></span>
+
+<span class="token comment">/* 获取当前的帧格式信息, 如分辨率; 每一次ioctl只能获得一个信息, 使用时需要循环遍历 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">VIDIOC_G_FMT</span>                <span class="token expression"><span class="token function">_IOWR</span><span class="token punctuation">(</span></span><span class="token char">'V'</span><span class="token expression"><span class="token punctuation">,</span>  <span class="token number">4</span><span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_format</span><span class="token punctuation">)</span></span></span>
+
+<span class="token comment">/* 设置/改变帧格式 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">VIDIOC_S_FMT</span>                <span class="token expression"><span class="token function">_IOWR</span><span class="token punctuation">(</span></span><span class="token char">'V'</span><span class="token expression"><span class="token punctuation">,</span>  <span class="token number">5</span><span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_format</span><span class="token punctuation">)</span></span></span>
+
+<span class="token comment">/* 申请帧缓冲队列, 可指定队列中缓冲的个数 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">VIDIOC_REQBUFS</span>              <span class="token expression"><span class="token function">_IOWR</span><span class="token punctuation">(</span></span><span class="token char">'V'</span><span class="token expression"><span class="token punctuation">,</span>  <span class="token number">8</span><span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_requestbuffers</span><span class="token punctuation">)</span></span></span>
+
+<span class="token comment">/* 查询帧缓冲 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">VIDIOC_QUERYBUF</span>             <span class="token expression"><span class="token function">_IOWR</span><span class="token punctuation">(</span></span><span class="token char">'V'</span><span class="token expression"><span class="token punctuation">,</span>  <span class="token number">9</span><span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_buffer</span><span class="token punctuation">)</span></span></span>
+
+<span class="token comment">/* 帧缓冲入队 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">VIDIOC_QBUF</span>                 <span class="token expression"><span class="token function">_IOWR</span><span class="token punctuation">(</span></span><span class="token char">'V'</span><span class="token expression"><span class="token punctuation">,</span> <span class="token number">15</span><span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_buffer</span><span class="token punctuation">)</span></span></span>
+
+<span class="token comment">/* 帧缓冲出队 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">VIDIOC_DQBUF</span>                <span class="token expression"><span class="token function">_IOWR</span><span class="token punctuation">(</span></span><span class="token char">'V'</span><span class="token expression"><span class="token punctuation">,</span> <span class="token number">17</span><span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_buffer</span><span class="token punctuation">)</span></span></span>
+
+<span class="token comment">/* 开启视频采集 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">VIDIOC_STREAMON</span>             <span class="token expression"><span class="token function">_IOW</span><span class="token punctuation">(</span></span><span class="token char">'V'</span><span class="token expression"><span class="token punctuation">,</span> <span class="token number">18</span><span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span><span class="token punctuation">)</span></span></span>
+
+<span class="token comment">/* 关闭视频采集 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">VIDIOC_STREAMOFF</span>            <span class="token expression"><span class="token function">_IOW</span><span class="token punctuation">(</span></span><span class="token char">'V'</span><span class="token expression"><span class="token punctuation">,</span> <span class="token number">19</span><span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span><span class="token punctuation">)</span></span></span>
+
+<span class="token comment">/* 获取摄像头流参数 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">VIDIOC_G_PARM</span>               <span class="token expression"><span class="token function">_IOWR</span><span class="token punctuation">(</span></span><span class="token char">'V'</span><span class="token expression"><span class="token punctuation">,</span> <span class="token number">21</span><span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_streamparm</span><span class="token punctuation">)</span></span></span>
+
+<span class="token comment">/* 设置摄像头流参数 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">VIDIOC_S_PARM</span>               <span class="token expression"><span class="token function">_IOWR</span><span class="token punctuation">(</span></span><span class="token char">'V'</span><span class="token expression"><span class="token punctuation">,</span> <span class="token number">22</span><span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_streamparm</span><span class="token punctuation">)</span></span></span>
+
+<span class="token comment">/* 列出设备支持的视频采集分辨率 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">VIDIOC_ENUM_FRAMESIZES</span>      <span class="token expression"><span class="token function">_IOWR</span><span class="token punctuation">(</span></span><span class="token char">'V'</span><span class="token expression"><span class="token punctuation">,</span> <span class="token number">74</span><span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_frmsizeenum</span><span class="token punctuation">)</span></span></span>
+
+<span class="token comment">/* 列出设备支持的视频采集帧率(如60fps, 30fps, ...) */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">VIDIOC_ENUM_FRAMEINTERVALS</span>  <span class="token expression"><span class="token function">_IOWR</span><span class="token punctuation">(</span></span><span class="token char">'V'</span><span class="token expression"><span class="token punctuation">,</span> <span class="token number">75</span><span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_frmivalenum</span><span class="token punctuation">)</span></span></span>
+</code></pre><h5 id="11-video_device">1.1. video_device </h5>
+<p>内核有3个重要的结构体来描述v4l2：struct video_device，struct v4l2_device,，和struct v4l2_subdev。</p>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>video_device</td>
+<td>类似于framebuffer中的fb_info，misc中的miscdevice，是应用层到驱动层的接口，也就是video作为字符设备驱动，存放cdev结构体的所在。video_device给字符设备驱动架构又封装了一层，应用层经过cdev后便访问到它；故又为应用和内核空间之间数据流传输的媒介</td>
+</tr>
+<tr>
+<td>v4l2_device</td>
+<td>一个视频采集模块（摄像头）的主干，负责连接起各个v4l2_subdev。v4l2_device也是video_device的成员，而后者可以由次设备号得到，故：open -&gt; cdev -&gt; minor -&gt; video_device -&gt; v4l2_device</td>
+</tr>
+<tr>
+<td>v4l2_subdev</td>
+<td>各个摄像头接口的集合，包括摄像头传感器、音频、解码芯片、编码芯片等；将它们弄成不同的subdev。各个接口一般借助i2c或spi通信</td>
+</tr>
+</tbody>
+</table>
+<p>和framebuffer、输入设备、misc设备等一样，video设备亦是先占住注册掉一个主设备号，后续再基于这个主设备号分配次设备号。</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* &lt;include/media/v4l2-dev.h&gt; */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">VIDEO_MAJOR</span>             <span class="token expression"><span class="token number">81</span></span></span>
+
+<span class="token comment">/* drivers/media/v4l2-core/v4l2-dev.c */</span>
+<span class="token comment">/* 次设备号数量, 可分配次设备号: 0 ~ 255 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">VIDEO_NUM_DEVICES</span>       <span class="token expression"><span class="token number">256</span></span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">VIDEO_NAME</span>              <span class="token string">"video4linux"</span></span>
+
+<span class="token comment">/* 每个video_device对应一个次设备号, 存至此全局数组中. 类似framebuffer */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">video_device</span> <span class="token operator">*</span>video_device<span class="token punctuation">[</span>VIDEO_NUM_DEVICES<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+<span class="token comment">/*!
+ * 位图检索, 按照VFL_TYPE来排列; 每种type都有自己的次设备号数量限制, 不能超出范围;
+ * 该位图用于限制次设备号申请.
+ * 比如type1要求只能申请12 ~ 20之间的次设备号, 且目前0 ~ 20次设备号均已注册 ===&gt;
+ * 如果某个新设备是type1, 申请注册将引发失败, 即使21 ~ 255次设备号均处于空闲
+ */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">DECLARE_BITMAP</span><span class="token expression"><span class="token punctuation">(</span>name<span class="token punctuation">,</span>bits<span class="token punctuation">)</span>   <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span> name<span class="token punctuation">[</span><span class="token function">BITS_TO_LONGS</span><span class="token punctuation">(</span>bits<span class="token punctuation">)</span><span class="token punctuation">]</span></span></span>
+<span class="token keyword keyword-static">static</span> <span class="token function">DECLARE_BITMAP</span><span class="token punctuation">(</span>devnode_nums<span class="token punctuation">[</span>VFL_TYPE_MAX<span class="token punctuation">]</span><span class="token punctuation">,</span> VIDEO_NUM_DEVICES<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> __init <span class="token function">videodev_init</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token class-name">dev_t</span> dev <span class="token operator">=</span> <span class="token function">MKDEV</span><span class="token punctuation">(</span>VIDEO_MAJOR<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> ret<span class="token punctuation">;</span>
+
+    <span class="token function">printk</span><span class="token punctuation">(</span>KERN_INFO <span class="token string">"Linux video capture interface: v2.00\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    ret <span class="token operator">=</span> <span class="token function">register_chrdev_region</span><span class="token punctuation">(</span>dev<span class="token punctuation">,</span> VIDEO_NUM_DEVICES<span class="token punctuation">,</span> VIDEO_NAME<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">printk</span><span class="token punctuation">(</span>KERN_WARNING <span class="token string">"videodev: unable to get major %d\n"</span><span class="token punctuation">,</span> VIDEO_MAJOR<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-return">return</span> ret<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    ret <span class="token operator">=</span> <span class="token function">class_register</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>video_class<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">unregister_chrdev_region</span><span class="token punctuation">(</span>dev<span class="token punctuation">,</span> VIDEO_NUM_DEVICES<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token function">printk</span><span class="token punctuation">(</span>KERN_WARNING <span class="token string">"video_dev: class_register failed\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span>EIO<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">subsys_initcall</span><span class="token punctuation">(</span>videodev_init<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>每一个video设备由video_device结构体表示：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* &lt;include/media/v4l2-dev.h&gt; */</span>
+
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">video_device</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">/* 会被cdev-&gt;ops函数集调用; 结构内容与file_operations极相似 */</span>
+    <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_file_operations</span> <span class="token operator">*</span>fops<span class="token punctuation">;</span>                    
+
+    u32 device_caps<span class="token punctuation">;</span>
+
+    <span class="token comment">/* sysfs */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">device</span> dev<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 字符设备接口 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">cdev</span> <span class="token operator">*</span>cdev<span class="token punctuation">;</span>
+    <span class="token comment">/* 一个video_device对应一套v4l2_device操作方式 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_device</span> <span class="token operator">*</span>v4l2_dev<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">device</span> <span class="token operator">*</span>dev_parent<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_ctrl_handler</span> <span class="token operator">*</span>ctrl_handler<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">vb2_queue</span> <span class="token operator">*</span>queue<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_prio_state</span> <span class="token operator">*</span>prio<span class="token punctuation">;</span>
+
+    <span class="token comment">/* device info */</span>
+    <span class="token keyword keyword-char">char</span> name<span class="token punctuation">[</span><span class="token number">32</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token comment">/* 即video_register_device传入的type参数 */</span>
+    <span class="token keyword keyword-int">int</span> vfl_type<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> vfl_dir<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 次设备号, 一个video_device注册一个次设备号 (0 ~ 255) */</span>
+    <span class="token keyword keyword-int">int</span> minor<span class="token punctuation">;</span>
+    u16 num<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span> flags<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> index<span class="token punctuation">;</span>
+
+    <span class="token comment">/* V4L2 file handles */</span>
+    <span class="token class-name">spinlock_t</span>        fh_lock<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">list_head</span> fh_list<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-int">int</span> dev_debug<span class="token punctuation">;</span>
+    v4l2_std_id tvnorms<span class="token punctuation">;</span>
+
+    <span class="token comment">/* callbacks */</span>
+    <span class="token keyword keyword-void">void</span> <span class="token punctuation">(</span><span class="token operator">*</span>release<span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">video_device</span> <span class="token operator">*</span>vdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 应用层ioctl的各种命令函数, 数量庞大 */</span>
+    <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_ioctl_ops</span> <span class="token operator">*</span>ioctl_ops<span class="token punctuation">;</span>                     
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>内核使用如下函数注册一个新的video_device：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* drivers/media/v4l2-core/v4l2-dev.c */</span>
+
+<span class="token comment">/*!
+ * @brief   注册一个video_device
+ * @param   vdev: video_device
+ * @param   type: 可选, 填充到vdev-&gt;vfl_type = type
+ *              - %VFL_TYPE_GRABBER - A frame grabber
+ *              - %VFL_TYPE_VBI - Vertical blank data (undecoded)
+ *              - %VFL_TYPE_RADIO - A radio card
+ *              - %VFL_TYPE_SUBDEV - A subdevice
+ *              - %VFL_TYPE_SDR - Software Defined Radio
+ *              - %VFL_TYPE_TOUCH - A touch sensor
+ * @param   nr: video序号. 如: 0, /dev/video0; 1, /dev/video1, ...
+ */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-inline">inline</span> <span class="token keyword keyword-int">int</span> __must_check 
+<span class="token function">video_register_device</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">video_device</span> <span class="token operator">*</span>vdev<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> type<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> nr<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-return">return</span> <span class="token function">__video_register_device</span><span class="token punctuation">(</span>vdev<span class="token punctuation">,</span> type<span class="token punctuation">,</span> nr<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> vdev<span class="token operator">-&gt;</span>fops<span class="token operator">-&gt;</span>owner<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">/* 其中: */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">file_operations</span> v4l2_fops <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token punctuation">.</span>owner          <span class="token operator">=</span> THIS_MODULE<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>read           <span class="token operator">=</span> v4l2_read<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>write          <span class="token operator">=</span> v4l2_write<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>open           <span class="token operator">=</span> v4l2_open<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>mmap           <span class="token operator">=</span> v4l2_mmap<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>unlocked_ioctl <span class="token operator">=</span> v4l2_ioctl<span class="token punctuation">,</span>
+
+    <span class="token punctuation">.</span>release        <span class="token operator">=</span> v4l2_release<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>poll           <span class="token operator">=</span> v4l2_poll<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>llseek         <span class="token operator">=</span> no_llseek<span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-int">int</span> <span class="token function">__video_register_device</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">video_device</span> <span class="token operator">*</span>vdev<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> type<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> nr<span class="token punctuation">,</span>
+                                <span class="token keyword keyword-int">int</span> warn_if_nr_in_use<span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">module</span> <span class="token operator">*</span>owner<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span> i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> ret<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> minor_offset <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> minor_cnt <span class="token operator">=</span> VIDEO_NUM_DEVICES<span class="token punctuation">;</span>
+    <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>name_base<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 暂时初始化为-1 */</span>
+    vdev<span class="token operator">-&gt;</span>minor <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* 根据类型挑选设备名 */</span>
+    <span class="token keyword keyword-switch">switch</span> <span class="token punctuation">(</span>type<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-case">case</span> VFL_TYPE_GRABBER<span class="token operator">:</span>
+        name_base <span class="token operator">=</span> <span class="token string">"video"</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-case">case</span> VFL_TYPE_VBI<span class="token operator">:</span>
+        name_base <span class="token operator">=</span> <span class="token string">"vbi"</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-case">case</span> VFL_TYPE_RADIO<span class="token operator">:</span>
+        name_base <span class="token operator">=</span> <span class="token string">"radio"</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-case">case</span> VFL_TYPE_SUBDEV<span class="token operator">:</span>
+        name_base <span class="token operator">=</span> <span class="token string">"v4l-subdev"</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-case">case</span> VFL_TYPE_SDR<span class="token operator">:</span>
+        name_base <span class="token operator">=</span> <span class="token string">"swradio"</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-case">case</span> VFL_TYPE_TOUCH<span class="token operator">:</span>
+        name_base <span class="token operator">=</span> <span class="token string">"v4l-touch"</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-default">default</span><span class="token operator">:</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span>EINVAL<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">/* 保存type */</span>
+    vdev<span class="token operator">-&gt;</span>vfl_type <span class="token operator">=</span> type<span class="token punctuation">;</span>
+    vdev<span class="token operator">-&gt;</span>cdev <span class="token operator">=</span> <span class="token constant">NULL</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/*！
+     * 使用vdev-&gt;vfl_type判断: 当前类型所允许申请的次设备号是否已注册完;
+     * 获取设备节点的数量, nr为video设备的编号, 一般不会为-1
+     * minor_cnt = 255, 即所有次设备号均能申请, 不受任何限制
+     */</span>
+    nr <span class="token operator">=</span> <span class="token function">devnode_find</span><span class="token punctuation">(</span>vdev<span class="token punctuation">,</span> nr <span class="token operator">==</span> <span class="token operator">-</span><span class="token number">1</span> <span class="token operator">?</span> <span class="token number">0</span> <span class="token operator">:</span> nr<span class="token punctuation">,</span> minor_cnt<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>nr <span class="token operator">==</span> minor_cnt<span class="token punctuation">)</span>
+        nr <span class="token operator">=</span> <span class="token function">devnode_find</span><span class="token punctuation">(</span>vdev<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> minor_cnt<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>nr <span class="token operator">==</span> minor_cnt<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span>ENFILE<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">/* 类似于file结构体返回fd, 这里返回数组空闲位置的下标, 作为该设备的次设备号 */</span>
+    <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span>i <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span> i <span class="token operator">&lt;</span> VIDEO_NUM_DEVICES<span class="token punctuation">;</span> i<span class="token operator">++</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>video_device<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">==</span> <span class="token constant">NULL</span><span class="token punctuation">)</span>
+            <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>i <span class="token operator">==</span> VIDEO_NUM_DEVICES<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span>ENFILE<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    vdev<span class="token operator">-&gt;</span>minor <span class="token operator">=</span> i <span class="token operator">+</span> minor_offset<span class="token punctuation">;</span>
+    vdev<span class="token operator">-&gt;</span>num <span class="token operator">=</span> nr<span class="token punctuation">;</span>
+    <span class="token function">devnode_set</span><span class="token punctuation">(</span>vdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* Should not happen since we thought this minor was free */</span>
+    vdev<span class="token operator">-&gt;</span>index <span class="token operator">=</span> <span class="token function">get_index</span><span class="token punctuation">(</span>vdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 保存至全局数组, 下标即为次设备号 */</span>
+    video_device<span class="token punctuation">[</span>vdev<span class="token operator">-&gt;</span>minor<span class="token punctuation">]</span> <span class="token operator">=</span> vdev<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>vdev<span class="token operator">-&gt;</span>ioctl_ops<span class="token punctuation">)</span>
+        <span class="token function">determine_valid_ioctls</span><span class="token punctuation">(</span>vdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* Part 3: Initialize the character device */</span>
+    vdev<span class="token operator">-&gt;</span>cdev <span class="token operator">=</span> <span class="token function">cdev_alloc</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>vdev<span class="token operator">-&gt;</span>cdev <span class="token operator">==</span> <span class="token constant">NULL</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        ret <span class="token operator">=</span> <span class="token operator">-</span>ENOMEM<span class="token punctuation">;</span>
+        <span class="token keyword keyword-goto">goto</span> cleanup<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">/* 注册cdev */</span>
+    vdev<span class="token operator">-&gt;</span>cdev<span class="token operator">-&gt;</span>ops <span class="token operator">=</span> <span class="token operator">&amp;</span>v4l2_fops<span class="token punctuation">;</span>
+    vdev<span class="token operator">-&gt;</span>cdev<span class="token operator">-&gt;</span>owner <span class="token operator">=</span> owner<span class="token punctuation">;</span>
+    ret <span class="token operator">=</span> <span class="token function">cdev_add</span><span class="token punctuation">(</span>vdev<span class="token operator">-&gt;</span>cdev<span class="token punctuation">,</span> <span class="token function">MKDEV</span><span class="token punctuation">(</span>VIDEO_MAJOR<span class="token punctuation">,</span> vdev<span class="token operator">-&gt;</span>minor<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">kfree</span><span class="token punctuation">(</span>vdev<span class="token operator">-&gt;</span>cdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        vdev<span class="token operator">-&gt;</span>cdev <span class="token operator">=</span> <span class="token constant">NULL</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-goto">goto</span> cleanup<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">/* Part 4: register the device with sysfs */</span>
+    vdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">.</span>class <span class="token operator">=</span> <span class="token operator">&amp;</span>video_class<span class="token punctuation">;</span>
+    vdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">.</span>devt <span class="token operator">=</span> <span class="token function">MKDEV</span><span class="token punctuation">(</span>VIDEO_MAJOR<span class="token punctuation">,</span> vdev<span class="token operator">-&gt;</span>minor<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    vdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">.</span>parent <span class="token operator">=</span> vdev<span class="token operator">-&gt;</span>dev_parent<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 如: "video0", "video1", 用于生成设备节点 */</span>
+    <span class="token function">dev_set_name</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>vdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">,</span> <span class="token string">"%s%d"</span><span class="token punctuation">,</span> name_base<span class="token punctuation">,</span> vdev<span class="token operator">-&gt;</span>num<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    ret <span class="token operator">=</span> <span class="token function">device_register</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>vdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword keyword-goto">goto</span> cleanup<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token comment">/* Register the release callback that will be called when the last reference to the device goes away. */</span>
+    vdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">.</span>release <span class="token operator">=</span> v4l2_device_release<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* Increase v4l2_device refcount */</span>
+    <span class="token function">v4l2_device_get</span><span class="token punctuation">(</span>vdev<span class="token operator">-&gt;</span>v4l2_dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* Part 5: Register the entity. */</span>
+    ret <span class="token operator">=</span> <span class="token function">video_register_media_controller</span><span class="token punctuation">(</span>vdev<span class="token punctuation">,</span> type<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* Part 6: Activate this minor. The char device can now be used. */</span>
+    <span class="token function">set_bit</span><span class="token punctuation">(</span>V4L2_FL_REGISTERED<span class="token punctuation">,</span> <span class="token operator">&amp;</span>vdev<span class="token operator">-&gt;</span>flags<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+cleanup<span class="token operator">:</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>vdev<span class="token operator">-&gt;</span>cdev<span class="token punctuation">)</span>
+        <span class="token function">cdev_del</span><span class="token punctuation">(</span>vdev<span class="token operator">-&gt;</span>cdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    video_device<span class="token punctuation">[</span>vdev<span class="token operator">-&gt;</span>minor<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token constant">NULL</span><span class="token punctuation">;</span>
+    <span class="token function">devnode_clear</span><span class="token punctuation">(</span>vdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* Mark this video device as never having been registered. */</span>
+    vdev<span class="token operator">-&gt;</span>minor <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span> ret<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p>还有一些其他的接口：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* 注销video_device */</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">video_unregister_device</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">video_device</span> <span class="token operator">*</span>vdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 分配一个video_device, 本质为kzalloc */</span>
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">video_device</span> <span class="token operator">*</span> __must_check <span class="token function">video_device_alloc</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 释放一个video_device: kfree(vdev) */</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">video_device_release</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">video_device</span> <span class="token operator">*</span>vdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 获取私有变量 */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-inline">inline</span> <span class="token keyword keyword-void">void</span> <span class="token operator">*</span><span class="token function">video_get_drvdata</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">video_device</span> <span class="token operator">*</span>vdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 暂存私有变量 */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-inline">inline</span> <span class="token keyword keyword-void">void</span> <span class="token function">video_set_drvdata</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">video_device</span> <span class="token operator">*</span>vdev<span class="token punctuation">,</span> <span class="token keyword keyword-void">void</span> <span class="token operator">*</span>data<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 根据iminor(file-&gt;f_inode)得到次设备号, 返回全局数组video_device[minor] */</span>
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">video_device</span> <span class="token operator">*</span><span class="token function">video_devdata</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">file</span> <span class="token operator">*</span>file<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 一般用在open/release/ioctl/mmap这类函数中, 直接得到私有变量 */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-inline">inline</span> <span class="token keyword keyword-void">void</span> <span class="token operator">*</span><span class="token function">video_drvdata</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">file</span> <span class="token operator">*</span>file<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-return">return</span> <span class="token function">video_get_drvdata</span><span class="token punctuation">(</span><span class="token function">video_devdata</span><span class="token punctuation">(</span>file<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p>应用程序调用到驱动程序的cdev-&gt;ops-&gt;open后，会再次调用video_device的fops函数集的open函数：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* drivers/media/v4l2-core/v4l2-dev.c */</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> <span class="token function">v4l2_open</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">inode</span> <span class="token operator">*</span>inode<span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">file</span> <span class="token operator">*</span>filp<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">video_device</span> <span class="token operator">*</span>vdev<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> ret <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* Check if the video device is available */</span>
+    vdev <span class="token operator">=</span> <span class="token function">video_devdata</span><span class="token punctuation">(</span>filp<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* return ENODEV if the video device has already been removed. */</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>vdev <span class="token operator">==</span> <span class="token constant">NULL</span> <span class="token operator">||</span> <span class="token operator">!</span><span class="token function">video_is_registered</span><span class="token punctuation">(</span>vdev<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span>ENODEV<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token comment">/* and increase the device refcount */</span>
+    <span class="token function">video_get</span><span class="token punctuation">(</span>vdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>vdev<span class="token operator">-&gt;</span>fops<span class="token operator">-&gt;</span>open<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">video_is_registered</span><span class="token punctuation">(</span>vdev<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token comment">/* 调用v4l2_file_operations::open */</span>
+            ret <span class="token operator">=</span> vdev<span class="token operator">-&gt;</span>fops<span class="token operator">-&gt;</span><span class="token function">open</span><span class="token punctuation">(</span>filp<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword keyword-else">else</span>
+            ret <span class="token operator">=</span> <span class="token operator">-</span>ENODEV<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">/* decrease the refcount in case of an error */</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret<span class="token punctuation">)</span>
+        <span class="token function">video_put</span><span class="token punctuation">(</span>vdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-return">return</span> ret<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p>v4l2_file_operations和file_operations的内容简直无比相像：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* &lt;include/media/v4l2-dev.h&gt; */</span>
+
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_file_operations</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">module</span> <span class="token operator">*</span>owner<span class="token punctuation">;</span>
+    <span class="token class-name">ssize_t</span> <span class="token punctuation">(</span><span class="token operator">*</span>read<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">file</span> <span class="token operator">*</span><span class="token punctuation">,</span> <span class="token keyword keyword-char">char</span> __user <span class="token operator">*</span><span class="token punctuation">,</span> <span class="token class-name">size_t</span><span class="token punctuation">,</span> <span class="token class-name">loff_t</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token class-name">ssize_t</span> <span class="token punctuation">(</span><span class="token operator">*</span>write<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">file</span> <span class="token operator">*</span><span class="token punctuation">,</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> __user <span class="token operator">*</span><span class="token punctuation">,</span> <span class="token class-name">size_t</span><span class="token punctuation">,</span> <span class="token class-name">loff_t</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> <span class="token punctuation">(</span><span class="token operator">*</span>poll<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">file</span> <span class="token operator">*</span><span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">poll_table_struct</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-long">long</span> <span class="token punctuation">(</span><span class="token operator">*</span>unlocked_ioctl<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">file</span> <span class="token operator">*</span><span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span><span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">ifdef</span> <span class="token expression">CONFIG_COMPAT</span></span>
+    <span class="token keyword keyword-long">long</span> <span class="token punctuation">(</span><span class="token operator">*</span>compat_ioctl32<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">file</span> <span class="token operator">*</span><span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span><span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span>
+
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span> <span class="token punctuation">(</span><span class="token operator">*</span>get_unmapped_area<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">file</span> <span class="token operator">*</span><span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span><span class="token punctuation">,</span>
+                            <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span><span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span><span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> <span class="token punctuation">(</span><span class="token operator">*</span>mmap<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">file</span> <span class="token operator">*</span><span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">vm_area_struct</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> <span class="token punctuation">(</span><span class="token operator">*</span>open<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">file</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> <span class="token punctuation">(</span><span class="token operator">*</span>release<span class="token punctuation">)</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">file</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><h5 id="12-v4l2_device与v4l2_subdev">1.2. v4l2_device与v4l2_subdev </h5>
+<p>一个摄像头模组有许多IC构成，分别用于采样感光（CMOS、CCD）、图像信号处理（ISP）、镜头控制，以及ISP的控制IC、通信IC等，这些IC被称为v4l2子设备，使用结构体v4l2_subdev表示。它们有的使用SPI通信，有的使用I2C通信，故v4l2_subdev一般都在spi_driver或i2c_driver的probe函数中完成分配、初始化和注册。<br>
+所有的v4l2子设备都被连接到v4l2_device结构体中，组成子设备链表；即，v4l2_device代表一个视频设备实例，代表一个完整的video设备。</p>
+<p>先看v4l2_subdev：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* &lt;include/media/v4l2-subdev.h&gt; */</span>
+
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_subdev</span> <span class="token punctuation">{</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">if</span> <span class="token expression"><span class="token function">defined</span><span class="token punctuation">(</span>CONFIG_MEDIA_CONTROLLER<span class="token punctuation">)</span></span></span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">media_entity</span> entity<span class="token punctuation">;</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span>
+
+    <span class="token comment">/* 所有的subdevs组成链表, 插入到v4l2_device::subdevs */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">list_head</span> list<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">module</span> <span class="token operator">*</span>owner<span class="token punctuation">;</span>
+    bool owner_v4l2_dev<span class="token punctuation">;</span>
+    u32 flags<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_device</span> <span class="token operator">*</span>v4l2_dev<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 包含各种类型的ops: core, audio, video, ... */</span>
+    <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_subdev_ops</span> <span class="token operator">*</span>ops<span class="token punctuation">;</span>
+    <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_subdev_internal_ops</span> <span class="token operator">*</span>internal_ops<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_ctrl_handler</span> <span class="token operator">*</span>ctrl_handler<span class="token punctuation">;</span>
+    <span class="token keyword keyword-char">char</span> name<span class="token punctuation">[</span>V4L2_SUBDEV_NAME_SIZE<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    u32 grp_id<span class="token punctuation">;</span>
+    <span class="token keyword keyword-void">void</span> <span class="token operator">*</span>dev_priv<span class="token punctuation">;</span>
+    <span class="token keyword keyword-void">void</span> <span class="token operator">*</span>host_priv<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 子设备也构建自己的video_device, type取为: VFL_TYPE_SUBDEV */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">video_device</span> <span class="token operator">*</span>devnode<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">device</span> <span class="token operator">*</span>dev<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 摄像头所在设备树节点 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">device_node</span> <span class="token operator">*</span>of_node<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 异步注册链表, 配合v4l2_async_notifier */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">list_head</span> async_list<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_async_subdev</span> <span class="token operator">*</span>asd<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_async_notifier</span> <span class="token operator">*</span>notifier<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_subdev_platform_data</span> <span class="token operator">*</span>pdata<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* flags有多种选项, 表示它的几种控制方式: */</span>
+
+<span class="token comment">/* Set this flag if this subdev is a i2c device. */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">V4L2_SUBDEV_FL_IS_I2C</span>           <span class="token expression"><span class="token punctuation">(</span><span class="token number">1U</span> <span class="token operator">&lt;&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* Set this flag if this subdev is a spi device. */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">V4L2_SUBDEV_FL_IS_SPI</span>           <span class="token expression"><span class="token punctuation">(</span><span class="token number">1U</span> <span class="token operator">&lt;&lt;</span> <span class="token number">1</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* Set this flag if this subdev needs a device node. */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">V4L2_SUBDEV_FL_HAS_DEVNODE</span>      <span class="token expression"><span class="token punctuation">(</span><span class="token number">1U</span> <span class="token operator">&lt;&lt;</span> <span class="token number">2</span><span class="token punctuation">)</span></span></span>
+<span class="token comment">/* Set this flag if this subdev generates events. */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">V4L2_SUBDEV_FL_HAS_EVENTS</span>       <span class="token expression"><span class="token punctuation">(</span><span class="token number">1U</span> <span class="token operator">&lt;&lt;</span> <span class="token number">3</span><span class="token punctuation">)</span></span></span>
+</code></pre><p>而v4l2_device的内容便简单的多：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* &lt;include/media/v4l2-dev.h&gt; */</span>
+
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_device</span> <span class="token punctuation">{</span>
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">device</span> <span class="token operator">*</span>dev<span class="token punctuation">;</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">if</span> <span class="token expression"><span class="token function">defined</span><span class="token punctuation">(</span>CONFIG_MEDIA_CONTROLLER<span class="token punctuation">)</span></span></span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">media_device</span> <span class="token operator">*</span>mdev<span class="token punctuation">;</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span>
+
+    <span class="token comment">/* 所有的subdevs组成链表; 这里是链表头 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">list_head</span> subdevs<span class="token punctuation">;</span>
+
+    <span class="token class-name">spinlock_t</span> lock<span class="token punctuation">;</span>
+    <span class="token keyword keyword-char">char</span> name<span class="token punctuation">[</span>V4L2_DEVICE_NAME_SIZE<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-void">void</span> <span class="token punctuation">(</span><span class="token operator">*</span>notify<span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_subdev</span> <span class="token operator">*</span>sd<span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> notification<span class="token punctuation">,</span> <span class="token keyword keyword-void">void</span> <span class="token operator">*</span>arg<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_ctrl_handler</span> <span class="token operator">*</span>ctrl_handler<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_prio_state</span> prio<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">kref</span> ref<span class="token punctuation">;</span>
+    <span class="token keyword keyword-void">void</span> <span class="token punctuation">(</span><span class="token operator">*</span>release<span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_device</span> <span class="token operator">*</span>v4l2_dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>设备注册可使用如下API：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* 注册v4l2_device: 其实只是调用dev_set_drvdata(dev, v4l2_dev), 并不是什么注册 */</span>
+<span class="token keyword keyword-int">int</span> __must_check <span class="token function">v4l2_device_register</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">device</span> <span class="token operator">*</span>dev<span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_device</span> <span class="token operator">*</span>v4l2_dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 注销v4l2_device: dev_set_drvdata(dev, NULL), 且将链表上所有v4l2_subdev注销 */</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">v4l2_device_unregister</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_device</span> <span class="token operator">*</span>v4l2_dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 注册v4l2_subdev: 其实就是将sd挂接到v4l2_dev-&gt;subdevs */</span>
+<span class="token keyword keyword-int">int</span> __must_check <span class="token function">v4l2_device_register_subdev</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_device</span> <span class="token operator">*</span>v4l2_dev<span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_subdev</span> <span class="token operator">*</span>sd<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 注销v4l2_subdev: 从v4l2_dev-&gt;subdevs中分离 */</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">v4l2_device_unregister_subdev</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_subdev</span> <span class="token operator">*</span>sd<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 保存私有变量: sd-&gt;dev_priv = p */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-inline">inline</span> <span class="token keyword keyword-void">void</span> <span class="token function">v4l2_set_subdevdata</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_subdev</span> <span class="token operator">*</span>sd<span class="token punctuation">,</span> <span class="token keyword keyword-void">void</span> <span class="token operator">*</span>p<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 返回私有变量: return sd-&gt;dev_priv; */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-inline">inline</span> <span class="token keyword keyword-void">void</span> <span class="token operator">*</span><span class="token function">v4l2_get_subdevdata</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_subdev</span> <span class="token operator">*</span>sd<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 一般subdev会存到vdev-&gt;dev.driver_data, 可读取 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">vdev_to_v4l2_subdev</span><span class="token expression"><span class="token punctuation">(</span>vdev<span class="token punctuation">)</span>   <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_subdev</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token function">video_get_drvdata</span><span class="token punctuation">(</span>vdev<span class="token punctuation">)</span><span class="token punctuation">)</span></span></span>
+
+<span class="token comment">/* 初始化subdev */</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">v4l2_subdev_init</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_subdev</span> <span class="token operator">*</span>sd<span class="token punctuation">,</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_subdev_ops</span> <span class="token operator">*</span>ops<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>内核还提供了一种异步注册的方式，即通过notifier通知链，将链上的subdev逐一注册。本质还是调用v4l2_device_register_subdev。<br>
+异步通知链使用结构体v4l2_async_notifier来封装：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_async_notifier</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> num_subdevs<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_async_subdev</span> <span class="token operator">*</span><span class="token operator">*</span>subdevs<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 所有v4l2_subdev的联络点: v4l2_device */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_device</span> <span class="token operator">*</span>v4l2_dev<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">list_head</span> waiting<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">list_head</span> done<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">list_head</span> list<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 由v4l2_device发起异步注册subdev: 本函数不是注册v4l2_dev, 而是v4l2_subdev */</span>
+<span class="token keyword keyword-int">int</span> <span class="token function">v4l2_async_notifier_register</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_device</span> <span class="token operator">*</span>v4l2_dev<span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_async_notifier</span> <span class="token operator">*</span>notifier<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 由v4l2_device发起异步注销subdev */</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">v4l2_async_notifier_unregister</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_async_notifier</span> <span class="token operator">*</span>notifier<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 由v4l2_subdev发起异步注册/注销自身 */</span>
+<span class="token keyword keyword-int">int</span> <span class="token function">v4l2_async_register_subdev</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_subdev</span> <span class="token operator">*</span>sd<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">v4l2_async_unregister_subdev</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_subdev</span> <span class="token operator">*</span>sd<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>内核中有两个全局链表：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* 挂接所有的subdev, 不管是归属于哪个控制器, 全都放在这里 */</span>
+<span class="token keyword keyword-static">static</span> <span class="token function">LIST_HEAD</span><span class="token punctuation">(</span>subdev_list<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 挂接所有的notifier, 一个notifier包含一个v4l2_device */</span>
+<span class="token keyword keyword-static">static</span> <span class="token function">LIST_HEAD</span><span class="token punctuation">(</span>notifier_list<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>v4l2_subdev异步注册，分为：v4l2_device发起注册，以及v4l2_subdev自身发起注册。对于前者，即调用v4l2_async_notifier_register：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token number">1</span><span class="token punctuation">)</span> 首先令notifier<span class="token operator">-&gt;</span>v4l2_dev <span class="token operator">=</span> v4l2_dev<span class="token punctuation">,</span> 再将notifier插入到notifier_list尾部<span class="token punctuation">;</span>
+
+<span class="token number">1</span><span class="token punctuation">)</span> 从subdev_list链表中逐个取出v4l2_subdev<span class="token punctuation">,</span> 与v4l2_dev匹配<span class="token punctuation">;</span>
+  常用方式为设备树节点 <span class="token punctuation">(</span>调用v4l2_async_belongs <span class="token operator">--</span><span class="token operator">-&gt;</span> match_of<span class="token punctuation">)</span><span class="token operator">:</span>
+    <span class="token keyword keyword-static">static</span> bool <span class="token function">match_of</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_subdev</span> <span class="token operator">*</span>sd<span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_async_subdev</span> <span class="token operator">*</span>asd<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token comment">/*!
+         * asd挂接在主控制器节点, 一个端点对应一个asd; 
+         * asd-&gt;match.of.node是它的remote-endpoint的上上级节点, 也就是摄像头设备 
+         */</span>
+        <span class="token keyword keyword-return">return</span> sd<span class="token operator">-&gt;</span>of_node <span class="token operator">==</span> asd<span class="token operator">-&gt;</span>match<span class="token punctuation">.</span>of<span class="token punctuation">.</span>node<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    如果控制器的远程端点就是这个摄像头
+    <span class="token punctuation">(</span>摄像头一般会挂接在i2c节点下<span class="token punctuation">,</span> 与视频控制器节点以远程端点形式配置<span class="token punctuation">)</span><span class="token punctuation">,</span> 匹配成功<span class="token punctuation">;</span>
+
+<span class="token number">3</span><span class="token punctuation">)</span> 匹配成功<span class="token punctuation">,</span> 则表示该摄像头确实属于这个控制器<span class="token punctuation">(</span>一个控制器对应一个v4l2_device<span class="token punctuation">)</span><span class="token punctuation">;</span>
+   则应将v4l2_subdev插入到v4l2_device的subdevs链表中<span class="token operator">:</span>
+    <span class="token function">v4l2_async_test_notify</span><span class="token punctuation">(</span>notifier<span class="token punctuation">,</span> sd<span class="token punctuation">,</span> asd<span class="token punctuation">)</span> 
+        <span class="token operator">--</span><span class="token operator">-&gt;</span> sd<span class="token operator">-&gt;</span>asd <span class="token operator">=</span> asd<span class="token punctuation">;</span>
+        <span class="token operator">--</span><span class="token operator">-&gt;</span> sd<span class="token operator">-&gt;</span>notifier <span class="token operator">=</span> notifier<span class="token punctuation">;</span>
+        <span class="token operator">--</span><span class="token operator">-&gt;</span> notifier<span class="token operator">-&gt;</span><span class="token function">bound</span><span class="token punctuation">(</span>notifier<span class="token punctuation">,</span> sd<span class="token punctuation">,</span> asd<span class="token punctuation">)</span><span class="token punctuation">;</span>
+             <span class="token comment">/* 已注册的subdev会被移动到notifier, 防止重复匹配 */</span>
+        <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">list_move</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>sd<span class="token operator">-&gt;</span>async_list<span class="token punctuation">,</span> <span class="token operator">&amp;</span>notifier<span class="token operator">-&gt;</span>done<span class="token punctuation">)</span><span class="token punctuation">;</span>   
+        <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">v4l2_device_register_subdev</span><span class="token punctuation">(</span>notifier<span class="token operator">-&gt;</span>v4l2_dev<span class="token punctuation">,</span> sd<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token operator">--</span><span class="token operator">-&gt;</span> sd<span class="token operator">-&gt;</span>v4l2_dev <span class="token operator">=</span> v4l2_dev<span class="token punctuation">;</span>
+            <span class="token operator">--</span><span class="token operator">-&gt;</span> <span class="token function">list_add_tail</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>sd<span class="token operator">-&gt;</span>list<span class="token punctuation">,</span> <span class="token operator">&amp;</span>v4l2_dev<span class="token operator">-&gt;</span>subdevs<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>对于v4l2_subdev自己发起的情况，即调用v4l2_async_register_subdev：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>1) 调用v4l2_async_belongs判断subdev是否与notifier-&gt;v4l2_dev成功匹配;
+2) 调用v4l2_async_test_notify(notifier, sd, asd), 注册v4l2_subdev;
+3) 若未能匹配任何v412_dev, 只能添加到subdev_list尾部, 等待v4l2_dev来找自己
+</code></pre><p>最终都是比较全局链表subdev_list和notifier_list。<br>
+以上描述似乎有些枯燥，甚至不知所云；不如就看一看现成的内核代码。先从设备树入手：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token operator">&amp;</span>i2c0 <span class="token punctuation">{</span>
+    status <span class="token operator">=</span> <span class="token string">"okay"</span><span class="token punctuation">;</span>
+    pinctrl<span class="token operator">-</span>names <span class="token operator">=</span> <span class="token string">"default"</span><span class="token punctuation">,</span> <span class="token string">"sleep"</span><span class="token punctuation">;</span>
+    pinctrl<span class="token operator">-</span><span class="token number">0</span> <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token operator">&amp;</span>i2c0_pins_default<span class="token operator">&gt;</span><span class="token punctuation">;</span>
+    pinctrl<span class="token operator">-</span><span class="token number">1</span> <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token operator">&amp;</span>i2c0_pins_sleep<span class="token operator">&gt;</span><span class="token punctuation">;</span>
+    clock<span class="token operator">-</span>frequency <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token number">100000</span><span class="token operator">&gt;</span><span class="token punctuation">;</span>
+
+    ov2659@<span class="token number">30</span> <span class="token punctuation">{</span>
+        compatible <span class="token operator">=</span> <span class="token string">"ovti,ov2659"</span><span class="token punctuation">;</span>
+        reg <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token number">0x30</span><span class="token operator">&gt;</span><span class="token punctuation">;</span>
+
+        clocks <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token operator">&amp;</span>clkout2_ck<span class="token operator">&gt;</span><span class="token punctuation">;</span>
+        clock<span class="token operator">-</span>names <span class="token operator">=</span> <span class="token string">"xvclk"</span><span class="token punctuation">;</span>
+
+        port <span class="token punctuation">{</span>
+            ov2659_0<span class="token operator">:</span> endpoint <span class="token punctuation">{</span>
+                remote<span class="token operator">-</span>endpoint <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token operator">&amp;</span>vpfe0_ep<span class="token operator">&gt;</span><span class="token punctuation">;</span>
+                link<span class="token operator">-</span>frequencies <span class="token operator">=</span> <span class="token operator">/</span>bits<span class="token operator">/</span> <span class="token number">64</span> <span class="token operator">&lt;</span><span class="token number">70000000</span><span class="token operator">&gt;</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p>现在我们有一个am4378处理器的设备树节点，这里的ov2659，是一个货真价实的摄像头设备，它可以使用i2c协议与CPU通讯，故挂在i2c0节点下。0x30是它的器件地址，并且还拥有一个子节点port，甚至还有孙节点ov2659_0。remote-endpoint属性指向vpfe0_ep这个节点，我们不妨去看一看：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token operator">&amp;</span>vpfe0 <span class="token punctuation">{</span>
+    status <span class="token operator">=</span> <span class="token string">"okay"</span><span class="token punctuation">;</span>
+    pinctrl<span class="token operator">-</span>names <span class="token operator">=</span> <span class="token string">"default"</span><span class="token punctuation">,</span> <span class="token string">"sleep"</span><span class="token punctuation">;</span>
+    pinctrl<span class="token operator">-</span><span class="token number">0</span> <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token operator">&amp;</span>vpfe0_pins_default<span class="token operator">&gt;</span><span class="token punctuation">;</span>
+    pinctrl<span class="token operator">-</span><span class="token number">1</span> <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token operator">&amp;</span>vpfe0_pins_sleep<span class="token operator">&gt;</span><span class="token punctuation">;</span>
+
+    port <span class="token punctuation">{</span>
+        vpfe0_ep<span class="token operator">:</span> endpoint <span class="token punctuation">{</span>
+            remote<span class="token operator">-</span>endpoint <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token operator">&amp;</span>ov2659_0<span class="token operator">&gt;</span><span class="token punctuation">;</span>
+            ti<span class="token punctuation">,</span>am437x<span class="token operator">-</span>vpfe<span class="token operator">-</span>interface <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token number">0</span><span class="token operator">&gt;</span><span class="token punctuation">;</span>
+            bus<span class="token operator">-</span>width <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token number">8</span><span class="token operator">&gt;</span><span class="token punctuation">;</span>
+            hsync<span class="token operator">-</span>active <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token number">0</span><span class="token operator">&gt;</span><span class="token punctuation">;</span>
+            vsync<span class="token operator">-</span>active <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token number">0</span><span class="token operator">&gt;</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>原来vpfe0_ep也只是节点vpfe0的孙节点，同样是在一个叫port的节点之下。它也有一个remote-endpoint属性，指回给ov2659_0，这样不管你先获得了哪一个节点，都可以通过远程端点这个鹊桥找到对方。<br>
+vpfe0_ep规定了总线宽度（bus-width）、垂直/水平同步信号的有效电平。不过，重点还是在它的爷爷节点——vpfe0。</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* arch/arm/boot/dts/am4372.dtsi */</span>
+
+vpfe0<span class="token operator">:</span> vpfe@<span class="token number">48326000</span> <span class="token punctuation">{</span>
+    compatible <span class="token operator">=</span> <span class="token string">"ti,am437x-vpfe"</span><span class="token punctuation">;</span>
+    reg <span class="token operator">=</span> <span class="token operator">&lt;</span><span class="token number">0x48326000</span> <span class="token number">0x2000</span><span class="token operator">&gt;</span><span class="token punctuation">;</span>
+    interrupts <span class="token operator">=</span> <span class="token operator">&lt;</span>GIC_SPI <span class="token number">48</span> IRQ_TYPE_LEVEL_HIGH<span class="token operator">&gt;</span><span class="token punctuation">;</span>
+    ti<span class="token punctuation">,</span>hwmods <span class="token operator">=</span> <span class="token string">"vpfe0"</span><span class="token punctuation">;</span>
+    status <span class="token operator">=</span> <span class="token string">"disabled"</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>原来只是一个朴素无华的摄像头控制器，就好像i2c控制器、gpio控制器、usdhc控制器，诸如此类。它对应了一套pinctrl引脚配置，如下：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code>vpfe0_pins_default<span class="token operator">:</span> vpfe0_pins_default <span class="token punctuation">{</span>
+    pinctrl<span class="token operator">-</span>single<span class="token punctuation">,</span>pins <span class="token operator">=</span> <span class="token operator">&lt;</span>
+        <span class="token number">0x1B0</span> <span class="token punctuation">(</span>PIN_INPUT_PULLUP <span class="token operator">|</span> MUX_MODE0<span class="token punctuation">)</span>  <span class="token comment">/* cam0_hd mode 0*/</span>
+        <span class="token number">0x1B4</span> <span class="token punctuation">(</span>PIN_INPUT_PULLUP <span class="token operator">|</span> MUX_MODE0<span class="token punctuation">)</span>  <span class="token comment">/* cam0_vd mode 0*/</span>
+        <span class="token number">0x1B8</span> <span class="token punctuation">(</span>PIN_INPUT_PULLUP <span class="token operator">|</span> MUX_MODE0<span class="token punctuation">)</span>  <span class="token comment">/* cam0_field mode 0*/</span>
+        <span class="token number">0x1BC</span> <span class="token punctuation">(</span>PIN_INPUT_PULLUP <span class="token operator">|</span> MUX_MODE0<span class="token punctuation">)</span>  <span class="token comment">/* cam0_wen mode 0*/</span>
+        <span class="token number">0x1C0</span> <span class="token punctuation">(</span>PIN_INPUT_PULLUP <span class="token operator">|</span> MUX_MODE0<span class="token punctuation">)</span>  <span class="token comment">/* cam0_pclk mode 0*/</span>
+        <span class="token number">0x1C4</span> <span class="token punctuation">(</span>PIN_INPUT_PULLUP <span class="token operator">|</span> MUX_MODE0<span class="token punctuation">)</span>  <span class="token comment">/* cam0_data8 mode 0*/</span>
+        <span class="token number">0x1C8</span> <span class="token punctuation">(</span>PIN_INPUT_PULLUP <span class="token operator">|</span> MUX_MODE0<span class="token punctuation">)</span>  <span class="token comment">/* cam0_data9 mode 0*/</span>
+        <span class="token number">0x208</span> <span class="token punctuation">(</span>PIN_INPUT_PULLUP <span class="token operator">|</span> MUX_MODE0<span class="token punctuation">)</span>  <span class="token comment">/* cam0_data0 mode 0*/</span>
+        <span class="token number">0x20C</span> <span class="token punctuation">(</span>PIN_INPUT_PULLUP <span class="token operator">|</span> MUX_MODE0<span class="token punctuation">)</span>  <span class="token comment">/* cam0_data1 mode 0*/</span>
+        <span class="token number">0x210</span> <span class="token punctuation">(</span>PIN_INPUT_PULLUP <span class="token operator">|</span> MUX_MODE0<span class="token punctuation">)</span>  <span class="token comment">/* cam0_data2 mode 0*/</span>
+        <span class="token number">0x214</span> <span class="token punctuation">(</span>PIN_INPUT_PULLUP <span class="token operator">|</span> MUX_MODE0<span class="token punctuation">)</span>  <span class="token comment">/* cam0_data3 mode 0*/</span>
+        <span class="token number">0x218</span> <span class="token punctuation">(</span>PIN_INPUT_PULLUP <span class="token operator">|</span> MUX_MODE0<span class="token punctuation">)</span>  <span class="token comment">/* cam0_data4 mode 0*/</span>
+        <span class="token number">0x21C</span> <span class="token punctuation">(</span>PIN_INPUT_PULLUP <span class="token operator">|</span> MUX_MODE0<span class="token punctuation">)</span>  <span class="token comment">/* cam0_data5 mode 0*/</span>
+        <span class="token number">0x220</span> <span class="token punctuation">(</span>PIN_INPUT_PULLUP <span class="token operator">|</span> MUX_MODE0<span class="token punctuation">)</span>  <span class="token comment">/* cam0_data6 mode 0*/</span>
+        <span class="token number">0x224</span> <span class="token punctuation">(</span>PIN_INPUT_PULLUP <span class="token operator">|</span> MUX_MODE0<span class="token punctuation">)</span>  <span class="token comment">/* cam0_data7 mode 0*/</span>
+    <span class="token operator">&gt;</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>支持10根数据线（cam0_data0 ~ cam0_data8），一个使能控制（cam0_wen），以及hsync、vsync等。ov2659的时钟同步和数据流引脚即接到了vpfe0这个camera摄像头控制器上，至于i2c，则用于控制命令下发，配置ov2659寄存器。两边各干各的。<br>
+先看vpfe0，根据compatible属性找到：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* drivers/media/platform/am437x/am437x-vpfe.c */</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">of_device_id</span> vpfe_of_match<span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token punctuation">{</span> <span class="token punctuation">.</span>compatible <span class="token operator">=</span> <span class="token string">"ti,am437x-vpfe"</span><span class="token punctuation">,</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token comment">/* sentinel */</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+<span class="token function">MODULE_DEVICE_TABLE</span><span class="token punctuation">(</span>of<span class="token punctuation">,</span> vpfe_of_match<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">platform_driver</span> vpfe_driver <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token punctuation">.</span>probe      <span class="token operator">=</span> vpfe_probe<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>removable  <span class="token operator">=</span> vpfe_remove<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>driver <span class="token operator">=</span> <span class="token punctuation">{</span>
+        <span class="token punctuation">.</span>name   <span class="token operator">=</span> VPFE_MODULE_NAME<span class="token punctuation">,</span>
+        <span class="token punctuation">.</span>pm     <span class="token operator">=</span> <span class="token operator">&amp;</span>vpfe_pm_ops<span class="token punctuation">,</span>
+        <span class="token punctuation">.</span>of_match_table <span class="token operator">=</span> <span class="token function">of_match_ptr</span><span class="token punctuation">(</span>vpfe_of_match<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token function">module_platform_driver</span><span class="token punctuation">(</span>vpfe_driver<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>然后是vpfe_probe函数：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> <span class="token function">vpfe_probe</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">platform_device</span> <span class="token operator">*</span>pdev<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">/* 不用理会这些内部结构体有什么成员 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">vpfe_config</span> <span class="token operator">*</span>vpfe_cfg <span class="token operator">=</span> <span class="token function">vpfe_get_pdata</span><span class="token punctuation">(</span>pdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">vpfe_device</span> <span class="token operator">*</span>vpfe<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">vpfe_ccdc</span> <span class="token operator">*</span>ccdc<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">resource</span> <span class="token operator">*</span>res<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> ret<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>vpfe_cfg<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">dev_err</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">,</span> <span class="token string">"No platform data\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span>EINVAL<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    vpfe <span class="token operator">=</span> <span class="token function">devm_kzalloc</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token operator">*</span>vpfe<span class="token punctuation">)</span><span class="token punctuation">,</span> GFP_KERNEL<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>vpfe<span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span>ENOMEM<span class="token punctuation">;</span>
+
+    vpfe<span class="token operator">-&gt;</span>pdev <span class="token operator">=</span> <span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">;</span>
+    vpfe<span class="token operator">-&gt;</span>cfg <span class="token operator">=</span> vpfe_cfg<span class="token punctuation">;</span>
+    ccdc <span class="token operator">=</span> <span class="token operator">&amp;</span>vpfe<span class="token operator">-&gt;</span>ccdc<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 获取vpfe0地址: 0x48326000, 并转化为虚拟地址 */</span>
+    res <span class="token operator">=</span> <span class="token function">platform_get_resource</span><span class="token punctuation">(</span>pdev<span class="token punctuation">,</span> IORESOURCE_MEM<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    ccdc<span class="token operator">-&gt;</span>ccdc_cfg<span class="token punctuation">.</span>base_addr <span class="token operator">=</span> <span class="token function">devm_ioremap_resource</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">,</span> res<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">IS_ERR</span><span class="token punctuation">(</span>ccdc<span class="token operator">-&gt;</span>ccdc_cfg<span class="token punctuation">.</span>base_addr<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token function">PTR_ERR</span><span class="token punctuation">(</span>ccdc<span class="token operator">-&gt;</span>ccdc_cfg<span class="token punctuation">.</span>base_addr<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 获取中断号(虚拟中断号, 由硬件中断号48映射得来) */</span>
+    ret <span class="token operator">=</span> <span class="token function">platform_get_irq</span><span class="token punctuation">(</span>pdev<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret <span class="token operator">&lt;=</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">dev_err</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">,</span> <span class="token string">"No IRQ resource\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span>ENODEV<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    vpfe<span class="token operator">-&gt;</span>irq <span class="token operator">=</span> ret<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 中断: vpfe_isr */</span>
+    ret <span class="token operator">=</span> <span class="token function">devm_request_irq</span><span class="token punctuation">(</span>vpfe<span class="token operator">-&gt;</span>pdev<span class="token punctuation">,</span> vpfe<span class="token operator">-&gt;</span>irq<span class="token punctuation">,</span> vpfe_isr<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token string">"vpfe_capture0"</span><span class="token punctuation">,</span> vpfe<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">dev_err</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">,</span> <span class="token string">"Unable to request interrupt\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span>EINVAL<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">/* 初始化v4l2_device (改名为v4l2_device比较合适) */</span>
+    ret <span class="token operator">=</span> <span class="token function">v4l2_device_register</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">,</span> <span class="token operator">&amp;</span>vpfe<span class="token operator">-&gt;</span>v4l2_dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">vpfe_err</span><span class="token punctuation">(</span>vpfe<span class="token punctuation">,</span> <span class="token string">"Unable to register v4l2 device.\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-return">return</span> ret<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">/* pdev-&gt;dev.driver_data = vpfe */</span>
+    <span class="token function">platform_set_drvdata</span><span class="token punctuation">(</span>pdev<span class="token punctuation">,</span> vpfe<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 使能电源管理 (减计数, 计数为0时允许开启) */</span>
+    <span class="token function">pm_runtime_enable</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 先使用, 不等open调用 (增计数, 大于1就可以引用) */</span>
+    <span class="token function">pm_runtime_get_sync</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">vpfe_ccdc_config_defaults</span><span class="token punctuation">(</span>ccdc<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 结束使用 (usage_count--, 全都要求结束时才能结束) */</span>
+    <span class="token function">pm_runtime_put_sync</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/*!
+     * struct v4l2_async_subdev *asd[1];
+     * asd是需要异步注册的子设备数组, 在vpfe_get_pdata中分配和初始化;
+     * 判断endpoint属性的个数, 每一个远程端点对应一个子设备
+     */</span>
+    vpfe<span class="token operator">-&gt;</span>sd <span class="token operator">=</span> <span class="token function">devm_kzalloc</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">v4l2_subdev</span> <span class="token operator">*</span><span class="token punctuation">)</span> <span class="token operator">*</span> <span class="token function">ARRAY_SIZE</span><span class="token punctuation">(</span>vpfe<span class="token operator">-&gt;</span>cfg<span class="token operator">-&gt;</span>asd<span class="token punctuation">)</span><span class="token punctuation">,</span> GFP_KERNEL<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>vpfe<span class="token operator">-&gt;</span>sd<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        ret <span class="token operator">=</span> <span class="token operator">-</span>ENOMEM<span class="token punctuation">;</span>
+        <span class="token keyword keyword-goto">goto</span> probe_out_v4l2_unregister<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    vpfe<span class="token operator">-&gt;</span>notifier<span class="token punctuation">.</span>subdevs <span class="token operator">=</span> vpfe<span class="token operator">-&gt;</span>cfg<span class="token operator">-&gt;</span>asd<span class="token punctuation">;</span>
+    vpfe<span class="token operator">-&gt;</span>notifier<span class="token punctuation">.</span>num_subdevs <span class="token operator">=</span> <span class="token function">ARRAY_SIZE</span><span class="token punctuation">(</span>vpfe<span class="token operator">-&gt;</span>cfg<span class="token operator">-&gt;</span>asd<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    vpfe<span class="token operator">-&gt;</span>notifier<span class="token punctuation">.</span>bound <span class="token operator">=</span> vpfe_async_bound<span class="token punctuation">;</span>
+    vpfe<span class="token operator">-&gt;</span>notifier<span class="token punctuation">.</span>complete <span class="token operator">=</span> vpfe_async_complete<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 异步注册子设备 */</span>
+    ret <span class="token operator">=</span> <span class="token function">v4l2_async_notifier_register</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>vpfe<span class="token operator">-&gt;</span>v4l2_dev<span class="token punctuation">,</span>
+                        <span class="token operator">&amp;</span>vpfe<span class="token operator">-&gt;</span>notifier<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">vpfe_err</span><span class="token punctuation">(</span>vpfe<span class="token punctuation">,</span> <span class="token string">"Error registering async notifier\n"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        ret <span class="token operator">=</span> <span class="token operator">-</span>EINVAL<span class="token punctuation">;</span>
+        <span class="token keyword keyword-goto">goto</span> probe_out_v4l2_unregister<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+probe_out_v4l2_unregister<span class="token operator">:</span>
+    <span class="token function">v4l2_device_unregister</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>vpfe<span class="token operator">-&gt;</span>v4l2_dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span> ret<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p>ov2659驱动代码略，可通过compatible属性找到；ov2659自身发起异步注册，最终与vpfe-&gt;v412_dev会合（即：ov2659-&gt;subdev-&gt;v412_dev = vpfe-&gt;v412_dev），见于函数v4l2_device_register_subdev。</p>
+
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>

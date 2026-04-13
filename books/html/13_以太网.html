@@ -1,0 +1,1404 @@
+<!DOCTYPE html><html><head>
+      <title>13_以太网</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:////home/heavenfox/.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.8.22/crossnote/dependencies/katex/katex.min.css">
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script>
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<h1 align="center">第13章 以太网</h1>
+<p align="center">作者：杨雨俊（Night-Rain.Yang）</p>
+<hr>
+<p><strong><a href="00_%E7%9B%AE%E5%BD%95.html"># 点击此处回到上层目录</a></strong></p>
+<hr>
+<p><strong>目录</strong></p>
+<ul>
+<li><a href="#1-osi%E6%A8%A1%E5%9E%8B">1. OSI模型</a></li>
+<li><a href="#2-socket">2. socket</a></li>
+<li><a href="#3-%E7%89%A9%E7%90%86%E5%B1%82">3. 物理层</a>
+<ul>
+<li><a href="#31-%E4%BC%A0%E8%BE%93%E4%BB%8B%E8%B4%A8">3.1. 传输介质</a></li>
+</ul>
+</li>
+<li><a href="#4-%E6%95%B0%E6%8D%AE%E9%93%BE%E8%B7%AF%E5%B1%82">4. 数据链路层</a>
+<ul>
+<li><a href="#41-%E5%B7%AE%E9%94%99%E6%A3%80%E6%B5%8B">4.1. 差错检测</a></li>
+<li><a href="#42-%E6%BB%91%E5%8A%A8%E7%AA%97%E5%8F%A3">4.2. 滑动窗口</a></li>
+<li><a href="#43-ppp">4.3. PPP</a></li>
+</ul>
+</li>
+<li><a href="#5-%E7%BD%91%E7%BB%9C%E5%B1%82">5. 网络层</a>
+<ul>
+<li><a href="#51-%E8%B7%AF%E7%94%B1%E8%A1%A8">5.1. 路由表</a></li>
+<li><a href="#52-ip%E5%8D%8F%E8%AE%AE">5.2. IP协议</a></li>
+<li><a href="#53-icmp">5.3. ICMP</a></li>
+</ul>
+</li>
+<li><a href="#6-%E4%BC%A0%E8%BE%93%E5%B1%82">6. 传输层</a>
+<ul>
+<li><a href="#61-udp">6.1. UDP</a></li>
+<li><a href="#62-tcp">6.2. TCP</a></li>
+</ul>
+</li>
+<li><a href="#7-linux%E7%BD%91%E7%BB%9C%E8%AE%BE%E5%A4%87">7. Linux网络设备</a>
+<ul>
+<li><a href="#71-sk_buff">7.1. sk_buff</a></li>
+<li><a href="#72-net_device">7.2. net_device</a></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h4 id="1-osi模型">1. OSI模型 </h4>
+<p>一般网络划分为七层模型，如下：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>OSI 七层模型:
+    |---|---------------|---| ---&gt; 对于TCP/IP协议, 应用层 = 应用层 + 表示层 + 会话层
+    |   |  application  |   |
+    |   |---------------|   | ---&gt; 应用层: 特定应用的协议, e-mail, ssh, ftp, telnet, http, ...
+    |   |  presentation |   |
+    |   |---------------|   | ---&gt; 表示层: 设备固有数据格式与网络标准数据格式的转换(ASCII, JPEG, 加密格式等)
+    |   |    session    |   |
+    |---|---------------|---| ---&gt; 会话层: 负责建立和断开通信连接, 如SSL, TLS
+        |   transport   |
+        |---------------| -------&gt; 传输层: TCP/UDP协议, 此处提供端口信息, 建立"端口到端口"的通信
+        |    network    |
+        |---------------| -------&gt; 网络层: ICMP、IGMP、IP协议等, 此处提供ip地址信息, 以区分不同计算机是否属于同一个子网络
+        |   data link   |
+        |---------------| -------&gt; 数据链路层: 以太网, 用于规定信号的解读方式; 包括PPP、Ethernet等
+        |    phsical    |
+        |---------------| -------&gt; 物理层: 无线电、光纤等物理电气特性(IEEE802.1, ...); 若是网卡, 则此处提供MAC地址
+</code></pre><p>就从一段TCP报文，开始本章的内容吧。报文如下（wireshark抓取, 共80个字节）：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>    00 0c 29 84 c5 85 08 90 00 a0 02 10 08 00 45 00
+    00 42 02 7c 40 00 40 06 b3 11 c0 a8 01 f0 c0 a8
+    01 e8 c4 94 13 ba 7c ab aa 6a 39 cd 64 f8 80 18
+    07 21 d6 fe 00 00 01 01 08 0a 00 1a a8 a8 02 36
+    38 81 48 65 6c 6c 6f 2c 20 53 65 72 76 76 72 21
+</code></pre><p>80个字节可划分格式为：<br>
+EthernetII数据帧（14 bytes） + IP帧格式（20 bytes） + TCP帧（32 bytes） + 数据, 即在数据之前有（14 + 20 + 32） = 66个字节的信息头（第0个字节 ~ 第65个字节）。数据从第66个字节开始，一直到最后。</p>
+<ul>
+<li>1）EthernetII数据帧</li>
+</ul>
+<p>共14字节（0 ~ 13），数据帧的格式为：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>EthernetII数据帧: 前导码(8byte) + 目的地址(6byte) + 源地址(6byte) + 类型(2byte) + 数据 + 校验码(4byte)
+
+由于在wireshark中, 前导码会被去掉, 故上述数据是从"目的地址"开始的:
+目的地址(6byte): 00 0c 29 84 c5 85, 表示目的MAC地址为00: 0C: 29: 84: C5: 85
+源地址(6byte)  : 08 90 00 a0 02 10, 表示源MAC地址为08: 90: 00: a0: 02: 10
+类型(2byte)    : 08 00, 表示上一层为IP协议(0x0800)
+数据和校验码, 无; 故EthernetII数据帧(14byte) = 目的地址(6byte) + 源地址(6byte) + 类型(2byte), 刚好14byte
+</code></pre><ul>
+<li>2）IP帧</li>
+</ul>
+<p>共20字节（14 ~ 23），数据帧的格式为：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>IP帧: 版本(4bit) + 头部长度(4bit) + 服务类型(1byte) + 帧长度(2byte) + 标识符(2byte) + 标志(4bit) + 偏移量(12bit) + 生存期(1byte) + 协议(1byte) + 校验和(2byte) + 源IP地址(4byte) + 目的IP地址(4byte)
+
+版本(4bit): 45, 高4bit表示版本, ipv4
+头部长度(4bit): 45, 低4bit表示长度, 需乘以4, 5 * 4 = 20字节, 即IP帧的长度
+服务类型(1byte): 00
+帧长度(2byte): 00 42, 0x0042转化为十进制等于66, 即除了EthernetII数据帧数据帧外共有66个字节(80 - 14)
+标识符(2byte): 02 7c
+标志(4bit): 40, 高4bit表示标志Flag
+偏移量(12bit): 40(低4bit) 00
+生存期(1byte): 40, 0x0040转化为十进制等于64
+协议(1byte): 06, 表示上一层的协议类型; 报文每经过一层, 就会在头部增加本层的信息, 则可推出ip层的上一层其实就是下一段报文(TCP帧). 06表示TCP协议
+校验和(2byte): b3 11
+源IP地址(4byte): c0 a8 01 f0, 转化为十进制, 源ip地址 = 192.168.1.240
+目的IP地址(4byte): c0 a8 01 e8, 转化为十进制, 目的ip地址 = 192.168.1.232
+</code></pre><ul>
+<li>3）TCP帧</li>
+</ul>
+<p>共32字节（24 ~ 65），数据帧的格式为：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>TCP帧: 源端口号(2byte) + 目的端口号(2byte) + 序列号(4byte) + 回应号(4byte) + 数据偏移 + ... + 标记 + ...
+
+源端口号(2byte): c4 94, 转化为十进制, 源端口号 = 50324
+目的端口号(2byte): 13 ba, 转化为十进制, 目的端口号 = 5050
+...
+</code></pre><ul>
+<li>4）数据段</li>
+</ul>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>数据段: 48 65 6c 6c 6f 2c 20 53 65 72 76 76 72 21
+
+最后14个字节(80 - (14 + 20 + 32)), 可以快速记忆一下, 后续可以定位数据段位置: 
+每行16个字节, 数据段从第67个字节开始, 位置 = 67 / 16 = 4(余3), 故数据段在第4行第3个字节开始
+</code></pre><hr>
+<h4 id="2-socket">2. socket </h4>
+<p>在Linux系统中，字符设备、块设备都会在“/dev”路径生成一个设备节点，并具有设备号，我们可以使用open函数将该节点“打开”，就好像在操作一个文件一样；但网络设备不存在于“/dev”，应用层也不能通过open函数去打开它。虽然网络设备不符合文件的特点，但我们仍可以将它视作文件，毕竟，字符设备也只是虚拟文件，并不是真的。<br>
+网络设备需要借助“ifconfig”命令来查看，要层层调用到驱动层的net_device_ops.open函数，需使用“ifconfig ethx up”命令，close函数则使用“ifconfig ethx down”（x = 0，1，2，……）。<br>
+socket名为套接字，如果放到字符设备的视角，就是我们常说的文件描述符fd。字符设备通过open函数获得fd，网络设备则通过socket函数获得套接字。</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code>socketfd <span class="token operator">=</span> <span class="token function">socket</span><span class="token punctuation">(</span>AF_INET<span class="token punctuation">,</span> SOCK_STREAM<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><hr>
+<h4 id="3-物理层">3. 物理层 </h4>
+<h5 id="31-传输介质">3.1. 传输介质 </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<hr>
+<h4 id="4-数据链路层">4. 数据链路层 </h4>
+<h5 id="41-差错检测">4.1. 差错检测 </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<h5 id="42-滑动窗口">4.2. 滑动窗口 </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<h5 id="43-ppp">4.3. PPP </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<hr>
+<h4 id="5-网络层">5. 网络层 </h4>
+<h5 id="51-路由表">5.1. 路由表 </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<h5 id="52-ip协议">5.2. IP协议 </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<h5 id="53-icmp">5.3. ICMP </h5>
+<pre class="language-text">（敬请期待）
+</pre>
+<hr>
+<h4 id="6-传输层">6. 传输层 </h4>
+<h5 id="61-udp">6.1. UDP </h5>
+<p>网络中的UDP协议，就如同串口中的UART，数据流在设备之间直接传输，不含错误检测和响应机制，常用于数据传输有快速时效要求、或数据包内容简单的场合。<br>
+数据传输需要分清主次，在i2c中称之为主机和从设备，在spi中亦是如此。网络传输中称主机为服务端，从机为客户端。<br>
+身为服务端（主机），需要为客户服务，时刻监听客户的需求，是一个被动型角色；可通过以下步骤构建一个UDP 服务端：</p>
+<ul>
+<li>1）申请一个socketfd，并指定协议为UDP；</li>
+<li>2）设置本机ip地址和端口号，并和socketfd绑定；</li>
+<li>3）提供对端ip地址和端口号;</li>
+<li>4）使用本机的socketfd和对端ip/端口号进行数据传输；</li>
+</ul>
+<h5 id="62-tcp">6.2. TCP </h5>
+<p>TCP相比UDP，增加了错误检测和响应机制，且服务端与客户端必须建立起可靠的连接，即：</p>
+<ul>
+<li>1）客户端向服务端发起连接请求；</li>
+<li>2）服务端回应连接请求，并返回响应报文；</li>
+<li>3）客户端收到响应报文，也给服务端发送响应报文。</li>
+</ul>
+<p>这一套过程即称为“三次握手”。至于UDP，它不需要建立可靠连接，只需要知道两端的ip和端口号，便直接进行数据收发了，至于对端是否正常连接，数据是否传输成功，UDP并不理会。相比之下，TCP不仅要求两端都正常连接，数据也要收发正确，当发生数据帧丢失或错误时，将启动重传机制。故TCP传输速度可能会比UDP略慢。</p>
+<p>TCP断开连接也需要一定的手续：</p>
+<ul>
+<li>1）客户端发送结束信号，关闭数据传输，申请断开连接；</li>
+<li>2）服务端收到结束信号，返回响应到客户端；</li>
+<li>3）服务端发送结束信号，关闭数据传输，表示已可以断开连接；</li>
+<li>4）客户端收到结束信号，返回响应给服务端，关闭两者之间的连接。</li>
+</ul>
+<p>这一过程被称为“四次挥手”。</p>
+<p>创建TCP服务端/客户端的方法与UDP类似，如果本机为服务端，则本机处于被动地位，需监听是否有客户端请求连接（事先设置socketfd为可监听套接字，并通过accept持续监听请求），连接成功可获得对端的socketfd（由accept函数返回），此后需使用对端的socketfd进行数据收发；如果本机为客户端，则本机占据主导地位，可主动通过connect发起对服务端的连接（需给connect函数提供对面服务端的ip和端口号信息）。当两端连接成功后，可使用本机的socketfd进行数据传输（事实上，connect函数并不返回对端套接字，也就无法使用对端的socketfd；但connect函数已传入了对端的ip，本机便与该服务端绑定了）。</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/*! ------------------------------------------------------------------
+ * Author:      Yang Yujun
+ * Create on:   2024.10.20
+ * ---------------------------------------------------------------- */</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;iostream&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;unistd.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;fcntl.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;sys/socket.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;netinet/in.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;arpa/inet.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;net/if.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;poll.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;linux/ethtool.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;linux/sockios.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;sys/ioctl.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;string.h&gt;</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;errno.h&gt;</span></span>
+
+using std<span class="token operator">::</span>string<span class="token punctuation">;</span>
+
+<span class="token comment">/* ---------------------------------------------------------------- */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">SELF_PORT</span>                       <span class="token expression"><span class="token punctuation">(</span><span class="token number">2560</span><span class="token punctuation">)</span></span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">LISTEN_QUEUE</span>                    <span class="token expression"><span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">)</span></span></span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">IP_LENTH</span>                        <span class="token expression"><span class="token punctuation">(</span><span class="token number">16</span><span class="token punctuation">)</span></span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">SOCKADDR_SIZE</span>                   <span class="token expression"><span class="token punctuation">(</span><span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">sockaddr</span><span class="token punctuation">)</span><span class="token punctuation">)</span></span></span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">SERVER_IP</span>                       <span class="token string">"192.168.253.231"</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">SERVER_PORT</span>                     <span class="token expression"><span class="token punctuation">(</span><span class="token number">7280</span><span class="token punctuation">)</span></span></span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">AS_SERVER</span>                       <span class="token expression"><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span></span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">AS_CLIENT</span>                       <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span></span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">USE_TCP</span>                         <span class="token expression"><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span></span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">USE_UDP</span>                         <span class="token expression"><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">)</span></span></span>
+
+<span class="token comment">/* ---------------------------------------------------------------- */</span>
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">template_sin</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span> socketfd<span class="token punctuation">;</span>
+    <span class="token keyword keyword-char">char</span> ip_addr<span class="token punctuation">[</span>IP_LENTH<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-short">short</span> port<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sockaddr_in</span> sin<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+template <span class="token operator">&lt;</span>typename T<span class="token operator">&gt;</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">prt_info</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>msg<span class="token punctuation">,</span> T value<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    std<span class="token operator">::</span>cout <span class="token operator">&lt;&lt;</span> msg <span class="token operator">&lt;&lt;</span> <span class="token string">" "</span> <span class="token operator">&lt;&lt;</span> value <span class="token operator">&lt;&lt;</span> std<span class="token operator">::</span>endl<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-void">void</span> <span class="token function">prt_info</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>msg<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    std<span class="token operator">::</span>cout <span class="token operator">&lt;&lt;</span> msg <span class="token operator">&lt;&lt;</span> std<span class="token operator">::</span>endl<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+class template_net <span class="token punctuation">{</span>
+public<span class="token operator">:</span>
+    <span class="token function">template_net</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>_name<span class="token punctuation">,</span> 
+                <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-short">short</span> _port<span class="token punctuation">,</span> bool type<span class="token punctuation">,</span> bool role<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token operator">~</span><span class="token function">template_net</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-int">int</span> <span class="token function">request_socket</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> type <span class="token operator">=</span> SOCK_STREAM<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> domain <span class="token operator">=</span> AF_INET<span class="token punctuation">,</span> 
+                    <span class="token keyword keyword-int">int</span> protocol <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    bool <span class="token function">check_link</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-void">void</span> <span class="token operator">*</span><span class="token function">get_self</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> <span class="token function">bind_socket</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>ip <span class="token operator">=</span> nullptr<span class="token punctuation">,</span>
+                    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-short">short</span> port <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-short">short</span> domain <span class="token operator">=</span> AF_INET<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> <span class="token function">establish_connect</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> <span class="token function">send_msg</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-void">void</span> <span class="token operator">*</span>msg<span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> size<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> <span class="token function">recv_msg</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span> <span class="token operator">*</span>buf<span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> size<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+private<span class="token operator">:</span>
+    <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>name<span class="token punctuation">;</span>
+    bool isUdp<span class="token punctuation">;</span>
+    bool isClient<span class="token punctuation">;</span>
+    bool isLinkInt<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">template_sin</span> self<span class="token punctuation">;</span>       <span class="token comment">/* 本端参数 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">template_sin</span> marriag<span class="token punctuation">;</span>    <span class="token comment">/* 对端参数 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">pollfd</span>       pollfds<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+template_net<span class="token operator">::</span><span class="token function">template_net</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>_name<span class="token punctuation">,</span> 
+                        <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-short">short</span> _port<span class="token punctuation">,</span> bool type<span class="token punctuation">,</span> bool role<span class="token punctuation">)</span>
+    <span class="token operator">:</span> <span class="token function">name</span><span class="token punctuation">(</span>_name<span class="token punctuation">)</span><span class="token punctuation">,</span>
+      <span class="token function">isUdp</span><span class="token punctuation">(</span>type<span class="token punctuation">)</span><span class="token punctuation">,</span>
+      <span class="token function">isClient</span><span class="token punctuation">(</span>role<span class="token punctuation">)</span><span class="token punctuation">,</span>
+      <span class="token function">isLinkInt</span><span class="token punctuation">(</span>true<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token function">memset</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>this<span class="token operator">-&gt;</span>self<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">template_sin</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">memset</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>this<span class="token operator">-&gt;</span>marriag<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">template_sin</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">memset</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>this<span class="token operator">-&gt;</span>pollfds<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">pollfd</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>port <span class="token operator">=</span> _port<span class="token punctuation">;</span>
+    this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>socketfd <span class="token operator">=</span> this<span class="token operator">-&gt;</span>marriag<span class="token punctuation">.</span>socketfd <span class="token operator">=</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+
+    <span class="token function">prt_info</span><span class="token punctuation">(</span><span class="token string">"create one object"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+template_net<span class="token operator">::</span><span class="token operator">~</span><span class="token function">template_net</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">1</span> <span class="token operator">!=</span> this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>socketfd<span class="token punctuation">)</span>
+        <span class="token function">close</span><span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>socketfd<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token function">prt_info</span><span class="token punctuation">(</span><span class="token string">"destroy one object"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-int">int</span> template_net<span class="token operator">::</span><span class="token function">request_socket</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> type<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> domain<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> protocol<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span> flag<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>isUdp <span class="token operator">&amp;&amp;</span> <span class="token punctuation">(</span>type <span class="token operator">!=</span> SOCK_DGRAM<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-else">else</span> <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>this<span class="token operator">-&gt;</span>isUdp <span class="token operator">&amp;&amp;</span> <span class="token punctuation">(</span>type <span class="token operator">!=</span> SOCK_STREAM<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/*!
+     * 创建套接字 : int socket (int __domain, int __type, int __protocol)
+     * __domain  : AF_UNIX(Unix)、AF_INET(Internet, ipv4)
+     * __type    : SOCK_STREAM(TCP)、SOCK_DGRAM(UDP)
+     * __protocol: 默认0, 表示使用__type所指的协议
+     */</span>
+    this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>socketfd <span class="token operator">=</span> <span class="token function">socket</span><span class="token punctuation">(</span>domain<span class="token punctuation">,</span> type<span class="token punctuation">,</span> protocol<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 变更socket为非阻塞访问 */</span>
+    flag  <span class="token operator">=</span> <span class="token function">fcntl</span><span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>socketfd<span class="token punctuation">,</span> F_GETFL<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    flag <span class="token operator">|=</span> O_NONBLOCK<span class="token punctuation">;</span>
+    <span class="token function">fcntl</span><span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>socketfd<span class="token punctuation">,</span> F_SETFL<span class="token punctuation">,</span> flag<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    prt_info<span class="token operator">&lt;</span><span class="token keyword keyword-int">int</span><span class="token operator">&gt;</span> <span class="token punctuation">(</span><span class="token string">"socketfd is"</span><span class="token punctuation">,</span> this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>socketfd<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-return">return</span> this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>socketfd<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+bool template_net<span class="token operator">::</span><span class="token function">check_link</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">ifreq</span>         ifr<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">ethtool_value</span> edata<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> retval<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>isLinkInt<span class="token punctuation">)</span>
+        <span class="token keyword keyword-goto">goto</span> out<span class="token punctuation">;</span>
+
+    edata<span class="token punctuation">.</span>cmd  <span class="token operator">=</span> ETHTOOL_GLINK<span class="token punctuation">;</span>
+    edata<span class="token punctuation">.</span>data <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+    <span class="token function">memset</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>ifr<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span>ifr<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">strcpy</span><span class="token punctuation">(</span>ifr<span class="token punctuation">.</span>ifr_name<span class="token punctuation">,</span> this<span class="token operator">-&gt;</span>name<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    ifr<span class="token punctuation">.</span>ifr_data <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token operator">&amp;</span>edata<span class="token punctuation">;</span>
+
+    retval <span class="token operator">=</span> <span class="token function">ioctl</span><span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>socketfd<span class="token punctuation">,</span> SIOCETHTOOL<span class="token punctuation">,</span> <span class="token operator">&amp;</span>ifr<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>retval <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        this<span class="token operator">-&gt;</span>isLinkInt <span class="token operator">=</span> true<span class="token punctuation">;</span>
+
+out<span class="token operator">:</span>
+    <span class="token keyword keyword-return">return</span> <span class="token operator">!</span>this<span class="token operator">-&gt;</span>isLinkInt<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-void">void</span> <span class="token operator">*</span>template_net<span class="token operator">::</span><span class="token function">get_self</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">ifreq</span>        ifr<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sockaddr_in</span> <span class="token operator">*</span>sin<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> retval<span class="token punctuation">;</span>
+
+    <span class="token function">memset</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token operator">&amp;</span>ifr<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span>ifr<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">strcpy</span><span class="token punctuation">(</span>ifr<span class="token punctuation">.</span>ifr_name<span class="token punctuation">,</span> this<span class="token operator">-&gt;</span>name<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    prt_info<span class="token operator">&lt;</span><span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">(</span><span class="token string">"ifr.if_name:"</span><span class="token punctuation">,</span> ifr<span class="token punctuation">.</span>ifr_name<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    retval <span class="token operator">=</span> <span class="token function">ioctl</span><span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>socketfd<span class="token punctuation">,</span> SIOCGIFADDR<span class="token punctuation">,</span> <span class="token operator">&amp;</span>ifr<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>retval <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">prt_info</span><span class="token punctuation">(</span><span class="token string">"get_self ioctl failed!"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-return">return</span> nullptr<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    sin <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">sockaddr_in</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token operator">&amp;</span>ifr<span class="token punctuation">.</span>ifr_addr<span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>AF_INET <span class="token operator">!=</span> sin<span class="token operator">-&gt;</span>sin_family<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">prt_info</span><span class="token punctuation">(</span><span class="token string">"get_self sin is incorrect!"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-return">return</span> nullptr<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token function">bzero</span><span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>ip_addr<span class="token punctuation">,</span> IP_LENTH<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">sprintf</span><span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>ip_addr<span class="token punctuation">,</span> <span class="token string">"%s"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token function">inet_ntoa</span><span class="token punctuation">(</span>sin<span class="token operator">-&gt;</span>sin_addr<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    prt_info<span class="token operator">&lt;</span><span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">(</span><span class="token string">"this-&gt;self.ip_addr:"</span><span class="token punctuation">,</span> this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>ip_addr<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-return">return</span> <span class="token punctuation">(</span><span class="token keyword keyword-void">void</span> <span class="token operator">*</span><span class="token punctuation">)</span>this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>ip_addr<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-int">int</span> template_net<span class="token operator">::</span><span class="token function">bind_socket</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>ip<span class="token punctuation">,</span> 
+                            <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-short">short</span> port<span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-short">short</span> domain<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sockaddr_in</span> <span class="token operator">*</span>sin<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> retval<span class="token punctuation">;</span>
+
+    sin <span class="token operator">=</span> <span class="token operator">&amp;</span>this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>sin<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 设置本机网卡属性 */</span>
+    <span class="token comment">/* ---------------------------------------------------------------- */</span>
+    <span class="token comment">/* 1. 协议簇, AF_INET: Internet IPV4 */</span>
+    sin<span class="token operator">-&gt;</span>sin_family <span class="token operator">=</span> domain<span class="token punctuation">;</span>
+
+    <span class="token comment">/*!
+     * 2. 端口号, 数字转网络字节序(host to net)后再存入sin_port;
+     *      网络字节序常使用大端模式, 主机(ARM)字节序一般为小端模式; 
+     *      htons本质是swab16: 小端转大端
+     */</span>
+    sin<span class="token operator">-&gt;</span>sin_port <span class="token operator">=</span> <span class="token function">htons</span><span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>port<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    prt_info<span class="token operator">&lt;</span><span class="token class-name">in_port_t</span><span class="token operator">&gt;</span> <span class="token punctuation">(</span><span class="token string">"sin-&gt;sin_port:"</span><span class="token punctuation">,</span> sin<span class="token operator">-&gt;</span>sin_port<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/*!
+     * 3. ip地址, 字符串转网络字节序后再存入sin_addr;
+     *      本质是将字符串中的每个数据(0 ~ 255)转成十六进制(0x00 ~ 0xFF)
+     */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">if</span> <span class="token expression"><span class="token number">0</span></span></span>
+    <span class="token comment">/* 若设置ip地址为INADDR_ANY, 则可表示连接任何ip的设备 */</span>
+    sin<span class="token operator">-&gt;</span>sin_addr<span class="token punctuation">.</span>s_addr <span class="token operator">=</span> INADDR_ANY<span class="token punctuation">;</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">else</span></span>
+    sin<span class="token operator">-&gt;</span>sin_addr<span class="token punctuation">.</span>s_addr <span class="token operator">=</span> <span class="token function">inet_addr</span><span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>ip_addr<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span>
+    prt_info<span class="token operator">&lt;</span><span class="token class-name">in_addr_t</span><span class="token operator">&gt;</span> <span class="token punctuation">(</span><span class="token string">"sin-&gt;sin_addr.s_addr:"</span><span class="token punctuation">,</span> sin<span class="token operator">-&gt;</span>sin_addr<span class="token punctuation">.</span>s_addr<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* sockaddr_in结构体的sin_zero数组全部填入0 */</span>
+    <span class="token function">memset</span><span class="token punctuation">(</span>sin<span class="token operator">-&gt;</span>sin_zero<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span>sin<span class="token operator">-&gt;</span>sin_zero<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token comment">/* ---------------------------------------------------------------- */</span>
+
+    <span class="token comment">/* 设置对端(服务端)网卡属性 */</span>
+    <span class="token comment">/* ---------------------------------------------------------------- */</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>isClient <span class="token operator">||</span> this<span class="token operator">-&gt;</span>isUdp<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sockaddr_in</span> <span class="token operator">*</span>serv <span class="token operator">=</span> <span class="token operator">&amp;</span>this<span class="token operator">-&gt;</span>marriag<span class="token punctuation">.</span>sin<span class="token punctuation">;</span>
+
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>port <span class="token operator">||</span> <span class="token punctuation">(</span>nullptr <span class="token operator">==</span> ip<span class="token punctuation">)</span><span class="token punctuation">)</span>
+            <span class="token keyword keyword-return">return</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+
+        serv<span class="token operator">-&gt;</span>sin_family <span class="token operator">=</span> domain<span class="token punctuation">;</span>
+        serv<span class="token operator">-&gt;</span>sin_port <span class="token operator">=</span> <span class="token function">htons</span><span class="token punctuation">(</span>port<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        serv<span class="token operator">-&gt;</span>sin_addr<span class="token punctuation">.</span>s_addr <span class="token operator">=</span> <span class="token function">inet_addr</span><span class="token punctuation">(</span>ip<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token function">memset</span><span class="token punctuation">(</span>serv<span class="token operator">-&gt;</span>sin_zero<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span>serv<span class="token operator">-&gt;</span>sin_zero<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">/* ---------------------------------------------------------------- */</span>
+    <span class="token comment">/*!
+     * 重利用之前的端口，避免因端口占用导致bind失败
+     * (常见于本机做服务端, 在客户端未断链情况下: 强制结束程序后不能自动解除占用) 
+     */</span>
+    <span class="token function">setsockopt</span><span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>socketfd<span class="token punctuation">,</span> SOL_SOCKET<span class="token punctuation">,</span> 
+                        SO_REUSEADDR<span class="token punctuation">,</span> <span class="token operator">&amp;</span>retval<span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span>retval<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 绑定本机地址信息 (如不绑定, 则socket对应的端口号可能随机, 不可控) */</span>
+    retval <span class="token operator">=</span> <span class="token function">bind</span><span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>socketfd<span class="token punctuation">,</span> 
+                    <span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sockaddr</span> <span class="token operator">*</span><span class="token punctuation">)</span>sin<span class="token punctuation">,</span> SOCKADDR_SIZE<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>retval <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">prt_info</span><span class="token punctuation">(</span><span class="token string">"bind socket failed!"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-return">return</span> retval<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token function">prt_info</span><span class="token punctuation">(</span><span class="token string">"bind socket success!"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>this<span class="token operator">-&gt;</span>isClient <span class="token operator">&amp;&amp;</span> <span class="token operator">!</span>this<span class="token operator">-&gt;</span>isUdp<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">/* 服务端还需设置套接字为侦听套接字, 侦听队列的长度自定义 */</span>
+        retval <span class="token operator">=</span> <span class="token function">listen</span><span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>socketfd<span class="token punctuation">,</span> LISTEN_QUEUE<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>retval <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token function">prt_info</span><span class="token punctuation">(</span><span class="token string">"set socket to listening failed!"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword keyword-return">return</span> retval<span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+
+        <span class="token function">prt_info</span><span class="token punctuation">(</span><span class="token string">"set socket to listening success!"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">/*!
+ * 建立连接
+ * 注意: 若本机为客户端, 未关闭情况下对端(服务端)中途关闭或断链, 当对端重新开启时,
+ *      两端通信将异常; 需关闭本机socket, 并重新申请和绑定, 再次发起connect;
+ *      若本机为服务端, 未关闭情况下对端(客户端)中途关闭或断链, 则重新accept侦听即可;
+ */</span>
+<span class="token keyword keyword-int">int</span> template_net<span class="token operator">::</span><span class="token function">establish_connect</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span> fd<span class="token punctuation">,</span> retval<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> lenth<span class="token punctuation">;</span>
+
+    fd <span class="token operator">=</span> this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>socketfd<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>isUdp<span class="token punctuation">)</span>
+        <span class="token keyword keyword-goto">goto</span> end<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-do">do</span> <span class="token punctuation">{</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>isClient<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            retval <span class="token operator">=</span> <span class="token function">connect</span><span class="token punctuation">(</span>fd<span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sockaddr</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token operator">&amp;</span>this<span class="token operator">-&gt;</span>marriag<span class="token punctuation">.</span>sin<span class="token punctuation">,</span> 
+                            SOCKADDR_SIZE<span class="token punctuation">)</span><span class="token punctuation">;</span>       
+            <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>retval <span class="token operator">&gt;=</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                <span class="token function">prt_info</span><span class="token punctuation">(</span><span class="token string">"tcp connect server success!"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span> 
+        <span class="token keyword keyword-else">else</span> <span class="token punctuation">{</span>
+            <span class="token comment">/* 若socket为阻塞模式, accept也会阻塞; 否则为非阻塞 */</span>
+            fd <span class="token operator">=</span> <span class="token function">accept</span><span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>socketfd<span class="token punctuation">,</span> 
+                        <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">sockaddr</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token operator">&amp;</span>this<span class="token operator">-&gt;</span>marriag<span class="token punctuation">.</span>sin<span class="token punctuation">,</span> <span class="token operator">&amp;</span>lenth<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>fd <span class="token operator">&gt;=</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                this<span class="token operator">-&gt;</span>marriag<span class="token punctuation">.</span>socketfd <span class="token operator">=</span> fd<span class="token punctuation">;</span>
+                prt_info<span class="token operator">&lt;</span><span class="token keyword keyword-int">int</span><span class="token operator">&gt;</span><span class="token punctuation">(</span><span class="token string">"tcp accept client success, fd is:"</span><span class="token punctuation">,</span> fd<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+
+            retval <span class="token operator">=</span> fd<span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+
+    <span class="token punctuation">}</span> <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span>retval <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+end<span class="token operator">:</span>
+    this<span class="token operator">-&gt;</span>isLinkInt <span class="token operator">=</span> false<span class="token punctuation">;</span>
+
+    <span class="token comment">/* socket被设置为非阻塞, 不再持续等待数据到来; 可借助poll机制轮询 */</span>
+    this<span class="token operator">-&gt;</span>pollfds<span class="token punctuation">.</span>fd <span class="token operator">=</span> fd<span class="token punctuation">;</span>
+    this<span class="token operator">-&gt;</span>pollfds<span class="token punctuation">.</span>events <span class="token operator">=</span> POLLIN<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-int">int</span> template_net<span class="token operator">::</span><span class="token function">send_msg</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-void">void</span> <span class="token operator">*</span>msg<span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> size<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-int">int</span> fd<span class="token punctuation">,</span> retval<span class="token punctuation">;</span>
+
+    <span class="token comment">/* UDP无法得到对端的socket, 需使用本机的socket, 以及对端的sin(指定发送目的地) */</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>isUdp<span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token function">sendto</span><span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>socketfd<span class="token punctuation">,</span> msg<span class="token punctuation">,</span> size<span class="token punctuation">,</span> MSG_NOSIGNAL<span class="token punctuation">,</span> 
+                    <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">sockaddr</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token operator">&amp;</span>this<span class="token operator">-&gt;</span>marriag<span class="token punctuation">.</span>sin<span class="token punctuation">,</span> SOCKADDR_SIZE<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* TCP可以得到对端的socket (由accept获得, 可直接用对端socket指定目的地) */</span>
+    fd <span class="token operator">=</span> this<span class="token operator">-&gt;</span>isClient <span class="token operator">?</span> this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>socketfd <span class="token operator">:</span> this<span class="token operator">-&gt;</span>marriag<span class="token punctuation">.</span>socketfd<span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>fd <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+    
+    <span class="token comment">/*!
+     * send, 发送数据. 其中__n为所发送数据的字符个数 
+     * send返回值: 
+     *  =0 ===&gt; 对端的Socket已关闭
+     *  -1 ===&gt; 发送数据错误, 此时返回的错误码是11
+     *  &gt;0 ===&gt; 正确发送数据，且返回值表示数据的长度
+     */</span>
+    retval <span class="token operator">=</span> <span class="token function">send</span><span class="token punctuation">(</span>fd<span class="token punctuation">,</span> msg<span class="token punctuation">,</span> size<span class="token punctuation">,</span> MSG_NOSIGNAL<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>retval<span class="token punctuation">)</span>
+        this<span class="token operator">-&gt;</span>isLinkInt <span class="token operator">=</span> true<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-return">return</span> retval<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-int">int</span> template_net<span class="token operator">::</span><span class="token function">recv_msg</span><span class="token punctuation">(</span><span class="token keyword keyword-void">void</span> <span class="token operator">*</span>buf<span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> size<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sockaddr_in</span> from<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> fd<span class="token punctuation">,</span> retval<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> lenth<span class="token punctuation">;</span>
+
+    <span class="token comment">/*!
+     * poll (struct pollfd *__fds, nfds_t __nfds, int __timeout)
+     * 对端socket关闭时, 套接字状态发生变化, poll会返回1, 且revents = POLLIN; 
+     * ===&gt; 此时将由recv函数置断链状态, 并进行重连 
+     * 超时返回0, 错误返回-1; 套接字状态发生变化(中断、有数据可读/写等), poll返回值&gt;0
+     * __nfds : 监视的描述符的个数, 即(sizeof(__fds) / sizeof(struct pollfd))
+     * timeout: 传入0, 非阻塞; 传入大于0, 阻塞一段时间(__timeout); 传入-1, 无限等待
+     */</span>
+    retval <span class="token operator">=</span> <span class="token function">poll</span><span class="token punctuation">(</span><span class="token operator">&amp;</span>this<span class="token operator">-&gt;</span>pollfds<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>retval <span class="token operator">&lt;=</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token operator">||</span> <span class="token operator">!</span><span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>pollfds<span class="token punctuation">.</span>revents <span class="token operator">&amp;</span> POLLIN<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-goto">goto</span> fail<span class="token punctuation">;</span>
+
+    <span class="token comment">/* UDP为不可靠传输, 不检查链路状态, 也不关心是否有对端 */</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>this<span class="token operator">-&gt;</span>isUdp<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        fd <span class="token operator">=</span> this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>socketfd<span class="token punctuation">;</span>
+        retval <span class="token operator">=</span> <span class="token function">recvfrom</span><span class="token punctuation">(</span>fd<span class="token punctuation">,</span> buf<span class="token punctuation">,</span> size <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">,</span> MSG_NOSIGNAL<span class="token punctuation">,</span> 
+                        <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">sockaddr</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token operator">&amp;</span>from<span class="token punctuation">,</span> <span class="token operator">&amp;</span>lenth<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>retval <span class="token operator">&lt;=</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            prt_info<span class="token operator">&lt;</span><span class="token keyword keyword-int">int</span><span class="token operator">&gt;</span><span class="token punctuation">(</span><span class="token string">"recv failed ===&gt; retval:"</span><span class="token punctuation">,</span> retval<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword keyword-goto">goto</span> fail<span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword keyword-else">else</span> <span class="token punctuation">{</span>
+        <span class="token comment">/* TCP可以得到对端的socket (由accept获得, 可直接用对端socket指定目的地) */</span>
+        fd <span class="token operator">=</span> this<span class="token operator">-&gt;</span>isClient <span class="token operator">?</span> this<span class="token operator">-&gt;</span>self<span class="token punctuation">.</span>socketfd <span class="token operator">:</span> this<span class="token operator">-&gt;</span>marriag<span class="token punctuation">.</span>socketfd<span class="token punctuation">;</span>
+
+        <span class="token comment">/*!
+         * recv返回值: 
+         *  =0  ===&gt; 对端的Socket已关闭
+         *  -1 ===&gt; 读取不到数据, 此时返回的错误码是11
+         *  &gt;0 ===&gt; 正确读取数据，且返回值表示数据的长度
+         */</span>
+        retval <span class="token operator">=</span> <span class="token function">recv</span><span class="token punctuation">(</span>fd<span class="token punctuation">,</span> buf<span class="token punctuation">,</span> size <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">,</span> MSG_NOSIGNAL<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>retval<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            this<span class="token operator">-&gt;</span>isLinkInt <span class="token operator">=</span> true<span class="token punctuation">;</span>
+            <span class="token keyword keyword-goto">goto</span> fail<span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword keyword-else">else</span> <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>retval <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span>
+            <span class="token keyword keyword-goto">goto</span> fail<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token operator">*</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token punctuation">)</span>buf <span class="token operator">+</span> retval<span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token char">'\0'</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span> retval<span class="token punctuation">;</span>
+
+fail<span class="token operator">:</span>
+    <span class="token keyword keyword-return">return</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">/* ---------------------------------------------------------------- */</span>
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">terminal_arg</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>arg<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> data<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">TYPE_FLAG</span>           <span class="token expression"><span class="token punctuation">(</span><span class="token number">0x80</span><span class="token punctuation">)</span></span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">MODE_TYPE_UPDATE</span><span class="token expression"><span class="token punctuation">(</span>mode<span class="token punctuation">,</span> type<span class="token punctuation">,</span> data<span class="token punctuation">)</span> </span><span class="token punctuation">\</span>
+    <span class="token expression"><span class="token keyword keyword-do">do</span> <span class="token punctuation">{</span>    </span><span class="token punctuation">\</span>
+        <span class="token expression"><span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>data<span class="token punctuation">)</span> <span class="token operator">&amp;</span> TYPE_FLAG<span class="token punctuation">)</span> <span class="token punctuation">{</span>   </span><span class="token punctuation">\</span>
+            <span class="token expression"><span class="token punctuation">(</span>type<span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token punctuation">(</span>data<span class="token punctuation">)</span> <span class="token operator">&amp;</span> <span class="token punctuation">(</span><span class="token operator">~</span>TYPE_FLAG<span class="token punctuation">)</span><span class="token punctuation">;</span> </span><span class="token punctuation">\</span>
+            <span class="token expression">prt_info<span class="token operator">&lt;</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token operator">&gt;</span> <span class="token punctuation">(</span></span><span class="token string">"net type has already updated to:"</span><span class="token expression"><span class="token punctuation">,</span> </span><span class="token punctuation">\</span>
+                                            <span class="token expression"><span class="token punctuation">(</span><span class="token punctuation">(</span>type<span class="token punctuation">)</span> <span class="token operator">?</span> </span><span class="token string">"udp"</span> <span class="token expression"><span class="token operator">:</span> </span><span class="token string">"tcp"</span><span class="token expression"><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  </span><span class="token punctuation">\</span>
+        <span class="token expression"><span class="token punctuation">}</span>   </span><span class="token punctuation">\</span>
+        <span class="token expression"><span class="token keyword keyword-else">else</span> <span class="token punctuation">{</span>    </span><span class="token punctuation">\</span>
+            <span class="token expression"><span class="token punctuation">(</span>mode<span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token punctuation">(</span>data<span class="token punctuation">)</span><span class="token punctuation">;</span>    </span><span class="token punctuation">\</span>
+            <span class="token expression">prt_info<span class="token operator">&lt;</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token operator">&gt;</span> <span class="token punctuation">(</span></span><span class="token string">"net mode has already updated to:"</span><span class="token expression"><span class="token punctuation">,</span> </span><span class="token punctuation">\</span>
+                                            <span class="token expression"><span class="token punctuation">(</span><span class="token punctuation">(</span>mode<span class="token punctuation">)</span> <span class="token operator">?</span> </span><span class="token string">"client"</span> <span class="token expression"><span class="token operator">:</span> </span><span class="token string">"server"</span><span class="token expression"><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span> </span><span class="token punctuation">\</span>
+        <span class="token expression"><span class="token punctuation">}</span>   </span><span class="token punctuation">\</span>
+    <span class="token expression"><span class="token punctuation">}</span> <span class="token keyword keyword-while">while</span> <span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span></span></span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">terminal_arg</span> terminal_args<span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token operator">=</span>
+<span class="token punctuation">{</span>
+    <span class="token punctuation">{</span> <span class="token string">"mode=client"</span><span class="token punctuation">,</span>    AS_CLIENT           <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token string">"mode=server"</span><span class="token punctuation">,</span>    AS_SERVER           <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token string">"type=udp"</span><span class="token punctuation">,</span>       USE_UDP <span class="token operator">|</span> TYPE_FLAG <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token punctuation">{</span> <span class="token string">"type=tcp"</span><span class="token punctuation">,</span>       USE_TCP <span class="token operator">|</span> TYPE_FLAG <span class="token punctuation">}</span><span class="token punctuation">,</span>
+
+    <span class="token punctuation">{</span> nullptr<span class="token punctuation">,</span>          <span class="token number">0</span>                     <span class="token punctuation">}</span><span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-void">void</span> <span class="token function">mode_and_type_upate</span><span class="token punctuation">(</span>bool <span class="token operator">&amp;</span>mode<span class="token punctuation">,</span> bool <span class="token operator">&amp;</span>type<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> argc<span class="token punctuation">,</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token operator">*</span>argv<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">terminal_arg</span> <span class="token operator">*</span>args<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> index<span class="token punctuation">;</span>
+
+loop<span class="token operator">:</span>
+    <span class="token keyword keyword-switch">switch</span> <span class="token punctuation">(</span>argc<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword keyword-case">case</span> <span class="token number">1</span><span class="token operator">:</span>
+            <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+
+        <span class="token keyword keyword-case">case</span> <span class="token number">2</span><span class="token operator">:</span>
+            args <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">terminal_arg</span> <span class="token operator">*</span><span class="token punctuation">)</span>terminal_args<span class="token punctuation">;</span>
+
+            <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token punctuation">;</span> args<span class="token operator">-&gt;</span>arg <span class="token operator">!=</span> nullptr<span class="token punctuation">;</span> args<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token function">strcmp</span><span class="token punctuation">(</span>args<span class="token operator">-&gt;</span>arg<span class="token punctuation">,</span> argv<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                    <span class="token function">MODE_TYPE_UPDATE</span><span class="token punctuation">(</span>mode<span class="token punctuation">,</span> type<span class="token punctuation">,</span> args<span class="token operator">-&gt;</span>data<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                    <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+                <span class="token punctuation">}</span>
+            <span class="token punctuation">}</span>
+
+            <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+
+        <span class="token keyword keyword-default">default</span><span class="token operator">:</span>
+            <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token function">strncmp</span><span class="token punctuation">(</span>argv<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> argv<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                argc <span class="token operator">=</span> <span class="token number">2</span><span class="token punctuation">;</span>
+                <span class="token keyword keyword-goto">goto</span> loop<span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+
+            <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span>index <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span> index <span class="token operator">&lt;</span> <span class="token number">3</span><span class="token punctuation">;</span> index<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                args <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">terminal_arg</span> <span class="token operator">*</span><span class="token punctuation">)</span>terminal_args<span class="token punctuation">;</span>
+
+                <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token punctuation">;</span> args<span class="token operator">-&gt;</span>arg <span class="token operator">!=</span> nullptr<span class="token punctuation">;</span> args<span class="token operator">++</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token function">strcmp</span><span class="token punctuation">(</span>args<span class="token operator">-&gt;</span>arg<span class="token punctuation">,</span> argv<span class="token punctuation">[</span>index<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+                        <span class="token function">MODE_TYPE_UPDATE</span><span class="token punctuation">(</span>mode<span class="token punctuation">,</span> type<span class="token punctuation">,</span> args<span class="token operator">-&gt;</span>data<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token punctuation">}</span>
+            <span class="token punctuation">}</span>
+            <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">/* ---------------------------------------------------------------- */</span>
+<span class="token keyword keyword-int">int</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> argc<span class="token punctuation">,</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token operator">*</span>argv<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    template_net <span class="token operator">*</span>net<span class="token punctuation">;</span>
+    
+    <span class="token keyword keyword-char">char</span> buffer<span class="token punctuation">[</span><span class="token number">256</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+    bool mode <span class="token operator">=</span> AS_CLIENT<span class="token punctuation">;</span>
+    bool type <span class="token operator">=</span> USE_TCP<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> retval<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 根据终端参数更新mode和type */</span>
+    <span class="token function">mode_and_type_upate</span><span class="token punctuation">(</span>mode<span class="token punctuation">,</span> type<span class="token punctuation">,</span> argc<span class="token punctuation">,</span> argv<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    prt_info<span class="token operator">&lt;</span><span class="token keyword keyword-int">int</span><span class="token operator">&gt;</span><span class="token punctuation">(</span><span class="token string">"net mode &lt;bool&gt; is"</span><span class="token punctuation">,</span> mode<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    prt_info<span class="token operator">&lt;</span><span class="token keyword keyword-int">int</span><span class="token operator">&gt;</span><span class="token punctuation">(</span><span class="token string">"net type &lt;bool&gt; is"</span><span class="token punctuation">,</span> type<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+loop1<span class="token operator">:</span>
+    net <span class="token operator">=</span> new <span class="token function">template_net</span><span class="token punctuation">(</span><span class="token string">"eth0"</span><span class="token punctuation">,</span> SELF_PORT<span class="token punctuation">,</span> type<span class="token punctuation">,</span> mode<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>net <span class="token operator">==</span> nullptr<span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 申请一个socket */</span>
+    retval <span class="token operator">=</span> net<span class="token operator">-&gt;</span><span class="token function">request_socket</span><span class="token punctuation">(</span>type <span class="token operator">?</span> SOCK_DGRAM <span class="token operator">:</span> SOCK_STREAM<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>retval <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-goto">goto</span> fail<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 获取本机的以太网信息(ip, 端口) */</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>nullptr <span class="token operator">==</span> net<span class="token operator">-&gt;</span><span class="token function">get_self</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-goto">goto</span> fail<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 绑定socket和本机以太网信息; 并保存对端信息 */</span>
+    retval <span class="token operator">=</span> net<span class="token operator">-&gt;</span><span class="token function">bind_socket</span><span class="token punctuation">(</span>SERVER_IP<span class="token punctuation">,</span> SERVER_PORT<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>retval <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-goto">goto</span> fail<span class="token punctuation">;</span>
+
+loop2<span class="token operator">:</span>
+    <span class="token comment">/* 启动连接 (UDP直接返回, 无需连接或监听) */</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>net<span class="token operator">-&gt;</span><span class="token function">establish_connect</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-goto">goto</span> fail<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token punctuation">;</span><span class="token punctuation">;</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">memset</span><span class="token punctuation">(</span>buffer<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span>buffer<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        retval <span class="token operator">=</span> net<span class="token operator">-&gt;</span><span class="token function">recv_msg</span><span class="token punctuation">(</span>buffer<span class="token punctuation">,</span> <span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span>buffer<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>retval <span class="token operator">&gt;</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            prt_info<span class="token operator">&lt;</span><span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">(</span><span class="token string">"recv data:"</span><span class="token punctuation">,</span> buffer<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            net<span class="token operator">-&gt;</span><span class="token function">send_msg</span><span class="token punctuation">(</span>buffer<span class="token punctuation">,</span> <span class="token function">strlen</span><span class="token punctuation">(</span>buffer<span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+
+        <span class="token comment">/* 检查链路 (UDP不检查) */</span>
+        <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>net<span class="token operator">-&gt;</span><span class="token function">check_link</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token function">prt_info</span><span class="token punctuation">(</span><span class="token string">"network link is interrupt!"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+            <span class="token comment">/* TCP客户端, 需重新申请socket与服务端连接 */</span>
+            <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>mode <span class="token operator">==</span> AS_CLIENT<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                delete net<span class="token punctuation">;</span>
+                <span class="token keyword keyword-goto">goto</span> loop1<span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+            <span class="token comment">/* TCP服务端, 返回继续监听新的socket即可 */</span>
+            <span class="token keyword keyword-else">else</span> <span class="token punctuation">{</span>
+                <span class="token keyword keyword-goto">goto</span> loop2<span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+fail<span class="token operator">:</span>
+    delete net<span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span> <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><hr>
+<h4 id="7-linux网络设备">7. Linux网络设备 </h4>
+<p>我们知道，Linux内核分为用户空间和内核空间，而网络设备在内核空间又分为4层，分别是：</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>名称</th>
+<th>相关接口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>网络协议接口层</td>
+<td>dev_queue_xmit, netif_rx</td>
+</tr>
+<tr>
+<td>3</td>
+<td>网络设备接口层</td>
+<td>struct net_device</td>
+</tr>
+<tr>
+<td>2</td>
+<td>设备驱动功能层</td>
+<td>ndo_start_xmit/hard_start_xmit, 接收中断</td>
+</tr>
+<tr>
+<td>1</td>
+<td>网络设备与媒介层</td>
+<td>网线, 网卡, 同轴电缆, ...</td>
+</tr>
+</tbody>
+</table>
+<p>看起来虽然是分了4个层，其实只是数据搬运所经过的4个步骤。以数据接收为例，两台设备之间的通信，需要依赖传输介质，这个我们在“物理层”这一节中已经言明；对侧设备的数据经由网线（双绞线）来到本设备，促使网卡寄存器产生接收中断，内核在中断中读取数据，并将其封包存储，调用netif_rx函数上报应用层。</p>
+<h5 id="71-sk_buff">7.1. sk_buff </h5>
+<p>数据包用sk_buff结构体表示。<br>
+当数据从应用层传递到驱动层时，sk_buff由内核构建，驱动层不需要再去创建sk_buff，只需操作寄存器将sk_buff中的数据字段取出，发送到网络设备与媒介层；驱动层虽然不负责创建，但要负责销毁sk_buff。<br>
+当数据从网络设备与媒介层获取时，sk_buff由驱动程序构建，在中断函数中保存数据到sk_buff的数据字段，然后传递给应用层；驱动层虽然负责创建，但不需要处理sk_buff的销毁工作。<br>
+sk_buff定义如下：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* &lt;linux/skbuff.h&gt; */</span>
+
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">sk_buff</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-union">union</span> <span class="token punctuation">{</span>
+        <span class="token comment">/* These two members must be first. */</span>
+        <span class="token keyword keyword-struct">struct</span> <span class="token punctuation">{</span>
+            <span class="token comment">/* 双向链表, 指向后一个sk_buff */</span>
+            <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sk_buff</span> <span class="token operator">*</span>next<span class="token punctuation">;</span>
+            <span class="token comment">/* 双向链表, 指向前一个sk_buff */</span>
+            <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sk_buff</span> <span class="token operator">*</span>prev<span class="token punctuation">;</span>
+            <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+        <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+        <span class="token comment">/* used in netem &amp; tcp stack */</span>
+        <span class="token keyword keyword-struct">struct</span> <span class="token class-name">rb_node</span> rbnode<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* net_device */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span>   <span class="token operator">*</span>dev<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* 实际长度, 即: end - head */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span>        len<span class="token punctuation">;</span>
+    <span class="token comment">/* 数据段长度, 即: tail - data */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span>        data_len<span class="token punctuation">;</span>
+    <span class="token comment">/* mac报头的长度 */</span>
+    __u16               mac_len<span class="token punctuation">;</span>
+    <span class="token comment">/* 用于clone时, 表示clone的skb的头长度 */</span>
+    __u16               hdr_len<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    __u8                nf_trace<span class="token operator">:</span><span class="token number">1</span><span class="token punctuation">;</span>
+    __u8                ip_summed<span class="token operator">:</span><span class="token number">2</span><span class="token punctuation">;</span>
+    __u8                ooo_okay<span class="token operator">:</span><span class="token number">1</span><span class="token punctuation">;</span>
+    __u8                l4_hash<span class="token operator">:</span><span class="token number">1</span><span class="token punctuation">;</span>
+    __u8                sw_hash<span class="token operator">:</span><span class="token number">1</span><span class="token punctuation">;</span>
+    __u8                wifi_acked_valid<span class="token operator">:</span><span class="token number">1</span><span class="token punctuation">;</span>
+    __u8                wifi_acked<span class="token operator">:</span><span class="token number">1</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* 包的协议类型, 标识是IP包还是ARP包或者其他数据包 */</span>
+    __be16              protocol<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* 指向四层(传输层, TCP/UDP)帧头结构体指针 */</span>
+    __u16               transport_header<span class="token punctuation">;</span>
+    <span class="token comment">/* 指向三层(网络层, IP/ARP/...)IP头结构体指针 */</span>
+    __u16               network_header<span class="token punctuation">;</span>
+    <span class="token comment">/* 指向二层((数据链路层)mac头的头 */</span>
+    __u16               mac_header<span class="token punctuation">;</span>
+
+    <span class="token comment">/* These elements must be at the end, see alloc_skb() for details. */</span>
+    <span class="token comment">/* 指向数据包中实际数据段的结束位置 */</span>
+    <span class="token class-name">sk_buff_data_t</span>      tail<span class="token punctuation">;</span>
+    <span class="token comment">/* 指向整个数据包的结束位置 */</span>
+    <span class="token class-name">sk_buff_data_t</span>      end<span class="token punctuation">;</span>
+    <span class="token comment">/* 指向整个数据包的起始位置 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-char">char</span>       <span class="token operator">*</span>head<span class="token punctuation">;</span>
+    <span class="token comment">/* 指向数据包中实际数据段的起始位置 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-char">char</span>       <span class="token operator">*</span>data<span class="token punctuation">;</span>
+    <span class="token comment">/* 表示总长度, 包括sk_buff自身长度和数据区以及分片结构体的数据区长度 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span>        truesize<span class="token punctuation">;</span>
+    <span class="token comment">/* skb被克隆引用的次数, 在内存申请和克隆时会用到 */</span>
+    <span class="token class-name">atomic_t</span>            users<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>sk_buff::ip_summed成员可有如下取值：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">CHECKSUM_NONE</span>                   <span class="token expression"><span class="token number">0</span></span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">CHECKSUM_UNNECESSARY</span>            <span class="token expression"><span class="token number">1</span></span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">CHECKSUM_COMPLETE</span>               <span class="token expression"><span class="token number">2</span></span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">CHECKSUM_PARTIAL</span>                <span class="token expression"><span class="token number">3</span></span></span>
+</code></pre><p>sk_buff的数据区，由4个区域组成，按地址由低到高分别为：head --- data --- tail --- end。分配sk_buff时，head = data = tail = end，需偏移data，tail，end，为数据包（data ~ tail）留出位置。即：<br>
+可通过dev_alloc_skb函数申请分配一个sk_buff：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/*!
+ * 1) skb = kmem_cache_alloc_node(cache, gfp_mask &amp; ~__GFP_DMA, node);
+ * 2) data = kmalloc_reserve(size, gfp_mask, node, &amp;pfmemalloc);
+ * 3) skb-&gt;head = data;
+ *    skb-&gt;data = data;
+ *    skb-&gt;tail = skb-&gt;data;
+ *    skb-&gt;end = skb-&gt;tail + size;
+ * 
+ * @note: size, 由lenth经字节对齐等操作转化得来
+ */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-inline">inline</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sk_buff</span> <span class="token operator">*</span><span class="token function">dev_alloc_skb</span><span class="token punctuation">(</span><span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> length<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>留出头部空间:</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* &lt;linux/skbuff.h&gt; */</span>
+
+<span class="token comment">/* data与head之间隔开len字节, head + len = data = tail = end - size + len */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-inline">inline</span> <span class="token keyword keyword-void">void</span> <span class="token function">skb_reserve</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">sk_buff</span> <span class="token operator">*</span>skb<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> len<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    skb<span class="token operator">-&gt;</span>data <span class="token operator">+=</span> len<span class="token punctuation">;</span>
+    skb<span class="token operator">-&gt;</span>tail <span class="token operator">+=</span> len<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p>留出数据段:</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* &lt;linux/skbuff.h&gt; */</span>
+
+<span class="token comment">/* tail与data之间隔开len字节, data = tail - len */</span>
+<span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token function">skb_put</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">sk_buff</span> <span class="token operator">*</span>skb<span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> len<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    skb<span class="token operator">-&gt;</span>tail <span class="token operator">+=</span> len<span class="token punctuation">;</span>
+    skb<span class="token operator">-&gt;</span>len  <span class="token operator">+=</span> len<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p>释放sk_buff：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-static">static</span> <span class="token keyword keyword-inline">inline</span> <span class="token keyword keyword-void">void</span> <span class="token function">dev_kfree_skb_any</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">sk_buff</span> <span class="token operator">*</span>skb<span class="token punctuation">)</span>
+</code></pre><h5 id="72-net_device">7.2. net_device </h5>
+<p>先看两个结构体：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-struct">struct</span> <span class="token class-name">ethhdr</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">/* 目的MAC地址, ETH_ALEN = 6 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-char">char</span> h_dest<span class="token punctuation">[</span>ETH_ALEN<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token comment">/* 源MAC地址, ETH_ALEN = 6 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-char">char</span> h_source<span class="token punctuation">[</span>ETH_ALEN<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 网络层协议类型(IP, ARP, ...) */</span>
+    <span class="token comment">/*
+     * #define ETH_P_IP    0x0800   // IP协议
+     * #define ETH_P_ARP   0x0806   // 地址解析协议ARP
+     * #define ETH_P_RARP  0x8035   // 返向地址解析协议RARP
+     * #define ETH_P_IPV6  0x86DD   // IPV6协议
+     */</span>
+    _u16 h_proto<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>共计14个字节，即Ethernet以太网帧头部，表示目的MAC地址，源MAC地址，上一层（网络层）的协议类型（如ipv4）。<br>
+第二个结构体：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-struct">struct</span> <span class="token class-name">iphdr</span> <span class="token punctuation">{</span>
+    <span class="token comment">/* 小端模式, 低地址存低字节 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">if</span> <span class="token expression"><span class="token function">defined</span><span class="token punctuation">(</span>__LITTLE_ENDIAN_BITFIELD<span class="token punctuation">)</span>                       </span></span>
+    <span class="token comment">/* 低地址, 即低4位, 存放IP帧的长度: ihl * 4, 一般ihl = 0x5, 计算结果刚好为20 */</span>
+    __u8    ihl<span class="token operator">:</span><span class="token number">4</span><span class="token punctuation">,</span>                              
+    <span class="token comment">/* 高地址, 即高4位, 存放ip协议版本, 如为ipv4, 则version = 0x4*/</span>            
+    __u8    version<span class="token operator">:</span><span class="token number">4</span><span class="token punctuation">;</span>                                          
+
+    <span class="token comment">/* 大端模式, 低地址存高字节; 与小端相反, 故version与ihl调换位置 */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">elif</span> <span class="token expression"><span class="token function">defined</span> <span class="token punctuation">(</span>__BIG_ENDIAN_BITFIELD<span class="token punctuation">)</span>                       </span></span>
+    __u8    version<span class="token operator">:</span><span class="token number">4</span><span class="token punctuation">,</span>
+    __u8    ihl<span class="token operator">:</span><span class="token number">4</span><span class="token punctuation">;</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">else</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">error</span>  <span class="token string">"Please fix &lt;asm/byteorder.h&gt;"</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span>
+
+    __u8    tos<span class="token punctuation">;</span>        <span class="token comment">/* 服务类型 */</span>
+    __be16  tot_len<span class="token punctuation">;</span>    <span class="token comment">/* 帧长度 */</span>
+    __be16  id<span class="token punctuation">;</span>         <span class="token comment">/* 标识符 */</span>
+    __be16  frag_off<span class="token punctuation">;</span>   <span class="token comment">/* 高4位为标志flag, 低12位为偏移量 */</span>
+    __u8    ttl<span class="token punctuation">;</span>        <span class="token comment">/* 生存期 */</span>
+    __u8    protocol<span class="token punctuation">;</span>   <span class="token comment">/* 上一层(传输层)协议, 如为TCP, 则protocol = 0x06 */</span>
+    __sum16 check<span class="token punctuation">;</span>      <span class="token comment">/* 校验和 */</span>
+    __be32  saddr<span class="token punctuation">;</span>      <span class="token comment">/* 源ip地址 */</span>
+    __be32  daddr<span class="token punctuation">;</span>      <span class="token comment">/* 目的ip地址 */</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>很容易得到：sizeof(struct ether) = 14，sizeof(struct iphdr) = 20。显然，结构体ethhdr正好代表了数据链路层，而iphdr代表网络层IP帧。skb-&gt;data就是我们通信的数据。故报文前14个字节为数据链路层信息，可以用ethhdr结构体进行解析；紧接着的20个字节为IP帧，就可以用iphdr结构体来获取。<br>
+接下来是本节的主角，net_device。就好比字符设备需要使用cdev结构体，一个网络设备（比如网卡）使用一个net_device结构体表示，其核心成员netdev_ops相当于字符设备驱动中file_operations。</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* &lt;include/linux/netdevice.h&gt; */</span>
+
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token punctuation">{</span>
+    <span class="token comment">/* 网络设备名 */</span>
+    <span class="token keyword keyword-char">char</span>     name<span class="token punctuation">[</span>IFNAMSIZ<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token comment">/* 网络设备名组成哈希散链表 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">hlist_node</span> name_hlist<span class="token punctuation">;</span>
+    <span class="token comment">/* 网络设备别名 */</span>
+    <span class="token keyword keyword-char">char</span>      <span class="token operator">*</span>ifalias<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 共享内存末地址 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span> mem_end<span class="token punctuation">;</span>
+    <span class="token comment">/* 共享内存首地址 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span> mem_start<span class="token punctuation">;</span>
+    <span class="token comment">/* 设备IO地址, base_addr = of_ioremap(...) */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span> base_addr<span class="token punctuation">;</span>
+    <span class="token comment">/* 中断号 */</span>
+    <span class="token keyword keyword-int">int</span>         irq<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span> state<span class="token punctuation">;</span>
+    <span class="token comment">/* 网络设备组成链表 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">list_head</span> dev_list<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* 网络设备接口索引值 */</span>
+    <span class="token keyword keyword-int">int</span>         ifindex<span class="token punctuation">;</span>
+    <span class="token comment">/* 网络设备所属的组 */</span>
+    <span class="token keyword keyword-int">int</span>         group<span class="token punctuation">;</span>
+    <span class="token comment">/* 统计信息, shell输入ifconfig时可以看到它们 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device_stats</span> stats<span class="token punctuation">;</span>
+    <span class="token comment">/* 丢弃的接收包: 驱动程序不可使用 */</span>
+    <span class="token class-name">atomic_long_t</span> rx_dropped<span class="token punctuation">;</span>
+    <span class="token comment">/* 丢弃的发送包: 驱动程序不可使用 */</span>
+    <span class="token class-name">atomic_long_t</span> tx_dropped<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* 网络设备函数集 */</span>
+    <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device_ops</span> <span class="token operator">*</span>netdev_ops<span class="token punctuation">;</span>
+    <span class="token comment">/* ethtool, 用于修改网络设备配置 */</span>
+    <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">ethtool_ops</span> <span class="token operator">*</span>ethtool_ops<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* 数据链路层接口函数 */</span>
+    <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">header_ops</span> <span class="token operator">*</span>header_ops<span class="token punctuation">;</span>
+    <span class="token comment">/* 接口标志 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> flags<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> priv_flags<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-char">char</span> if_port<span class="token punctuation">;</span>
+    <span class="token comment">/* DMA通道 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-char">char</span> dma<span class="token punctuation">;</span>
+    <span class="token comment">/* 接口mtu值 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> mtu<span class="token punctuation">;</span>
+    <span class="token comment">/* 接口硬件类型 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-short">short</span> type<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-short">short</span> hard_header_len<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* Interface address info. */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-char">char</span> perm_addr<span class="token punctuation">[</span>MAX_ADDR_LEN<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-short">short</span>  dev_id<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-short">short</span>  dev_port<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* 最后接收的时间 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span> last_rx<span class="token punctuation">;</span>
+    <span class="token comment">/* Hw address (before bcast, because most packets are unicast) */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>dev_addr<span class="token punctuation">;</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">ifdef</span> <span class="token expression">CONFIG_SYSFS</span></span>
+    <span class="token comment">/* 接收队列 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">netdev_rx_queue</span> <span class="token operator">*</span>_rx<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 接收队列的长度 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> num_rx_queues<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> real_num_rx_queues<span class="token punctuation">;</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">endif</span></span>
+
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span> gro_flush_timeout<span class="token punctuation">;</span>
+    <span class="token comment">/* 接收处理函数入口 */</span>
+    <span class="token class-name">rx_handler_func_t</span> __rcu <span class="token operator">*</span>rx_handler<span class="token punctuation">;</span>
+    <span class="token keyword keyword-void">void</span> __rcu <span class="token operator">*</span>rx_handler_data<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">netdev_queue</span> __rcu <span class="token operator">*</span>ingress_queue<span class="token punctuation">;</span>
+    <span class="token comment">/* 物理地址(MAC) */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-char">char</span> broadcast<span class="token punctuation">[</span>MAX_ADDR_LEN<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">hlist_node</span> index_hlist<span class="token punctuation">;</span>
+    <span class="token comment">/* 数据包添加到此发送队列, 之后调用hard_start_xmit来通知设备: 数据准备完毕 */</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">netdev_queue</span> <span class="token operator">*</span>_tx ____cacheline_aligned_in_smp<span class="token punctuation">;</span>
+    <span class="token comment">/* 发送队列的长度 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> num_tx_queues<span class="token punctuation">;</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> real_num_tx_queues<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* 每个队列允许的最大帧数 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span> tx_queue_len<span class="token punctuation">;</span>
+    <span class="token class-name">spinlock_t</span> tx_global_lock<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> watchdog_timeo<span class="token punctuation">;</span>
+
+    <span class="token comment">/*!
+     * trans_start here is expensive for high speed devices on SMP,
+     * please use netdev_queue-&gt;trans_start instead
+     */</span>
+    <span class="token comment">/* 最后一包发送的时间 */</span>
+    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-long">long</span> trans_start<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">timer_list</span> watchdog_timer<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> __percpu <span class="token operator">*</span>pcpu_refcnt<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">list_head</span> todo_list<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">list_head</span> link_watch_list<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* unregister, free_netdev时可以被调用 */</span>
+    <span class="token keyword keyword-void">void</span> <span class="token punctuation">(</span><span class="token operator">*</span>destructor<span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">device</span> dev<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    u8 num_tc<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">netdev_tc_txq</span> tc_to_txq<span class="token punctuation">[</span>TC_MAX_QUEUE<span class="token punctuation">]</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">phy_device</span> <span class="token operator">*</span>phydev<span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p>分配一个网络设备：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/*!
+ * @brief   分配一个网络设备
+ * @param   sizeof_priv: 私有变量的长度, 赋值给mynet-&gt;ml_priv作为传递
+ * @param   name: 自定义网卡设备的名称
+ * @param   setup: 回调函数, 网络设备将在此完成mynet各成员的初始化
+ * @note    如: mynet = alloc_netdev(0, "eth0", ether_setup)
+ */</span>
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span><span class="token function">alloc_netdev_mqs</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> sizeof_priv<span class="token punctuation">,</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>name<span class="token punctuation">,</span> 
+                    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-char">char</span> name_assign_type<span class="token punctuation">,</span>
+                    <span class="token keyword keyword-void">void</span> <span class="token punctuation">(</span><span class="token operator">*</span>setup<span class="token punctuation">)</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token punctuation">,</span> 
+                    <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> txqs<span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> rxqs<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">alloc_netdev</span><span class="token expression"><span class="token punctuation">(</span>sizeof_priv<span class="token punctuation">,</span> name<span class="token punctuation">,</span> name_assign_type<span class="token punctuation">,</span> setup<span class="token punctuation">)</span>    </span><span class="token punctuation">\</span>
+            <span class="token expression"><span class="token function">alloc_netdev_mqs</span><span class="token punctuation">(</span>sizeof_priv<span class="token punctuation">,</span> name<span class="token punctuation">,</span> name_assign_type<span class="token punctuation">,</span> setup<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span></span></span>
+</code></pre><p>name_assign_type有如下几种取值：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">NET_NAME_UNKNOWN</span>        <span class="token expression"><span class="token number">0</span>   </span><span class="token comment">/* unknown origin (not exposed to userspace) */</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">NET_NAME_ENUM</span>           <span class="token expression"><span class="token number">1</span>   </span><span class="token comment">/* enumerated by kernel */</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">NET_NAME_PREDICTABLE</span>    <span class="token expression"><span class="token number">2</span>   </span><span class="token comment">/* predictably named by the kernel */</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">NET_NAME_USER</span>           <span class="token expression"><span class="token number">3</span>   </span><span class="token comment">/* provided by user-space */</span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">NET_NAME_RENAMED</span>        <span class="token expression"><span class="token number">4</span>   </span><span class="token comment">/* renamed by user-space */</span></span>
+</code></pre><p>对于以太网，可以选择内核现有的ether_setup作为回调函数setup，该函数主要注册以太网的操作函数集eth_header_ops，初始化数据链路层的MAC地址：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-void">void</span> <span class="token function">ether_setup</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span>dev<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    dev<span class="token operator">-&gt;</span>header_ops      <span class="token operator">=</span> <span class="token operator">&amp;</span>eth_header_ops<span class="token punctuation">;</span>
+    dev<span class="token operator">-&gt;</span>type             <span class="token operator">=</span> ARPHRD_ETHER<span class="token punctuation">;</span>  <span class="token comment">/* 接口硬件类型: Ether */</span>
+    dev<span class="token operator">-&gt;</span>hard_header_len <span class="token operator">=</span> ETH_HLEN<span class="token punctuation">;</span>      <span class="token comment">/* 数据链路 + 网络层, 头部共有14字节 */</span>
+    dev<span class="token operator">-&gt;</span>mtu              <span class="token operator">=</span> ETH_DATA_LEN<span class="token punctuation">;</span>  <span class="token comment">/* mtu长度, 一般都是1500 */</span>
+    dev<span class="token operator">-&gt;</span>addr_len         <span class="token operator">=</span> ETH_ALEN<span class="token punctuation">;</span>      <span class="token comment">/* MAC地址, 6个字节 */</span>
+    dev<span class="token operator">-&gt;</span>tx_queue_len     <span class="token operator">=</span> <span class="token number">1000</span><span class="token punctuation">;</span>          <span class="token comment">/* Ethernet wants good queues */</span>
+    dev<span class="token operator">-&gt;</span>flags            <span class="token operator">=</span> IFF_BROADCAST<span class="token operator">|</span>IFF_MULTICAST<span class="token punctuation">;</span>
+    dev<span class="token operator">-&gt;</span>priv_flags      <span class="token operator">|=</span> IFF_TX_SKB_SHARING<span class="token punctuation">;</span>
+
+    <span class="token comment">/* MAC地址, 初始化为ff:ff:ff:ff:ff:ff */</span>
+    <span class="token function">eth_broadcast_addr</span><span class="token punctuation">(</span>dev<span class="token operator">-&gt;</span>broadcast<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token function">EXPORT_SYMBOL</span><span class="token punctuation">(</span>ether_setup<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>那么对于以太网，可以将alloc_netdev_mq函数再封装一次,省去了开发者填写setup回调函数的工作：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span><span class="token function">alloc_etherdev_mqs</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> sizeof_priv<span class="token punctuation">,</span> 
+                                <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> txqs<span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> rxqs<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-return">return</span> <span class="token function">alloc_netdev_mqs</span><span class="token punctuation">(</span>sizeof_priv<span class="token punctuation">,</span> <span class="token string">"eth%d"</span><span class="token punctuation">,</span> 
+                        NET_NAME_UNKNOWN<span class="token punctuation">,</span> ether_setup<span class="token punctuation">,</span> txqs<span class="token punctuation">,</span> rxqs<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">alloc_etherdev_mq</span><span class="token expression"><span class="token punctuation">(</span>sizeof_priv<span class="token punctuation">,</span> count<span class="token punctuation">)</span>   <span class="token function">alloc_etherdev_mqs</span><span class="token punctuation">(</span>sizeof_priv<span class="token punctuation">,</span> count<span class="token punctuation">,</span> count<span class="token punctuation">)</span></span></span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">alloc_etherdev</span><span class="token expression"><span class="token punctuation">(</span>sizeof_priv<span class="token punctuation">)</span>             <span class="token function">alloc_etherdev_mq</span><span class="token punctuation">(</span>sizeof_priv<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span></span></span>
+</code></pre><p>net_device还需注册到内核，可采用如下API：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* 注册设备, 如: register_netdev(mynet) */</span>
+<span class="token keyword keyword-int">int</span> <span class="token function">register_netdev</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 注销设备, 如: unregister_netdev(mynet) */</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">unregister_netdev</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 释放对象, 如: free_netdev(mynet)  */</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">free_netdev</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 获取私有变量指针, 如: mypriv = netdev_priv(mynet)  */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-inline">inline</span> <span class="token keyword keyword-void">void</span> <span class="token operator">*</span><span class="token function">netdev_priv</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 
+ * 获取网络层协议类型, mynet-&gt;protocol = eth_type_trans(myskb, mynet) 
+ * 即获取struct ethhdr结构体中的h_proto; 
+ * 但网络字节序一般为大端模式, 而ARM为小端模式, 故需先转化大小端
+ */</span>
+__be16 <span class="token function">eth_type_trans</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">sk_buff</span> <span class="token operator">*</span>skb<span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 计算网络层IP校验和, 如: iphdr-&gt;check = ip_fast_csum(iphdr, iphdr-&gt;ihl)  */</span>
+__sum16 <span class="token function">ip_fast_csum</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-void">void</span> <span class="token operator">*</span>iph<span class="token punctuation">,</span> <span class="token keyword keyword-unsigned">unsigned</span> <span class="token keyword keyword-int">int</span> ihl<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 生成随机MAC地址, 如: random_ether_addr(mynet-&gt;dev_addr) */</span>
+<span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name function">random_ether_addr</span><span class="token expression"><span class="token punctuation">(</span>addr<span class="token punctuation">)</span>      <span class="token function">eth_random_addr</span><span class="token punctuation">(</span>addr<span class="token punctuation">)</span></span></span>
+</code></pre><p>结合sk_buff，内核提供了数据收发的函数接口：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token comment">/* 接收数据, 如: netif_rx(myskb), 用于将myskb传递给网络协议接口层 */</span>
+<span class="token keyword keyword-int">int</span> <span class="token function">netif_rx</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">sk_buff</span> <span class="token operator">*</span>skb<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 开始发送队列, 如: netif_start_queue(mynet), 常用于初始化后open阶段 */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-inline">inline</span> <span class="token keyword keyword-void">void</span> <span class="token function">netif_start_queue</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 停止发送队列, 如: netif_stop_queue(mynet) */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-inline">inline</span> <span class="token keyword keyword-void">void</span> <span class="token function">netif_stop_queue</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 唤醒发送队列, 如: netif_wake_queue(mynet), 与netif_stop_queue配合使用 */</span>
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-inline">inline</span> <span class="token keyword keyword-void">void</span> <span class="token function">netif_wake_queue</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre><p>用法示例：</p>
+<pre data-role="codeBlock" data-info="c" class="language-c c"><code><span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">define</span> <span class="token macro-name">NETDEV_MAX_PACKET</span>               <span class="token expression"><span class="token number">1024</span></span></span>
+
+<span class="token keyword keyword-struct">struct</span> <span class="token class-name">template_dev</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span>netdev<span class="token punctuation">;</span>
+    <span class="token keyword keyword-void">void</span> __iomem <span class="token operator">*</span>addr_reg<span class="token punctuation">;</span>
+    <span class="token keyword keyword-void">void</span> __iomem <span class="token operator">*</span>data_reg<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> irq<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">device</span> dev<span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token comment">/* 硬件初始化 */</span>
+<span class="token keyword keyword-extern">extern</span> <span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> <span class="token function">template_ether_init</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">template_dev</span> <span class="token operator">*</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">/* 硬件读写. direction: 0, 发送; 1: 接收; 返回值: 发送/接收的字节数 */</span>
+<span class="token keyword keyword-extern">extern</span> <span class="token keyword keyword-int">int</span> <span class="token function">__template_hardware_transfer</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">template_dev</span> <span class="token operator">*</span>dev<span class="token punctuation">,</span> 
+                                <span class="token keyword keyword-void">void</span> <span class="token operator">*</span>buffer<span class="token punctuation">,</span> <span class="token class-name">size_t</span> size<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> direction<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token class-name">irqreturn_t</span> <span class="token function">template_rx_handler</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> irq<span class="token punctuation">,</span> <span class="token keyword keyword-void">void</span> <span class="token operator">*</span>dev_id<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">template_dev</span> <span class="token operator">*</span>priv<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span>dev<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">sk_buff</span> <span class="token operator">*</span>skb<span class="token punctuation">;</span>
+    <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>data<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> ret<span class="token punctuation">;</span>
+
+    priv <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">template_dev</span> <span class="token operator">*</span><span class="token punctuation">)</span>dev_id<span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">IS_ERR_OR_NULL</span><span class="token punctuation">(</span>priv<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> IRQ_HANDLED<span class="token punctuation">;</span>
+
+    dev <span class="token operator">=</span> priv<span class="token operator">-&gt;</span>dev<span class="token punctuation">;</span>
+    skb <span class="token operator">=</span> <span class="token function">dev_alloc_skb</span><span class="token punctuation">(</span>NETDEV_MAX_PACKET <span class="token operator">+</span> <span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">IS_ERR</span><span class="token punctuation">(</span>skb<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> IRQ_HANDLED<span class="token punctuation">;</span>
+
+    <span class="token function">skb_reserve</span><span class="token punctuation">(</span>skb<span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    data <span class="token operator">=</span> <span class="token function">skb_put</span><span class="token punctuation">(</span>skb<span class="token punctuation">,</span> NETDEV_MAX_PACKET<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    skb<span class="token operator">-&gt;</span>dev <span class="token operator">=</span> dev<span class="token punctuation">;</span>
+    skb<span class="token operator">-&gt;</span>protocol <span class="token operator">=</span> <span class="token function">eth_type_trans</span><span class="token punctuation">(</span>skb<span class="token punctuation">,</span> dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    skb<span class="token operator">-&gt;</span>ip_summed <span class="token operator">=</span> CHECKSUM_UNNECESSARY<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 从网卡硬件获取数据 */</span>
+    ret <span class="token operator">=</span> <span class="token function">__template_hardware_transfer</span><span class="token punctuation">(</span>priv<span class="token punctuation">,</span> data<span class="token punctuation">,</span> NETDEV_MAX_PACKET<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-goto">goto</span> err<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 上报应用层 */</span>
+    <span class="token function">netif_rx</span><span class="token punctuation">(</span>skb<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    dev<span class="token operator">-&gt;</span>stats<span class="token punctuation">.</span>rx_packets<span class="token operator">++</span><span class="token punctuation">;</span>
+    dev<span class="token operator">-&gt;</span>stats<span class="token punctuation">.</span>rx_bytes <span class="token operator">+=</span> ret<span class="token punctuation">;</span>
+    dev<span class="token operator">-&gt;</span>last_rx <span class="token operator">=</span> jiffies<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-return">return</span> IRQ_HANDLED<span class="token punctuation">;</span>
+
+err<span class="token operator">:</span>
+    <span class="token function">dev_kfree_skb_any</span><span class="token punctuation">(</span>skb<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span> IRQ_HANDLED<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token class-name">netdev_tx_t</span> <span class="token function">template_start_xmit</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">sk_buff</span> <span class="token operator">*</span>skb<span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span>dev<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-char">char</span> <span class="token operator">*</span>buffer<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> size<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> ret <span class="token operator">=</span> NETDEV_TX_OK<span class="token punctuation">;</span>
+
+    size <span class="token operator">=</span> NETDEV_MAX_PACKET <span class="token operator">&lt;</span> skb<span class="token operator">-&gt;</span>data_len <span class="token operator">?</span> NETDEV_MAX_PACKET <span class="token operator">:</span> skb<span class="token operator">-&gt;</span>data_len<span class="token punctuation">;</span>
+    buffer <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword keyword-char">char</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token function">kzalloc</span><span class="token punctuation">(</span>size<span class="token punctuation">,</span> GFP_KERNEL<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">IS_ERR_OR_NULL</span><span class="token punctuation">(</span>buffer<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> NETDEV_TX_BUSY<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 先暂停应用层给驱动层发数据, 以免skb在传送时不稳定 */</span>
+    <span class="token function">netif_stop_queue</span><span class="token punctuation">(</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 获取data字段, skb其他内容不参与数据发送 */</span>
+    <span class="token function">memcpy</span><span class="token punctuation">(</span>buffer<span class="token punctuation">,</span> skb<span class="token operator">-&gt;</span>data<span class="token punctuation">,</span> size<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    ret <span class="token operator">=</span> <span class="token function">__template_hardware_transfer</span><span class="token punctuation">(</span>priv<span class="token punctuation">,</span> buffer<span class="token punctuation">,</span> size<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        dev<span class="token operator">-&gt;</span>stats<span class="token punctuation">.</span>tx_errors<span class="token operator">++</span><span class="token punctuation">;</span>
+
+        ret <span class="token operator">=</span> NETDEV_TX_BUSY<span class="token punctuation">;</span>
+        <span class="token keyword keyword-goto">goto</span> err<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    dev<span class="token operator">-&gt;</span>stats<span class="token punctuation">.</span>tx_packets<span class="token operator">++</span><span class="token punctuation">;</span>
+    dev<span class="token operator">-&gt;</span>stats<span class="token punctuation">.</span>tx_bytes <span class="token operator">+=</span> size<span class="token punctuation">;</span>
+    dev<span class="token operator">-&gt;</span>trans_start <span class="token operator">=</span> jiffies<span class="token punctuation">;</span>
+
+err<span class="token operator">:</span>
+    <span class="token function">dev_kfree_skb_any</span><span class="token punctuation">(</span>skb<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">kfree</span><span class="token punctuation">(</span>buffer<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 恢复应用层数据下发 */</span>
+    <span class="token function">netif_wake_queue</span><span class="token punctuation">(</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span> ret<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-void">void</span> <span class="token function">template_tx_timeout</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span>dev<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token function">netif_stop_queue</span><span class="token punctuation">(</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">template_ether_init</span><span class="token punctuation">(</span><span class="token function">netdev_priv</span><span class="token punctuation">(</span>dev<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+
+    <span class="token comment">/* 重新发送 */</span>
+    dev<span class="token operator">-&gt;</span>trans_start <span class="token operator">=</span> jiffies<span class="token punctuation">;</span>
+    <span class="token function">netif_wake_queue</span><span class="token punctuation">(</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> <span class="token function">template_ioctl</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span>dev<span class="token punctuation">,</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">ifreq</span> <span class="token operator">*</span>ifr<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> cmd<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token comment">/* mii自带一个ioctl函数, 可参考dm9000使用 */</span>
+    <span class="token comment">/*!
+     * int generic_mii_ioctl(struct mii_if_info *mii_if, 
+     * struct mii_ioctl_data *mii_data, int cmd, unsigned int *duplex_chg_out) 
+     */</span>
+    <span class="token keyword keyword-return">return</span> <span class="token function">generic_mii_ioctl</span><span class="token punctuation">(</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> <span class="token function">template_open</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span>dev<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">template_dev</span> <span class="token operator">*</span>priv<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> ret<span class="token punctuation">;</span>
+
+    priv <span class="token operator">=</span> <span class="token function">netdev_priv</span><span class="token punctuation">(</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">IS_ERR_OR_NULL</span><span class="token punctuation">(</span>priv<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span>ENOMEM<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 不同硬件中断机制不同, 为保证只有接收中断, 请务必禁止发送完成中断 */</span>
+    ret <span class="token operator">=</span> <span class="token function">request_irq</span><span class="token punctuation">(</span>priv<span class="token operator">-&gt;</span>irq<span class="token punctuation">,</span> template_rx_handler<span class="token punctuation">,</span> IRQF_SHARED<span class="token punctuation">,</span> <span class="token string">"mynet"</span><span class="token punctuation">,</span> priv<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret<span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span>EAGAIN<span class="token punctuation">;</span>
+
+    <span class="token function">netif_start_queue</span><span class="token punctuation">(</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> <span class="token function">template_stop</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span>dev<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">template_dev</span> <span class="token operator">*</span>priv<span class="token punctuation">;</span>
+
+    priv <span class="token operator">=</span> <span class="token function">netdev_priv</span><span class="token punctuation">(</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">IS_ERR_OR_NULL</span><span class="token punctuation">(</span>priv<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span>ENOMEM<span class="token punctuation">;</span>
+    
+    <span class="token function">netif_stop_queue</span><span class="token punctuation">(</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">free_irq</span><span class="token punctuation">(</span>priv<span class="token operator">-&gt;</span>irq<span class="token punctuation">,</span> priv<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device_ops</span> template_netdev_ops <span class="token operator">=</span> <span class="token punctuation">{</span>
+    <span class="token punctuation">.</span>ndo_open <span class="token operator">=</span> template_open<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>ndo_stop <span class="token operator">=</span> template_stop<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>ndo_start_xmit <span class="token operator">=</span> template_start_xmit<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>ndo_do_ioctl <span class="token operator">=</span> template_ioctl<span class="token punctuation">,</span>
+    <span class="token punctuation">.</span>ndo_tx_timeout <span class="token operator">=</span> template_tx_timeout<span class="token punctuation">,</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> <span class="token function">template_probe_dt</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">platform_device</span> <span class="token operator">*</span>pdev<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> <span class="token function">template_probe</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">platform_device</span> <span class="token operator">*</span>pdev<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">template_dev</span> <span class="token operator">*</span>priv<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">net_device</span> <span class="token operator">*</span>netdev<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">device_node</span> <span class="token operator">*</span>np<span class="token punctuation">;</span>
+    <span class="token keyword keyword-void">void</span> __iomem <span class="token operator">*</span>base<span class="token punctuation">;</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">resource</span> <span class="token operator">*</span>res<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> ret<span class="token punctuation">;</span>
+
+    netdev <span class="token operator">=</span> <span class="token function">alloc_netdev</span><span class="token punctuation">(</span><span class="token keyword keyword-sizeof">sizeof</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">template_dev</span><span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">"mynet"</span><span class="token punctuation">,</span> 
+                                    NET_NAME_ENUM<span class="token punctuation">,</span> ether_setup<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">IS_ERR</span><span class="token punctuation">(</span>netdev<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token function">PTR_ER</span><span class="token punctuation">(</span>netdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    priv <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">template_dev</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token function">netdev_priv</span><span class="token punctuation">(</span>netdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">IS_ERR_OR_NULL</span><span class="token punctuation">(</span>priv<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        ret <span class="token operator">=</span> <span class="token operator">-</span>ENOMEM<span class="token punctuation">;</span>
+        <span class="token keyword keyword-goto">goto</span> out1<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    np <span class="token operator">=</span> pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">.</span>of_node<span class="token punctuation">;</span>
+    priv<span class="token operator">-&gt;</span>netdev <span class="token operator">=</span> netdev<span class="token punctuation">;</span>
+    priv<span class="token operator">-&gt;</span>dev<span class="token punctuation">.</span>parent <span class="token operator">=</span> <span class="token operator">&amp;</span>netdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 获取net节点的寄存器基地址 */</span>
+    res <span class="token operator">=</span> <span class="token function">platform_get_resource</span><span class="token punctuation">(</span>pdev<span class="token punctuation">,</span> IORESOURCE_MEM<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    priv<span class="token operator">-&gt;</span>addr_reg <span class="token operator">=</span> <span class="token function">ioremap</span><span class="token punctuation">(</span>res<span class="token operator">-&gt;</span>start<span class="token punctuation">,</span> <span class="token function">resource_size</span><span class="token punctuation">(</span>res<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    res <span class="token operator">=</span> <span class="token function">platform_get_resource</span><span class="token punctuation">(</span>pdev<span class="token punctuation">,</span> IORESOURCE_MEM<span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    priv<span class="token operator">-&gt;</span>data_reg <span class="token operator">=</span> <span class="token function">ioremap</span><span class="token punctuation">(</span>res<span class="token operator">-&gt;</span>start<span class="token punctuation">,</span> <span class="token function">resource_size</span><span class="token punctuation">(</span>res<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    priv<span class="token operator">-&gt;</span>irq <span class="token operator">=</span> <span class="token function">platform_get_irq</span><span class="token punctuation">(</span>pdev<span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    netdev<span class="token operator">-&gt;</span>irq <span class="token operator">=</span> priv<span class="token operator">-&gt;</span>irq<span class="token punctuation">;</span>
+    netdev<span class="token operator">-&gt;</span>base_addr <span class="token operator">=</span> priv<span class="token operator">-&gt;</span>addr_reg<span class="token punctuation">;</span>
+    netdev<span class="token operator">-&gt;</span>netdev_ops <span class="token operator">=</span> <span class="token operator">&amp;</span>template_netdev_ops<span class="token punctuation">;</span>
+    netdev<span class="token operator">-&gt;</span>watchdog_timeo <span class="token operator">=</span> <span class="token function">msecs_to_jiffies</span><span class="token punctuation">(</span><span class="token number">5000</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">random_ether_addr</span><span class="token punctuation">(</span>netdev<span class="token operator">-&gt;</span>broadcast<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* ((net)-&gt;dev.parent = (pdev)) */</span>
+    <span class="token function">SET_NETDEV_DEV</span><span class="token punctuation">(</span>netdev<span class="token punctuation">,</span> <span class="token operator">&amp;</span>pdev<span class="token operator">-&gt;</span>dev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">platform_set_drvdata</span><span class="token punctuation">(</span>pdev<span class="token punctuation">,</span> priv<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">/* 解析net节点的设备树属性 */</span>
+    ret <span class="token operator">=</span> <span class="token function">template_probe_dt</span><span class="token punctuation">(</span>pdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-goto">goto</span> out2<span class="token punctuation">;</span>
+
+    <span class="token comment">/* 网卡硬件初始化 */</span>
+    <span class="token function">template_ether_init</span><span class="token punctuation">(</span>priv<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-goto">goto</span> out2<span class="token punctuation">;</span>
+
+    ret <span class="token operator">=</span> <span class="token function">register_netdev</span><span class="token punctuation">(</span>netdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span>ret <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-goto">goto</span> out2<span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+out2<span class="token operator">:</span>
+    <span class="token function">platform_set_drvdata</span><span class="token punctuation">(</span>pdev<span class="token punctuation">,</span> <span class="token constant">NULL</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+out1<span class="token operator">:</span>
+    <span class="token function">free_netdev</span><span class="token punctuation">(</span>netdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-return">return</span> ret<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-static">static</span> <span class="token keyword keyword-int">int</span> <span class="token function">template_remove</span><span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">platform_device</span> <span class="token operator">*</span>pdev<span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword keyword-struct">struct</span> <span class="token class-name">template_dev</span> <span class="token operator">*</span>priv<span class="token punctuation">;</span>
+
+    priv <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword keyword-struct">struct</span> <span class="token class-name">template_dev</span> <span class="token operator">*</span><span class="token punctuation">)</span><span class="token function">platform_get_drvdata</span><span class="token punctuation">(</span>pdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-if">if</span> <span class="token punctuation">(</span><span class="token function">IS_ERR_OR_NULL</span><span class="token punctuation">(</span>priv<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token keyword keyword-return">return</span> <span class="token operator">-</span>ENOMEM<span class="token punctuation">;</span>
+
+    <span class="token function">unregister_netdev</span><span class="token punctuation">(</span>priv<span class="token operator">-&gt;</span>netdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">free_netdev</span><span class="token punctuation">(</span>priv<span class="token operator">-&gt;</span>netdev<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">platform_set_drvdata</span><span class="token punctuation">(</span>pdev<span class="token punctuation">,</span> <span class="token constant">NULL</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword keyword-return">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre>
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>

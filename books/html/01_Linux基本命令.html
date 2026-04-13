@@ -1,0 +1,758 @@
+<!DOCTYPE html><html><head>
+      <title>01_Linux基本命令</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:////home/heavenfox/.vscode/extensions/shd101wyy.markdown-preview-enhanced-0.8.22/crossnote/dependencies/katex/katex.min.css">
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script>
+    </head>
+    <body for="html-export">
+      <div class="crossnote markdown-preview  ">
+      
+<h1 align="center">第1章 Linux命令</h1>
+<p align="center">作者：杨雨俊（Night-Rain.Yang）</p>
+<hr>
+<p><strong><a href="00_%E7%9B%AE%E5%BD%95.html"># 点击此处回到上层目录</a></strong></p>
+<hr>
+<p><strong>目录</strong></p>
+<ul>
+<li><a href="#1-%E5%9F%BA%E6%9C%AC%E5%91%BD%E4%BB%A4">1. 基本命令</a>
+<ul>
+<li><a href="#11-cd">1.1. cd</a></li>
+<li><a href="#12-ls">1.2. ls</a></li>
+<li><a href="#13-tree">1.3. tree</a></li>
+<li><a href="#14-pwd">1.4. pwd</a></li>
+<li><a href="#15-mkdir">1.5. mkdir</a></li>
+<li><a href="#16-rm">1.6. rm</a></li>
+<li><a href="#17-touch">1.7. touch</a></li>
+<li><a href="#18-cp">1.8. cp</a></li>
+<li><a href="#19-mv">1.9. mv</a></li>
+<li><a href="#110-ln">1.10. ln</a></li>
+<li><a href="#111-tar">1.11. tar</a></li>
+<li><a href="#112-zip">1.12. zip</a></li>
+<li><a href="#113-gzip">1.13. gzip</a></li>
+<li><a href="#114-bzip2">1.14. bzip2</a></li>
+<li><a href="#115-rar">1.15. rar</a></li>
+<li><a href="#116-echo">1.16. echo</a></li>
+<li><a href="#117-file">1.17. file</a></li>
+<li><a href="#118-date">1.18. date</a></li>
+<li><a href="#119-hwclock">1.19. hwclock</a></li>
+<li><a href="#120-cal">1.20. cal</a></li>
+<li><a href="#121-uptime">1.21. uptime</a></li>
+<li><a href="#122-iconv">1.22. iconv</a></li>
+<li><a href="#123-ps">1.23. ps</a></li>
+<li><a href="#124-top">1.24. top</a></li>
+<li><a href="#125-which">1.25. which</a></li>
+<li><a href="#126-arch">1.26. arch</a></li>
+<li><a href="#127-uname">1.27. uname</a></li>
+<li><a href="#128-find">1.28. find</a></li>
+<li><a href="#129-chmod">1.29. chmod</a></li>
+<li><a href="#130-chown">1.30. chown</a></li>
+<li><a href="#131-chgrp">1.31. chgrp</a></li>
+<li><a href="#132-passwd">1.32. passwd</a></li>
+<li><a href="#133-useradd">1.33. useradd</a></li>
+<li><a href="#134-dpkg">1.34. dpkg</a></li>
+<li><a href="#135-apt-get">1.35. apt-get</a></li>
+<li><a href="#136-history">1.36. history</a></li>
+<li><a href="#137-dmesg">1.37. dmesg</a></li>
+<li><a href="#138-taskset">1.38. taskset</a></li>
+<li><a href="#139-%E7%B3%BB%E7%BB%9F%E5%BC%80%E5%85%B3%E6%9C%BA%E5%91%BD%E4%BB%A4">1.39. 系统开关机命令</a></li>
+<li><a href="#140-%E6%93%8D%E4%BD%9C%E7%AC%A6">1.40. 操作符</a></li>
+</ul>
+</li>
+<li><a href="#2-%E6%96%87%E6%9C%AC%E5%91%BD%E4%BB%A4">2. 文本命令</a>
+<ul>
+<li><a href="#21-cat">2.1. cat</a></li>
+<li><a href="#22-tac">2.2. tac</a></li>
+<li><a href="#23-head">2.3. head</a></li>
+<li><a href="#24-tail">2.4. tail</a></li>
+<li><a href="#25-more">2.5. more</a></li>
+<li><a href="#26-less">2.6. less</a></li>
+<li><a href="#27-uniq">2.7. uniq</a></li>
+<li><a href="#28-sort">2.8. sort</a></li>
+<li><a href="#29-comm">2.9. comm</a></li>
+<li><a href="#210-paste">2.10. paste</a></li>
+<li><a href="#211-hexdump">2.11. hexdump</a></li>
+<li><a href="#212-%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F">2.12. 正则表达式</a></li>
+<li><a href="#213-grep">2.13. grep</a></li>
+<li><a href="#214-sed">2.14. sed</a></li>
+<li><a href="#215-awk">2.15. awk</a></li>
+</ul>
+</li>
+<li><a href="#3-%E7%A3%81%E7%9B%98%E5%91%BD%E4%BB%A4">3. 磁盘命令</a>
+<ul>
+<li><a href="#31-mount">3.1. mount</a></li>
+<li><a href="#32-umount">3.2. umount</a></li>
+<li><a href="#33-df">3.3. df</a></li>
+<li><a href="#34-dd">3.4. dd</a></li>
+<li><a href="#35-mkfs">3.5. mkfs</a></li>
+<li><a href="#36-fdisk">3.6. fdisk</a></li>
+</ul>
+</li>
+<li><a href="#4-%E7%BD%91%E7%BB%9C%E5%91%BD%E4%BB%A4">4. 网络命令</a>
+<ul>
+<li><a href="#41-ifconfig">4.1. ifconfig</a></li>
+<li><a href="#42-wget">4.2. wget</a></li>
+<li><a href="#43-curl">4.3. curl</a></li>
+<li><a href="#44-ssh">4.4. ssh</a></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h4 id="1-基本命令">1. 基本命令 </h4>
+<h5 id="11-cd">1.1. cd </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token builtin class-name">cd</span> /home                    <span class="token comment"># 进入'/home'目录</span>
+<span class="token builtin class-name">cd</span> ~                        <span class="token comment"># 进入'/home'目录</span>
+<span class="token builtin class-name">cd</span> <span class="token punctuation">..</span>                       <span class="token comment"># 返回上一级目录</span>
+<span class="token builtin class-name">cd</span> /                        <span class="token comment"># 进入'/'根目录</span>
+<span class="token builtin class-name">cd</span> -                        <span class="token comment"># 返回上次所在的目录</span>
+</code></pre><h5 id="12-ls">1.2. ls </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">ls</span>                          <span class="token comment"># 查看当前目录下的文件</span>
+<span class="token function">ls</span> <span class="token parameter variable">-F</span>                       <span class="token comment"># 查看当前目录下的文件, 如果是目录, 将自动显示"/", 比如"Desktop/"</span>
+<span class="token function">ls</span> <span class="token parameter variable">-l</span>                       <span class="token comment"># 查看当前目录下文件的更多详细信息, 包括文件权限、修改时间等</span>
+<span class="token function">ls</span> <span class="token parameter variable">-a</span>                       <span class="token comment"># 显示查看当前目录下的隐藏文件</span>
+<span class="token function">ls</span> <span class="token parameter variable">-R</span>                       <span class="token comment"># 递归查看当前目录下的子目录结构</span>
+<span class="token function">ls</span> <span class="token parameter variable">-ld</span>                      <span class="token comment"># 显示当前目录的详细信息. 如当前位于目录"dir"下, 该命令将查看"dir"自身的信息</span>
+</code></pre><h5 id="13-tree">1.3. tree </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>tree                        <span class="token comment"># 以树的形式显示文件和目录结构</span>
+lstree                      <span class="token comment"># 同tree</span>
+lspci <span class="token parameter variable">-tv</span>                   <span class="token comment"># 显示所有pci设备</span>
+lsusb <span class="token parameter variable">-tv</span>                   <span class="token comment"># 显示所有usb设备</span>
+</code></pre><h5 id="14-pwd">1.4. pwd </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token builtin class-name">pwd</span>                         <span class="token comment"># 显示当前绝对路径</span>
+</code></pre><h5 id="15-mkdir">1.5. mkdir </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">mkdir</span> dir1                  <span class="token comment"># 在当前路径下创建文件夹dir1</span>
+<span class="token function">mkdir</span> dir1 dir2             <span class="token comment"># 在当前路径下同时创建文件夹dir1和dir2</span>
+<span class="token function">mkdir</span> <span class="token parameter variable">-p</span> /tmp/dir1          <span class="token comment"># 递归创建, 若tmp文件夹不存在, 则先后创建tmp和dir1</span>
+</code></pre><h5 id="16-rm">1.6. rm </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">rm</span> file1                    <span class="token comment"># 删除文件file1</span>
+<span class="token function">rm</span> <span class="token parameter variable">-f</span> /tmp/file1            <span class="token comment"># 强制删除文件file1</span>
+<span class="token function">rm</span> <span class="token parameter variable">-i</span> file1                 <span class="token comment"># 删除文件时询问</span>
+<span class="token function">rm</span> <span class="token parameter variable">-r</span> /tmp/dir1             <span class="token comment"># 递归删除文件夹dir1中的内容及dir1自身, 删除时会有询问</span>
+<span class="token function">rm</span> <span class="token parameter variable">-rf</span> /tmp/dir1            <span class="token comment"># 递归删除文件夹dir1中的内容及dir1自身, 强制删除无询问</span>
+</code></pre><h5 id="17-touch">1.7. touch </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">touch</span> <span class="token number">123</span>.txt               <span class="token comment"># 创建一个名为123.txt的文件</span>
+</code></pre><h5 id="18-cp">1.8. cp </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">cp</span> file1 /tmp/dir1          <span class="token comment"># 拷贝文件file1到目录/tmp/dir1</span>
+<span class="token function">cp</span> <span class="token parameter variable">-a</span> ./dir2 /tmp           <span class="token comment"># 拷贝当前路径下的目录dir2到路径/tmp下</span>
+<span class="token function">cp</span> <span class="token parameter variable">-a</span> ./dir1 ./dir2         <span class="token comment"># 和上一个用法相同. 需注意的是, 如果目录dir2已存在, dir1将被拷贝至dir2目录下; 否则, dir1将直接被拷贝到./路径下, 并重命名为dir2</span>
+<span class="token function">cp</span> <span class="token parameter variable">-r</span> ./dir1 /tmp           <span class="token comment"># 递归复制, 包括dir1目录下的文件, 及文件夹中的文件</span>
+<span class="token function">cp</span> <span class="token parameter variable">-v</span> file1 /tmp            <span class="token comment"># 拷贝时显示拷贝过程 </span>
+</code></pre><h5 id="19-mv">1.9. mv </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">mv</span> ./dir1 ./dir2            <span class="token comment"># 若目录dir2已存在, dir1将被移动到dir2目录下; 否则, dir1将被移动到./路径下, 并重命名为dir2 (当dir1本身便位于./路径下时, 该操作可作为重命名功能使用)</span>
+</code></pre><h5 id="110-ln">1.10. ln </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">ln</span> file1 /tmp/file2         <span class="token comment"># 创建一个硬链接, file1为本体, file2为链接 (快捷方式)</span>
+<span class="token function">ln</span> <span class="token parameter variable">-s</span> file1 /tmp/file2      <span class="token comment"># 创建一个软链接, file1为本体, file2为链接 (快捷方式)</span>
+</code></pre><h5 id="111-tar">1.11. tar </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>命令选项:
+    <span class="token parameter variable">-c</span>                      <span class="token comment"># 创建归档文件, 即打包</span>
+    <span class="token parameter variable">-x</span>                      <span class="token comment"># 还原归档文件, 即解压缩</span>
+    <span class="token parameter variable">-v</span>                      <span class="token comment"># 显示打包过程信息</span>
+    <span class="token parameter variable">-f</span>                      <span class="token comment"># (-file=&lt;备份文件&gt;) 指定备份文件</span>
+    <span class="token parameter variable">-t</span>                      <span class="token comment"># 列出备份文件的内容</span>
+    <span class="token parameter variable">-j</span>                      <span class="token comment"># 使用bzip2进行压缩</span>
+    <span class="token parameter variable">-z</span>                      <span class="token comment"># 使用gzip进行压缩</span>
+
+<span class="token function">tar</span> <span class="token parameter variable">-cvf</span> <span class="token number">1</span>.tar <span class="token number">1</span>.txt        <span class="token comment"># 将1.txt打包为1.tar (仅归档不压缩)</span>
+<span class="token function">tar</span> <span class="token parameter variable">-czvf</span> <span class="token number">1</span>.tar.gz <span class="token number">1</span>.txt    <span class="token comment"># 将1.txt打包压缩为1.tar.gz</span>
+<span class="token function">tar</span> <span class="token parameter variable">-cjvf</span> <span class="token number">1</span>.tar.bz2 <span class="token number">1</span>.txt   <span class="token comment"># 将1.txt打包压缩为1.tar.bz2</span>
+<span class="token function">tar</span> <span class="token parameter variable">-xjvf</span> <span class="token number">1</span>.tar.bz2         <span class="token comment"># 解压缩1.tar.bz2</span>
+<span class="token function">tar</span> <span class="token parameter variable">-xzvf</span> <span class="token number">1</span>.tar.gz          <span class="token comment"># 解压缩1.tar.gz</span>
+</code></pre><h5 id="112-zip">1.12. zip </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">zip</span> <span class="token number">1</span>.zip <span class="token number">1</span>.txt <span class="token number">2</span>.txt       <span class="token comment"># 压缩1.txt和2.txt为1.zip</span>
+<span class="token function">zip</span> <span class="token parameter variable">-r</span> <span class="token number">1</span>.zip dir1 <span class="token number">1</span>.c       <span class="token comment"># 递归压缩, 压缩1.c文件和dir1目录为1.zip</span>
+<span class="token function">unzip</span> <span class="token number">1</span>.zip                 <span class="token comment"># 解压缩zip格式的压缩包</span>
+</code></pre><h5 id="113-gzip">1.13. gzip </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">gzip</span> <span class="token number">1</span>.txt <span class="token number">2</span>.txt            <span class="token comment"># 文件分别压缩为1.txt.gz和2.txt.gz</span>
+gunzip <span class="token number">1</span>.txt.gz             <span class="token comment"># 解压缩1.txt.gz为1.txt</span>
+<span class="token function">gzip</span> <span class="token parameter variable">-1</span> <span class="token number">1</span>.txt               <span class="token comment"># 最快速度压缩 (压缩程度小)</span>
+<span class="token function">gzip</span> <span class="token parameter variable">-9</span> <span class="token number">1</span>.txt               <span class="token comment"># 最大程度压缩 (压缩速度慢)</span>
+</code></pre><h5 id="114-bzip2">1.14. bzip2 </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">bzip2</span> <span class="token number">1</span>.txt <span class="token number">2</span>.txt           <span class="token comment"># 压缩为1.txt.bz2和2.txt.bz2, 类似gzip</span>
+bunzip <span class="token number">1</span>.txt.bz2            <span class="token comment"># 解压缩1.txt.bz2为1.txt</span>
+<span class="token function">bzip2</span> <span class="token parameter variable">-1</span> <span class="token number">1</span>.txt              <span class="token comment"># 最快速度压缩 (压缩程度小)</span>
+<span class="token function">bzip2</span> <span class="token parameter variable">-9</span> <span class="token number">1</span>.txt              <span class="token comment"># 最大程度压缩 (压缩速度慢)</span>
+</code></pre><h5 id="115-rar">1.15. rar </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">rar</span> -?                      <span class="token comment"># 显示帮助信息 (rar --help命令无效)</span>
+<span class="token function">rar</span> a <span class="token number">1</span>.rar <span class="token number">1</span>.txt           <span class="token comment"># 压缩1.txt文件为1.rar ('a'前面不可以带'-')</span>
+<span class="token function">rar</span> a <span class="token number">1</span>.rar dir1 <span class="token number">1</span>.txt      <span class="token comment"># 压缩1.txt和目录dir1为1.rar</span>
+<span class="token function">rar</span> x <span class="token number">1</span>.rar                 <span class="token comment"># 解压缩1.rar</span>
+<span class="token function">unrar</span> x <span class="token number">1</span>.rar               <span class="token comment"># 解压缩1.rar</span>
+</code></pre><h5 id="116-echo">1.16. echo </h5>
+<p>功能：打印输出。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token builtin class-name">echo</span> <span class="token environment constant">$PATH</span>                  <span class="token comment"># 查看环境变量</span>
+</code></pre><h5 id="117-file">1.17. file </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">file</span> <span class="token number">1</span>.txt                  <span class="token comment"># 查看1.txt的文件类型</span>
+</code></pre><h5 id="118-date">1.18. date </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">date</span>                        <span class="token comment"># 显示日期和时间: 2024年 08月 15日 星期四 07:20:34 CST</span>
+<span class="token function">date</span> +%Y:%m:%d              <span class="token comment"># 日期按格式输出 (注意, m和d为小写): 2024:08:15</span>
+
+类似用法还有<span class="token punctuation">(</span>date +%?<span class="token punctuation">)</span>:
+    %A                      <span class="token comment"># 星期名全称 (星期一, ..., 星期日);</span>
+    %a                      <span class="token comment"># 星期名缩写 (一, ..., 日);</span>
+    %B                      <span class="token comment"># 月名全称 (一月, ..., 十二月);</span>
+    %b                      <span class="token comment"># 月名缩写 (一, ..., 十二);</span>
+    %C                      <span class="token comment"># 世纪, 通常为省略当前年份的后两位数字 (如20世纪);</span>
+    %c                      <span class="token comment"># 当前日期和时间 (年月日星期时分秒);</span>
+    %d                      <span class="token comment"># 本月的第几日 (01, ..., 28/29/30/31);</span>
+    %D                      <span class="token comment"># 等于%m/%d/%y;</span>
+    %F                      <span class="token comment"># 完整日期格式, %+4Y-%m-%d: 2024-08-15;</span>
+    %h                      <span class="token comment"># 等于%b;</span>
+    %H                      <span class="token comment"># 小时 (00, 01, ..., 23);</span>
+    %I                      <span class="token comment"># 小时 (00, 01, ..., 12);</span>
+    %j                      <span class="token comment"># 本年的第几日 (001, ..., 365/366);</span>
+    %k                      <span class="token comment"># 同%H, 但会将0替换成空格 (如'07' ---&gt; ' 7');</span>
+    %l                      <span class="token comment"># 同%I, 但会将0替换成空格 (如'07' ---&gt; ' 7');</span>
+    %m                      <span class="token comment"># 月份 (01, ..., 12);</span>
+    %M                      <span class="token comment"># 分钟 (00, ..., 59);</span>
+    %n                      <span class="token comment"># 换行;</span>
+    %q                      <span class="token comment"># 季度 (1, ..., 4);</span>
+    %s                      <span class="token comment"># 从1970-01-01 00:00:00 UTC以来经过的秒数;</span>
+    %S                      <span class="token comment"># 秒 (00, ..., 60);</span>
+    %T                      <span class="token comment"># 时分秒, 等价于%H:%M:%S;</span>
+    %u                      <span class="token comment"># 显示UTC (格林威治) 时间</span>
+    %U                      <span class="token comment"># 本年的第几周 (00, ..., 53), 周日为每周第一天;</span>
+    %w                      <span class="token comment"># 本星期的第几日 (0, ..., 6), 0代表周一;</span>
+    %W                      <span class="token comment"># 本年的第几周 (00, ..., 53), 周一为每周第一天;</span>
+    %x                      <span class="token comment"># 日期, 并显示年月日;</span>
+    %X                      <span class="token comment"># 时间, 并显示时分秒;</span>
+    %Y                      <span class="token comment"># 年份</span>
+
+<span class="token function">date</span> +%x<span class="token punctuation">\</span> %X                <span class="token comment"># 显示日期和时间: 2024年08月20日 07时53分27秒</span>
+<span class="token function">date</span> 082007282024.50        <span class="token comment"># 设置时间 (格式: 月日时分年.秒)</span>
+<span class="token function">date</span> <span class="token parameter variable">-s</span> <span class="token string">"20240820 7:57:15"</span>  <span class="token comment"># 设置时间 (CST)</span>
+<span class="token function">date</span> <span class="token parameter variable">-u</span>                     <span class="token comment"># 显示UTC时间 (格林威治时间)</span>
+<span class="token function">date</span> <span class="token parameter variable">-r</span> <span class="token number">123</span>.txt             <span class="token comment"># 显示123.txt最后被修改的时间</span>
+</code></pre><h5 id="119-hwclock">1.19. hwclock </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>hwclock <span class="token parameter variable">-r</span>                  <span class="token comment"># 查看硬件时钟 (RTC)</span>
+hwclock <span class="token parameter variable">-s</span>                  <span class="token comment"># 同步时钟 (用硬件时钟来更新系统时间)</span>
+hwclock <span class="token parameter variable">-w</span>                  <span class="token comment"># 同步时钟 (用系统时间来更新硬件时钟)</span>
+hwclock <span class="token parameter variable">-u</span>                  <span class="token comment"># 显示UTC时间: 2024-08-20 16:04:29.342144+08:00</span>
+hwclock <span class="token parameter variable">-l</span>                  <span class="token comment"># 显示RTC本地时间: 2024-08-20 08:04:14.202568+08:00</span>
+</code></pre><h5 id="120-cal">1.20. cal </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">cal</span> <span class="token parameter variable">-y</span> <span class="token number">2024</span>                 <span class="token comment"># 查看2024年的日历</span>
+<span class="token function">cal</span> <span class="token parameter variable">-1</span>                      <span class="token comment"># 显示本月日历</span>
+<span class="token function">cal</span> <span class="token parameter variable">-3</span>                      <span class="token comment"># 显示上个月, 本月和下个月的日历</span>
+<span class="token function">cal</span> <span class="token parameter variable">-d</span> <span class="token number">2024</span>-08              <span class="token comment"># 显示2024年8月的日历</span>
+</code></pre><h5 id="121-uptime">1.21. uptime </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">uptime</span>                      <span class="token comment"># 显示系统已运行的时间 (完整信息)</span>
+<span class="token function">uptime</span> <span class="token parameter variable">-p</span>                   <span class="token comment"># 显示系统已运行的时间 (简洁信息)</span>
+</code></pre><h5 id="122-iconv">1.22. iconv </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">iconv</span> <span class="token parameter variable">-l</span>                    <span class="token comment"># 列举所有已知的字符编码 (UTF-8, GB2312, ...)</span>
+
+<span class="token comment"># 将1.txt的编码格式由UTF-8转为GB2312</span>
+<span class="token function">iconv</span> <span class="token parameter variable">-f</span> UTF-8 <span class="token parameter variable">-t</span> GB2312 <span class="token number">1</span>.txt  
+</code></pre><h5 id="123-ps">1.23. ps </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>参数:
+    e                       <span class="token comment"># 显示所有进程 (仅显示: PID, TTY, TIME, CMD)</span>
+    f                       <span class="token comment"># 显示所有字段 (如: 用户UID, PPID, C, STIME)</span>
+    a                       <span class="token comment"># 显示当前终端下的所有进程</span>
+    u                       <span class="token comment"># 当前用户进程及内存使用情况 (如: %CPU, %MEM)</span>
+    x                       <span class="token comment"># 显示没有控制终端的进程</span>
+
+<span class="token function">ps</span> <span class="token parameter variable">-ef</span>                      <span class="token comment"># 显示所有进程 (包含所有字段)</span>
+                            <span class="token comment">#   UID:    用户ID, 进程的创建者;</span>
+                            <span class="token comment">#   PID:    进程ID;</span>
+                            <span class="token comment">#   PPID:   父进程ID;</span>
+                            <span class="token comment">#   C:      CPU使用率, 即进程所占用的CPU比重;</span>
+                            <span class="token comment">#   STIME:  进程运行时间, 即进程当前寿命;</span>
+                            <span class="token comment">#   TTY:    本终端;</span>
+                            <span class="token comment">#   TIME:   进程累计占用CPU的时间;</span>
+                            <span class="token comment">#   CMD:    命令名称 (包含命令所在路径)/进程名称</span>
+
+<span class="token function">ps</span> <span class="token parameter variable">-aux</span>                     <span class="token comment"># 查看当前终端下的所有进程 </span>
+                            <span class="token comment">#   USER:   进程所属的用户;</span>
+                            <span class="token comment">#   PID:    进程ID;</span>
+                            <span class="token comment">#   %CPU:   进程占用CPU的比重;</span>
+                            <span class="token comment">#   %MEM:   进程占用物理内存的比重;</span>
+                            <span class="token comment">#   VSZ:    virtual size, 进程占用虚拟内存的大小 (KB);</span>
+                            <span class="token comment">#   RSS:    进程占用物理内存的大小 (KB);</span>
+                            <span class="token comment">#   TTY:    进程运行的终端;</span>
+                            <span class="token comment">#   STAT:   status, 进程状态 (详见下文);</span>
+                            <span class="token comment">#   START:  进程开始启动的时间;</span>
+                            <span class="token comment">#   TIME:   进程累计占用CPU的时间;</span>
+                            <span class="token comment">#   COMMAND: 命令名称 (包含命令所在路径)/进程名称</span>
+
+<span class="token function">ps</span> <span class="token parameter variable">-aux</span> <span class="token parameter variable">--sort</span><span class="token operator">=</span>+pcpu        <span class="token comment"># 按%CPU升序查看各进程</span>
+<span class="token function">ps</span> <span class="token parameter variable">-aux</span> <span class="token parameter variable">--sort</span><span class="token operator">=</span>-pmem        <span class="token comment"># 按%MEM降序查看各进程</span>
+<span class="token function">ps</span> <span class="token parameter variable">-el</span>                      <span class="token comment"># 查看所有进程和父进程 (kthread和systemd的父进程都是0(idle进程))</span>
+                            <span class="token comment">#   PRI:    优先级, 范围0 ~ 99</span>
+                            <span class="token comment">#   NI:     nice值, 范围-20 ~ +19; PRI = 80 + NI, NI越大, PRI越大, 优先级越低</span>
+
+STAT <span class="token punctuation">(</span>进程状态<span class="token punctuation">)</span>:
+    S                       <span class="token comment"># 睡眠状态, 可以被唤醒</span>
+    R                       <span class="token comment"># 进程正在运行</span>
+    T                       <span class="token comment"># 进程已停止</span>
+    W                       <span class="token comment"># 内存交互状态</span>
+    Z                       <span class="token comment"># 僵尸进程</span>
+    <span class="token operator">&lt;</span>                       <span class="token comment"># 高优先级</span>
+    N                       <span class="token comment"># 低优先级</span>
+    L                       <span class="token comment"># 被锁入内存</span>
+    s                       <span class="token comment"># 包含子进程</span>
+    I                       <span class="token comment"># 多线程</span>
+    +                       <span class="token comment"># 位于后台</span>
+</code></pre><h5 id="124-top">1.24. top </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">top</span>                         <span class="token comment"># 实时查看进程运行资源 (每3s刷新一次)</span>
+                            <span class="token comment">#   PID:    进程号;</span>
+                            <span class="token comment">#   USER:   进程所有者 (用户);</span>
+                            <span class="token comment">#   PR:     优先级;</span>
+                            <span class="token comment">#   NI:     nice值, 数值越大, 优先级越低;</span>
+                            <span class="token comment">#   VIRT:   交换空间 + 保留空间, 虚拟内存总量 (KB);</span>
+                            <span class="token comment">#   RES:    保留空间 (KB);</span>
+                            <span class="token comment">#   SHR:    共享内存大小 (KB);</span>
+                            <span class="token comment">#   S:      Status, 进程状态, 同上文中的STAT;</span>
+                            <span class="token comment">#   %CPU,   %MEM: 同"ps -u"命令描述;</span>
+                            <span class="token comment">#   TIME+:  进程累计占用CPU的时间 (单位: 0.01s);</span>
+                            <span class="token comment">#   COMMAND: 同"ps -u"命令描述</span>
+
+<span class="token function">top</span> <span class="token parameter variable">-d</span> <span class="token number">2</span>                    <span class="token comment"># 指定时间: 每2s刷新一次</span>
+<span class="token function">top</span> <span class="token parameter variable">-p</span> <span class="token number">1001</span>                 <span class="token comment"># 仅实时查看某一进程(进程号为1001)的状态</span>
+<span class="token function">top</span> <span class="token parameter variable">-p</span> <span class="token number">1001</span> <span class="token parameter variable">-c</span>              <span class="token comment"># 查看进程1001的同时, 显示对应的命令行参数 (启动参数)</span>
+</code></pre><h5 id="125-which">1.25. which </h5>
+<p>功能：查看命令所在路径。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">which</span> <span class="token function">ls</span>                    <span class="token comment"># 查看ls命令所在路径: /usr/bin/ls</span>
+</code></pre><h5 id="126-arch">1.26. arch </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>arch                        <span class="token comment"># 查看处理器架构</span>
+</code></pre><h5 id="127-uname">1.27. uname </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">uname</span>                       <span class="token comment"># 查看系统信息</span>
+<span class="token function">uname</span> <span class="token parameter variable">-s</span>                    <span class="token comment"># 显示内核名称, 如: Linux</span>
+<span class="token function">uname</span> <span class="token parameter variable">-n</span>                    <span class="token comment"># 显示网络节点上的主机名 (host)</span>
+<span class="token function">uname</span> <span class="token parameter variable">-r</span>                    <span class="token comment"># 显示内核发行号, 如: 5.19.0-46-generic</span>
+<span class="token function">uname</span> <span class="token parameter variable">-v</span>                    <span class="token comment"># 显示内核版本 (包括日期, 桌面系统名称等)</span>
+<span class="token function">uname</span> <span class="token parameter variable">-m</span>                    <span class="token comment"># 效果等同于arch, 如: x86_64</span>
+<span class="token function">uname</span> <span class="token parameter variable">-p</span>                    <span class="token comment"># 显示处理器类型, 如: x86_64</span>
+<span class="token function">uname</span> <span class="token parameter variable">-i</span>                    <span class="token comment"># 显示硬件平台, 如: x86_64</span>
+<span class="token function">uname</span> <span class="token parameter variable">-o</span>                    <span class="token comment"># 显示操作系统名称, 如: GNU/Linux</span>
+<span class="token function">uname</span> <span class="token parameter variable">-a</span>                    <span class="token comment"># 依次显示上述信息 (p和i可被跳过)</span>
+</code></pre><h5 id="128-find">1.28. find </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">find</span> ./ <span class="token parameter variable">-name</span> <span class="token number">1</span>.txt         <span class="token comment"># 在当前路径下查找名字为1.txt的文件</span>
+<span class="token function">find</span> ./ <span class="token parameter variable">-user</span> xiaoming      <span class="token comment"># 在当前路径下查找用户为'xiaoming'的文件和目录</span>
+<span class="token function">find</span> ./ <span class="token parameter variable">-type</span> f             <span class="token comment"># 在当前路径下找出所有文件 (非目录)</span>
+<span class="token function">find</span> ./ <span class="token parameter variable">-type</span> f <span class="token parameter variable">-name</span> <span class="token function">file</span>  <span class="token comment"># 未指定file是否有后缀, 故指定文件类型(f), 非目录</span>
+<span class="token function">find</span> ~/ <span class="token parameter variable">-type</span> f <span class="token parameter variable">-atime</span> +2   <span class="token comment"># 查找过去2天内未被使用过的文件 (在~/路径下找)</span>
+<span class="token function">find</span> ~/ <span class="token parameter variable">-type</span> f <span class="token parameter variable">-mtime</span> +2   <span class="token comment"># 查找过去2天内未被创建或修改过的文件 (在~/路径下找)</span>
+<span class="token function">find</span> ~/ <span class="token parameter variable">-type</span> f <span class="token parameter variable">-mtime</span> <span class="token parameter variable">-2</span>   <span class="token comment"># 查找过去2天内被创建或修改过的文件 (在~/路径下找)</span>
+<span class="token function">find</span> ~/ <span class="token parameter variable">-maxdepth</span> <span class="token number">1</span> <span class="token parameter variable">-type</span> f <span class="token comment"># 深度为1, 仅查找当前目录, 不包括子目录</span>
+</code></pre><h5 id="129-chmod">1.29. chmod </h5>
+<p>功能：更改文件的权限。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>参数:
+    u                       <span class="token comment"># user, 用户, 即文件或目录的所有者 (owner)</span>
+    g                       <span class="token comment"># group, 用户组, 即文件或目录所属的组</span>
+    o                       <span class="token comment"># others, 其他用户, 除了用户和用户组之外的用户</span>
+    a                       <span class="token comment"># 以上三者所有</span>
+
+操作:
+    +                       <span class="token comment"># 追加权限</span>
+    -                       <span class="token comment"># 取消权限</span>
+    <span class="token operator">=</span>                       <span class="token comment"># 更改权限 (取消文件或目录所有权限, 并更改为新权限)</span>
+
+权限:
+    r                       <span class="token comment"># read, 可读</span>
+    w                       <span class="token comment"># write, 可写</span>
+    x                       <span class="token comment"># execute, 可执行</span>
+
+选项:
+    R                       <span class="token comment"># 递归修改目录及其子目录下的所有文件和目录权限</span>
+    <span class="token function">v</span>                       <span class="token comment"># 显示命令执行过程的详细信息</span>
+    c                       <span class="token comment"># 只有文件或目录权限被修改时才显示详细信息</span>
+    f                       <span class="token comment"># 不显示错误信息</span>
+
+<span class="token function">chmod</span> +x a.out              <span class="token comment"># 使a.out具有可执行权限, 相当于: chmod u+x a.out</span>
+<span class="token function">chmod</span> u-w a.out             <span class="token comment"># 使当前所有者失去对a.out的写权限</span>
+<span class="token function">chmod</span> g+w a.out             <span class="token comment"># 使用户组具有对a.out的写权限 (所有者不受影响)</span>
+<span class="token function">chmod</span> ugo+wr a.out          <span class="token comment"># 所有者, 组和其他用户都具有读写权限</span>
+<span class="token function">chmod</span> a+wr a.out            <span class="token comment"># 功能同上 (a = ugo)</span>
+<span class="token function">chmod</span> <span class="token assign-left variable">a</span><span class="token operator">=</span>rwx a.out           <span class="token comment"># 直接等于新权限</span>
+<span class="token function">chmod</span> <span class="token parameter variable">-v</span> a+wr a.out         <span class="token comment"># 显示权限更改信息</span>
+                            <span class="token comment">#   -r--r--r--: 所有者可读, 组可读, 其他用户可读;</span>
+                            <span class="token comment">#   -rw-rw-rw-: 所有者可读写, 组可读写, 其他用户可读写;</span>
+                            <span class="token comment">#   drwxrwxr-x: 是一个目录(d), 所有者可读可写可执行, 用户组可读可写可执行, 其他用户可读可执行, 不可写</span>
+</code></pre><h5 id="130-chown">1.30. chown </h5>
+<p>功能：更改文件或目录的所有者</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">chown</span> <span class="token parameter variable">-R</span> LiMing dir1        <span class="token comment"># -R表示递归, 即包括dir1和其下的所有的子文件</span>
+<span class="token function">chown</span> <span class="token parameter variable">-R</span> LiMing file1       <span class="token comment"># 文件file1的所有者更改为LiMing</span>
+</code></pre><h5 id="131-chgrp">1.31. chgrp </h5>
+<p>功能：更改文件或目录的用户组</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">chgrp</span> <span class="token parameter variable">-R</span> LiMing dir1        <span class="token comment"># -R表示递归, 即包括dir1和其下的所有的子文件</span>
+<span class="token function">chgrp</span> <span class="token parameter variable">-R</span> LiMing file1       <span class="token comment"># 文件file1的用户组更改为LiMing </span>
+</code></pre><h5 id="132-passwd">1.32. passwd </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">passwd</span>                      <span class="token comment"># 更改root用户的密码</span>
+<span class="token function">passwd</span> user1                <span class="token comment"># 更改账户user1的密码</span>
+<span class="token function">passwd</span> <span class="token parameter variable">-l</span> user1             <span class="token comment"># 锁定账户</span>
+<span class="token function">passwd</span> <span class="token parameter variable">-u</span> user1             <span class="token comment"># 解锁账户</span>
+</code></pre><h5 id="133-useradd">1.33. useradd </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">useradd</span> <span class="token parameter variable">-m</span> xiaoming         <span class="token comment"># 新建用户xiaoming, 并创建主目录/home/xiaoming</span>
+adduser xiaoming            <span class="token comment"># adduser和useradd -m类似</span>
+
+选项:
+    c                       <span class="token comment"># comment, 账户描述</span>
+    d                       <span class="token comment"># 新账户的主目录</span>
+    e                       <span class="token comment"># 新账户的过期日期</span>
+    g                       <span class="token comment"># 指定新账户的组名称或组ID</span>
+    m                       <span class="token comment"># 创建用户主目录</span>
+    M                       <span class="token comment"># 不创建用户主目录</span>
+    p                       <span class="token comment"># 加密后的新账户密码</span>
+    r                       <span class="token comment"># 创建一个系统账户</span>
+    s                       <span class="token comment"># 指定新账户登录shell</span>
+    u                       <span class="token comment"># 指定新账户的用户ID</span>
+
+<span class="token comment"># 创建用户, 并指定/home/123路径作为该用户的主目录 (若不指定, 将默认使用/home/xiaoming作为主目录)</span>
+<span class="token function">useradd</span> <span class="token parameter variable">-d</span> /home/123 xiaoming   
+<span class="token comment"># 指定账户过期时间</span>
+<span class="token function">useradd</span> xiaoming <span class="token parameter variable">-e</span> <span class="token number">2024</span>-10-10  
+
+<span class="token comment"># 创建账户的同时添加账户描述, 不可登录 (nologin), 不创建主目录, 并指定用户ID = 9999</span>
+<span class="token function">useradd</span> <span class="token parameter variable">-M</span> <span class="token parameter variable">-c</span> <span class="token string">"new user"</span> <span class="token parameter variable">-s</span> /sbin/nologin <span class="token parameter variable">-u</span> <span class="token number">9999</span> xiaoming
+
+<span class="token function">userdel</span> xiaoming            <span class="token comment"># 删除用户, 但保留主目录/home/xiaoming</span>
+<span class="token function">userdel</span> <span class="token parameter variable">-r</span> xiaoming         <span class="token comment"># 删除用户及主目录/home/xiaoming</span>
+</code></pre><h5 id="134-dpkg">1.34. dpkg </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>dpkg <span class="token parameter variable">-i</span> xxx.deb             <span class="token comment"># 安装xxx.deb</span>
+dpkg <span class="token parameter variable">-r</span> xxx                 <span class="token comment"># 删除xxx.deb</span>
+dpkg <span class="token parameter variable">-l</span>                     <span class="token comment"># 列出已安装的deb包</span>
+dpkg <span class="token parameter variable">-s</span> xxx                 <span class="token comment"># 查看已安装的包的信息</span>
+</code></pre><h5 id="135-apt-get">1.35. apt-get </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">apt-get</span> <span class="token function">install</span> xxx         <span class="token comment"># 安装/更新包</span>
+<span class="token function">apt-get</span> update              <span class="token comment"># 升级列表中的软件包</span>
+<span class="token function">apt-get</span> upgrade             <span class="token comment"># 升级所有已安装的软件</span>
+<span class="token function">apt-get</span> check               <span class="token comment"># 确认依赖是否正确</span>
+<span class="token function">apt-get</span> clean               <span class="token comment"># 清理缓存</span>
+<span class="token function">apt-get</span> remove <span class="token parameter variable">--purge</span> xxx  <span class="token comment"># 移除软件包xxx.deb, 并连同其依赖一起销毁 (--purge)</span>
+</code></pre><h5 id="136-history">1.36. history </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">history</span>                     <span class="token comment"># 显示历史命令</span>
+</code></pre><h5 id="137-dmesg">1.37. dmesg </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">dmesg</span>                       <span class="token comment"># 打印内核信息</span>
+<span class="token function">dmesg</span> <span class="token parameter variable">-l</span> info               <span class="token comment"># 限制输出级别, 只打印info</span>
+                            <span class="token comment">#   emerg:  系统无法使用</span>
+                            <span class="token comment">#   alert:  操作必须立即执行</span>
+                            <span class="token comment">#   crit:   紧急条件</span>
+                            <span class="token comment">#   err:    错误条件</span>
+                            <span class="token comment">#   warn:   警告条件</span>
+                            <span class="token comment">#   notice: 正常但重要的条件</span>
+                            <span class="token comment">#   info:   信息</span>
+                            <span class="token comment">#   debug:  调试级别的消息</span>
+
+<span class="token function">dmesg</span> <span class="token parameter variable">-d</span>                    <span class="token comment"># 显示打印消息之间的时间差</span>
+<span class="token function">dmesg</span> <span class="token parameter variable">-T</span>                    <span class="token comment"># 显示易读的时间戳</span>
+<span class="token function">dmesg</span> <span class="token parameter variable">-t</span>                    <span class="token comment"># 不显示任何时间戳 (包括默认的时间格式)</span>
+</code></pre><h5 id="138-taskset">1.38. taskset </h5>
+<p>功能：显示或更改某个进程的CPU亲和力</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>taskset <span class="token parameter variable">-p</span> <span class="token number">123</span>              <span class="token comment"># 查看PID为123的进程所在CPU (16进制显示, 每1位表示1个核), 如结果为fff, 表示该进程可运行在12个核上</span>
+taskset <span class="token parameter variable">-p</span> ff <span class="token number">123</span>           <span class="token comment"># 设置进程123可运行的CPU, 这里仅允许CPU0 ~ CPU7运行</span>
+taskset <span class="token parameter variable">-pc</span> <span class="token number">0</span>-7 <span class="token number">123</span>         <span class="token comment"># 和上一条指令效果类似, 不同的是这里采用十进制</span>
+taskset <span class="token parameter variable">-pc</span> <span class="token number">0,8</span>-10 <span class="token number">123</span>      <span class="token comment"># 允许逗号分隔</span>
+taskset <span class="token parameter variable">-pc</span> <span class="token number">0</span>-11:2 <span class="token number">123</span>      <span class="token comment"># 跨度为2, 即允许CPU核心为: 0,2,4,6,8,10</span>
+taskset <span class="token parameter variable">-c</span> <span class="token number">11</span> ./test <span class="token operator">&amp;</span>      <span class="token comment"># 后台运行./test, 并绑定到第11个核</span>
+</code></pre><h5 id="139-系统开关机命令">1.39. 系统开关机命令 </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">reboot</span>                      <span class="token comment"># 重启</span>
+<span class="token function">shutdown</span> <span class="token parameter variable">-r</span> now             <span class="token comment"># 重启</span>
+<span class="token function">shutdown</span> <span class="token parameter variable">-h</span> now             <span class="token comment"># 关机</span>
+init <span class="token number">0</span>                      <span class="token comment"># 关机</span>
+telinit <span class="token number">0</span>                   <span class="token comment"># 关机</span>
+<span class="token function">shutdown</span> <span class="token parameter variable">-h</span>                 <span class="token comment"># 时:分 &amp; 设置自动关机时间 </span>
+<span class="token function">shutdown</span> <span class="token parameter variable">-c</span>                 <span class="token comment"># 取消自动关机时间</span>
+<span class="token builtin class-name">logout</span>                      <span class="token comment"># 注销</span>
+</code></pre><h5 id="140-操作符">1.40. 操作符 </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token comment"># command                   # 注释, 该命令将不会执行. 如: #ls, ls命令不会执行</span>
+command1 <span class="token operator">&amp;&amp;</span> command2        <span class="token comment"># 前一个命令执行成功后, 紧接着执行后一个命令</span>
+command1 <span class="token operator">||</span> command2        <span class="token comment"># 前一个命令执行失败后, 紧接着执行后一个命令</span>
+command1 <span class="token operator">|</span> command2         <span class="token comment"># 管道操作, 命令1的输出结果作为命令2的输入</span>
+command1<span class="token punctuation">;</span> command2          <span class="token comment"># command1执行完毕后(不论成败), 紧接着执行command2</span>
+<span class="token variable"><span class="token variable">`</span><span class="token builtin class-name">command</span><span class="token variable">`</span></span>                   <span class="token comment"># 反引号, 用于嵌套命令; 反引号内的命令优先执行</span>
+<span class="token punctuation">\</span>                           <span class="token comment"># 转义; 如: date +%F\ %T, 两个%之间应连续, 不能分隔; 使用'\'对空格进行转义, 使其暂时丧失分隔符的功能</span>
+<span class="token string">''</span>                          <span class="token comment"># 单引号, 引号内无法解析变量, 变量名被直接当成字符串处理</span>
+<span class="token string">""</span>                          <span class="token comment"># 双引号, 引号内可解析变量值(如$1, $PATH)</span>
+<span class="token operator">!</span> +                         <span class="token comment"># 命令序号, 可搭配history命令使用, 用于调用之前的命令</span>
+<span class="token operator">&gt;</span>                           <span class="token comment"># 输出到文件. 如: dmesg &gt; abc.txt, 将内核信息保存到文件abc.txt, 如abc.txt已有内容, 将覆盖原内容</span>
+<span class="token operator">&gt;&gt;</span>                          <span class="token comment"># 输出到文件. 如: dmesg &gt;&gt; abc.txt, 将内核信息保存到文件abc.txt, 如abc.txt已有内容, 则在原内容基础上追加到后面</span>
+</code></pre><hr>
+<h4 id="2-文本命令">2. 文本命令 </h4>
+<h5 id="21-cat">2.1. cat </h5>
+<p>功能：顺序查看文本 (从第一行开始)。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">cat</span> <span class="token number">123</span>.txt                 <span class="token comment"># 查看123.txt</span>
+</code></pre><h5 id="22-tac">2.2. tac </h5>
+<p>功能：逆序查看文本 (从最后一行开始)</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">tac</span> <span class="token number">123</span>.txt                 <span class="token comment"># 查看123.txt</span>
+</code></pre><h5 id="23-head">2.3. head </h5>
+<p>功能：查看文本的前几行。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">head</span> <span class="token parameter variable">-10</span> <span class="token number">123</span>.txt            <span class="token comment"># 仅查看123.txt的前10行</span>
+<span class="token function">head</span> <span class="token parameter variable">-c</span> 2KB <span class="token number">123</span>.txt         <span class="token comment"># 仅查看123.txt的前2KB内容</span>
+                            <span class="token comment">#   b:  512bytes</span>
+                            <span class="token comment">#   KB: 1000bytes</span>
+                            <span class="token comment">#   K:  1024bytes</span>
+                            <span class="token comment">#   MB: 1000KB</span>
+                            <span class="token comment">#   M:  1024K</span>
+                            <span class="token comment">#   GB: 1000MB</span>
+                            <span class="token comment">#   G:  1024M</span>
+</code></pre><h5 id="24-tail">2.4. tail </h5>
+<p>功能：查看文本的后几行。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">tail</span> <span class="token parameter variable">-10</span> <span class="token number">123</span>.txt            <span class="token comment"># 仅查看123.txt的最后10行</span>
+<span class="token function">tail</span> <span class="token parameter variable">-c</span> 2KB <span class="token number">123</span>.txt         <span class="token comment"># 仅查看123.txt的最后2KB内容; 用法同head</span>
+<span class="token function">tail</span> <span class="token parameter variable">-f</span> <span class="token parameter variable">-10</span> <span class="token number">123</span>.txt         <span class="token comment"># 实时更新并查看后10行 (可用于追踪日志)</span>
+</code></pre><h5 id="25-more">2.5. more </h5>
+<p>功能：分页式查看文本 (使用回车键滚动查看)。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">more</span> <span class="token number">123</span>.txt                <span class="token comment"># 查看123.txt; 需使用回车键加载未查看过的内容; 已看过的内容可使用鼠标滚轮； 退出more后, 文件内容保留在当前shell</span>
+<span class="token function">dmesg</span> <span class="token operator">|</span> <span class="token function">more</span>                <span class="token comment"># 分页式查看内核信息</span>
+</code></pre><h5 id="26-less">2.6. less </h5>
+<p>功能：分页式查看文本 (使用鼠标滚轮查看)。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">less</span> <span class="token number">123</span>.txt                <span class="token comment"># 查看123.txt; 使用鼠标滚轮可加载下一页内容; 退出less后, 文本内容不会保留在shell, 即less与当前shell独立</span>
+<span class="token function">dmesg</span> <span class="token operator">|</span> <span class="token function">less</span>                <span class="token comment"># 分页式查看内核信息</span>
+</code></pre><h5 id="27-uniq">2.7. uniq </h5>
+<p>功能：取文本并集 (不能直接使用)。</p>
+<h5 id="28-sort">2.8. sort </h5>
+<p>功能：文本排序。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">sort</span> <span class="token number">1</span>.txt <span class="token number">2</span>.txt            <span class="token comment"># 将1.txt和2.txt的所有行排序 (可能改变行的顺序, 但每行内容不变); 原则为: 根据ascii由小到大顺序排序, 并打印到shell</span>
+<span class="token function">sort</span> <span class="token number">1</span>.txt <span class="token number">2</span>.txt <span class="token operator">|</span> <span class="token function">uniq</span>     <span class="token comment"># 排序两个文件, 并对文本行去重复 (并集)</span>
+<span class="token function">sort</span> <span class="token number">1</span>.txt <span class="token number">2</span>.txt <span class="token operator">|</span> <span class="token function">uniq</span> <span class="token parameter variable">-u</span>  <span class="token comment"># 排序两个文件, 并输出二者的不同行 (补集)</span>
+<span class="token function">sort</span> <span class="token number">1</span>.txt <span class="token number">2</span>.txt <span class="token operator">|</span> <span class="token function">uniq</span> <span class="token parameter variable">-d</span>  <span class="token comment"># 排序两个文件, 并输出二者的相同行 (交集)</span>
+</code></pre><h5 id="29-comm">2.9. comm </h5>
+<p>功能：已排序文本比较。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">comm</span> <span class="token number">1</span>.txt <span class="token number">2</span>.txt            <span class="token comment"># 直接输出两个文件的差异行 (效果一般, 不建议用)</span>
+<span class="token function">comm</span> <span class="token parameter variable">-1</span> <span class="token number">1</span>.txt <span class="token number">2</span>.txt         <span class="token comment"># 不输出1.txt特有的行, 即: 只输出2.txt</span>
+<span class="token function">comm</span> <span class="token parameter variable">-2</span> <span class="token number">1</span>.txt <span class="token number">2</span>.txt         <span class="token comment"># 不输出2.txt特有的行, 即: 只输出1.txt</span>
+<span class="token function">comm</span> <span class="token parameter variable">-12</span> <span class="token number">1</span>.txt <span class="token number">2</span>.txt        <span class="token comment"># 输出1.txt和2.txt的共同行 (交集)</span>
+<span class="token function">comm</span> <span class="token parameter variable">-3</span> <span class="token number">1</span>.txt <span class="token number">2</span>.txt         <span class="token comment"># 输出1.txt和2.txt的不同行 (补集)</span>
+</code></pre><h5 id="210-paste">2.10. paste </h5>
+<p>功能：文本合并。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">paste</span> <span class="token number">1</span>.txt <span class="token number">2</span>.txt           <span class="token comment"># 合并输出 (1.txt在第1列, 2.txt在第2列)</span>
+<span class="token function">paste</span> <span class="token parameter variable">-d</span> <span class="token string">'-'</span> <span class="token number">1</span>.txt <span class="token number">2</span>.txt    <span class="token comment"># 合并输出, 每行的第1列和第2列之间改用'-'连接(默认是空格连接)</span>
+</code></pre><h5 id="211-hexdump">2.11. hexdump </h5>
+<p>功能：查看十六进制文件</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>hexdump <span class="token parameter variable">-C</span> <span class="token number">123</span>.bin          <span class="token comment"># 将123.bin以16进制格式输出</span>
+</code></pre><h5 id="212-正则表达式">2.12. 正则表达式 </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token punctuation">[</span><span class="token punctuation">]</span>                          <span class="token comment"># 中括号, 用于表示一组可能出现的字符. 如: [Aa]uthor, 即可同时匹配Author和author两个单词</span>
+<span class="token punctuation">[</span>-<span class="token punctuation">]</span>                         <span class="token comment"># 中括号内部含'-', 可用于表示区间. 如: [A-Z], 表示从A ~ Z的其中一个单词; 也可同时写多个</span>
+<span class="token punctuation">\</span>                           <span class="token comment"># 转义字符, 比如[5-8], 正常情况下'-'表示区间, 那么, '-'本身的含义将无法生效, 要使其失去"区间"的功能, 需要加'\'转义. 如: [5-8\-], 即, 符合5 ~ 8这个区间, 或者字符等于 '-'。除'-'之外, 许多特殊字符也需要根据实际情况转义, 如'{', '}', '(', ')', '[', ']', '\'等</span>
+<span class="token punctuation">[</span>^<span class="token punctuation">]</span>                         <span class="token comment"># 中括号内部含'^', 可用于表示取反, 即不在区间内. 如: [^0-5], 表示非0 ~ 5区间内的任何字符; k[^h]g, 表示'k'和'g'之间不能是字符'h'</span>
+<span class="token punctuation">\</span>d                          <span class="token comment"># 特殊字符, 上述中, 对特殊字符转义可使其失去特殊功能, 这里则是对普通字符转义, 使其拥有特殊功能. \d表示任意一个数字</span>
+<span class="token punctuation">\</span>D                          <span class="token comment"># 大写D, 反操作, 表示非数字</span>
+<span class="token punctuation">\</span>w                          <span class="token comment"># 特殊字符, 表示任意一个字母或数字(a ~ z, A ~ Z, 0 ~ 9, _). 如: j\wp, 既可表示j7p, 也可以表示jYp, 也可以表示jfp, ......</span>
+<span class="token punctuation">\</span>W                          <span class="token comment"># 大写W, 反操作, 表示非字符(非字母和数字)</span>
+<span class="token punctuation">\</span>s                          <span class="token comment"># 特殊字符, 表示空格</span>
+<span class="token punctuation">\</span>S                          <span class="token comment"># 大写S, 反操作, 表示非空格</span>
+<span class="token builtin class-name">.</span>                           <span class="token comment"># 特殊字符, 表示任意一个字符, 是'\w'的超集. 但不能匹配'\n'</span>
+^                           <span class="token comment"># 字符串开始, 如: ^fk, 表示以fk为起始的字符串, 如fky</span>
+$                           <span class="token comment"># 字符串结束, 如: ky$, 表示以ky为结束的字符串, 如fky</span>
+<span class="token punctuation">\</span>b                          <span class="token comment"># 表示边界, 即, \b的两侧不能有其他字符. 如以下一组单词: it, itself, vit, 若正则表达式为: \bit\b, 则itself和vit均不能被匹配</span>
+?                           <span class="token comment"># 可选字符, 即可有可无. 如: ptr[a-t]?u, 表示ptr和u之间可以有其他字符, 也可以没有. 如ptru, ptrau, 均可</span>
+<span class="token punctuation">{</span>n<span class="token punctuation">}</span>                         <span class="token comment"># 特殊格式, 表示某个字符重复的次数为n. 如agt{3}yre, 表示字符't'会重复3次: agtttyre</span>
+<span class="token punctuation">{</span>m,n<span class="token punctuation">}</span>                       <span class="token comment"># 特殊格式, 表示某个字符重复的次数在m ~ n之间. 如agt{0,3}yre, 表示该单词可以是如下其中一个: agyre, agtyre, agttyre, agtttyr. 上述例子, 具体的字符明确. 但如写为: \w{5,6}, 此时将按照一次性6个字符来匹配, 对于agtttyre, 只能匹配agtttyr; 但如写为: \w{5,6}?, 此时将按照一次性5个字符来匹配, 此时只有agyre被匹配到</span>
+<span class="token punctuation">{</span>m,<span class="token punctuation">}</span>                        <span class="token comment"># 不写n, 表示没有上限</span>
+<span class="token punctuation">{</span><span class="token number">0</span>,<span class="token punctuation">}</span>                        <span class="token comment"># m = 0, 至少重复0次; 可简化为: * ===&gt; 如: \d*, 或\d{0,}, 即至少有0个数字</span>
+<span class="token punctuation">{</span><span class="token number">1</span>,<span class="token punctuation">}</span>                        <span class="token comment"># m = 1, 至少重复1次; 可简化为: + ===&gt; 如: \d+, 或\d{1,}, 即至少有1个数字</span>
+*                           <span class="token comment"># 同{0,}</span>
++                           <span class="token comment"># 同{1,}</span>
+<span class="token punctuation">(</span><span class="token punctuation">)</span>                          <span class="token comment"># 分组, 括号中的内容将被提取. 如: 1234-90785, ===&gt; (\d{4})-(\d{5}), 将提取到两组数据: $1 = 1234, $2 = 90785</span>
+<span class="token operator">|</span>                           <span class="token comment"># 或条件, 一般需结合分组使用. 如: (\.mp4|\.mp3)</span>
+<span class="token punctuation">(</span>?:正则表达式<span class="token punctuation">)</span>               <span class="token comment"># 非捕获分组, 用法同分组, 但不会得到$1, $2, ..., 主要目的是嵌套多层表达式, 比如可以使用'|'功能. 如: (?:\d{2}|\d{6})</span>
+<span class="token punctuation">\</span><span class="token number">1</span>,<span class="token punctuation">\</span><span class="token number">2</span>,<span class="token punctuation">..</span>.                   <span class="token comment"># 可获取之前的分组, 即分组回溯. 如: &lt;data&gt;20240808&lt;/data&gt;, 此处前后都有一个data, 可写为: &lt;(data)&gt;\w*&lt;/\1&gt;, 使用\1来引用分组(data)</span>
+<span class="token punctuation">(</span>?<span class="token operator">=</span>正则表达式<span class="token punctuation">)</span>               <span class="token comment"># 正向前瞻, 即当前字符右侧需"满足""正则表达式". 如: you(?=r), 故your符合条件</span>
+<span class="token punctuation">(</span>?<span class="token operator">!</span>正则表达式<span class="token punctuation">)</span>               <span class="token comment"># 反向前瞻, 即当前字符右侧需"不满足""正则表达式". 如: you(?!r), 故your不符合条件</span>
+<span class="token punctuation">(</span>?<span class="token operator">&lt;=</span>正则表达式<span class="token punctuation">)</span>              <span class="token comment"># 正向后顾, '&lt;'指向左边, 其实就是当前字符左侧需"满足""正则表达式". 如: (?&lt;=y)our, 故your符合条件</span>
+<span class="token punctuation">(</span>?<span class="token operator">&lt;</span><span class="token operator">!</span>正则表达式<span class="token punctuation">)</span>              <span class="token comment"># 反向后顾, '&lt;'指向左边, 其实就是当前字符左侧需"不满足""正则表达式". 如: (?&lt;!y)our, 故your不符合条件</span>
+</code></pre><h5 id="213-grep">2.13. grep </h5>
+<p>功能：主要用于搜索和筛选，并以行为单位显示匹配结果。<br>
+假设有文本123.txt，其中内容为：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>    I am xiaoming
+    I am from Chinese
+    what about you ?
+    1 4 3 7 5
+</code></pre><p>用法如下：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">grep</span> <span class="token parameter variable">-n</span> <span class="token string">"am"</span> <span class="token number">123</span>.txt        <span class="token comment"># 显示行号</span>
+<span class="token function">grep</span> <span class="token parameter variable">-c</span> <span class="token string">"am"</span> <span class="token number">123</span>.txt        <span class="token comment"># 对匹配结果进行次数统计</span>
+<span class="token function">grep</span> <span class="token parameter variable">-i</span> <span class="token string">"am"</span> <span class="token number">123</span>.txt        <span class="token comment"># 不区分大小写</span>
+<span class="token function">grep</span> <span class="token parameter variable">-v</span> <span class="token string">"am"</span> <span class="token number">123</span>.txt        <span class="token comment"># 反向筛选(即输出不符合匹配条件的结果)</span>
+<span class="token function">grep</span> <span class="token parameter variable">-w</span> <span class="token string">"am"</span> <span class="token number">123</span>.txt        <span class="token comment"># 完全匹配; 如匹配条件为abc, 则abcd不能被匹配</span>
+<span class="token function">grep</span> <span class="token parameter variable">-o</span> <span class="token string">"am"</span> <span class="token number">123</span>.txt        <span class="token comment"># 只显示匹配成功的内容, 如"I am xiaoming", 匹配"am"时, "I"和"xiaoming"不会被显示</span>
+<span class="token function">grep</span> <span class="token parameter variable">-A1</span> <span class="token string">"am"</span> <span class="token number">123</span>.txt       <span class="token comment"># after 1, 同时显示匹配结果的后一行, 如-A2, -A3, ...</span>
+<span class="token function">grep</span> <span class="token parameter variable">-B1</span> <span class="token string">"am"</span> <span class="token number">123</span>.txt       <span class="token comment"># before 1, 同时显示匹配结果的前一行, 如-B2, -B3, ...</span>
+<span class="token function">grep</span> <span class="token parameter variable">-C1</span> <span class="token string">"am"</span> <span class="token number">123</span>.txt       <span class="token comment"># A1和B1的合体, 同时显示匹配结果的前后一行, 如-C2, -C3, ...</span>
+<span class="token function">grep</span> <span class="token parameter variable">-G</span> <span class="token string">"^I.*am"</span> <span class="token number">123</span>.txt    <span class="token comment"># 使用基本正则表达式</span>
+<span class="token function">grep</span> <span class="token parameter variable">-E</span> <span class="token string">"^I.*am"</span> <span class="token number">123</span>.txt    <span class="token comment"># 使用扩展正则表达式</span>
+<span class="token function">grep</span> <span class="token parameter variable">-P</span> <span class="token string">"^I.*am"</span> <span class="token number">123</span>.txt    <span class="token comment"># 使用Perl正则表达式</span>
+<span class="token function">grep</span> <span class="token parameter variable">-x</span> <span class="token string">"am"</span> <span class="token number">123</span>.txt        <span class="token comment"># 仅匹配整行都符合条件的行</span>
+<span class="token function">grep</span> <span class="token parameter variable">-m</span> <span class="token number">1</span> <span class="token string">"am"</span> <span class="token number">123</span>.txt      <span class="token comment"># 在指定数量次匹配后停止继续匹配</span>
+<span class="token function">grep</span> <span class="token parameter variable">-b</span> <span class="token string">"am"</span> <span class="token number">123</span>.txt        <span class="token comment"># 显示字节偏移(与-n类似, 只不过-b显示的是匹配内容所在文本内的字节偏移, -n显示匹配内容所在行)</span>
+</code></pre><h5 id="214-sed">2.14. sed </h5>
+<p>功能：主要用于搜索和替换，以行为单位执行。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>选项:
+    <span class="token parameter variable">-n</span>                              <span class="token comment"># 与grep中的"-n"不同, 这里表示安静输出. sed默认会显示除匹配结果外的其他不相干内容, 加入"-n"选项将只显示经过sed处理的那一行</span>
+    <span class="token parameter variable">-r</span>                              <span class="token comment"># 使用扩展正则表达式</span>
+    <span class="token parameter variable">-E</span>                              <span class="token comment"># 效果同"-r"</span>
+    <span class="token parameter variable">-i</span>                              <span class="token comment"># sed默认修改的是文本的副本, 并非本体; 使用"-i"选项, sed将直接修改原文本</span>
+
+function:
+    a                               <span class="token comment"># 在指定行后面插入一行(类似于vim的插入)</span>
+    d                               <span class="token comment"># 删除</span>
+    i                               <span class="token comment"># 在指定行前面插入一行(类似于vim的插入)</span>
+    p                               <span class="token comment"># 打印</span>
+    s                               <span class="token comment"># 替换 (与"g"同时使用, 表示全局替换, 即: 替换整个文本. 否则只替换行的第一个匹配内容)</span>
+    I                               <span class="token comment"># 与小写"i"功能完全不一样, 这里是忽略大小写</span>
+
+<span class="token comment"># 例: dmesg &gt; tmp.txt</span>
+
+<span class="token function">sed</span> <span class="token parameter variable">-n</span> <span class="token string">'/linux/p'</span> tmp.txt           <span class="token comment"># 筛选并打印(p)含有"linux"字符串的行("-n"安静输出, 不显示不相关的内容; 否则将显示tmp.txt的全部内容, 且含有"linux"的行会再被重复打印一次)</span>
+<span class="token function">sed</span> <span class="token parameter variable">-n</span> <span class="token string">'/linux/d'</span> tmp.txt           <span class="token comment"># 筛选并删除(d)含有"linux"字符串的行</span>
+<span class="token function">sed</span> <span class="token parameter variable">-n</span> <span class="token string">'/^a/d'</span> tmp.txt              <span class="token comment"># 删除以字符a开头的行</span>
+<span class="token function">sed</span> <span class="token parameter variable">-n</span> <span class="token string">'3,9d'</span> tmp.txt               <span class="token comment"># 删除第3 ~ 9行</span>
+<span class="token function">sed</span> <span class="token parameter variable">-n</span> <span class="token parameter variable">-i</span> <span class="token string">'3,9d'</span> tmp.txt            <span class="token comment"># 直接将tmp.txt的第3 ~ 9行永久删除</span>
+<span class="token function">sed</span> <span class="token parameter variable">-n</span> <span class="token string">'3,9p'</span> tmp.txt               <span class="token comment"># 打印第3 ~ 9行</span>
+<span class="token function">sed</span> <span class="token parameter variable">-n</span> <span class="token string">'3p'</span> tmp.txt                 <span class="token comment"># 只打印第3行</span>
+<span class="token function">sed</span> <span class="token parameter variable">-n</span> <span class="token string">'3a ====='</span> tmp.txt           <span class="token comment"># 在第3行后面插入一行, 内容为"====="</span>
+<span class="token function">sed</span> <span class="token parameter variable">-n</span> <span class="token string">'s/linux/unix/'</span> tmp.txt      <span class="token comment"># 将每行的第一个"linux"字符串替换为"unix"(使用"s"功能, 最后一定要有终止符, 也就是"unix"后面的"/"; 格式符形式不固定, 可以用"/", 也可以用"#", 也可以用数字. 如: sed -n 's#linux#unix#' 123.txt, sed -n 's2linux2unix2' 123.txt; 随意, 只要前后一致即可)</span>
+<span class="token function">sed</span> <span class="token parameter variable">-n</span> <span class="token string">'s/linux/unix/p'</span> tmp.txt     <span class="token comment"># 实现上一个功能的同时, 将最终替换结果打印</span>
+<span class="token function">sed</span> <span class="token parameter variable">-n</span> <span class="token string">'s/linux/unix/g'</span> tmp.txt     <span class="token comment"># 上述功能只能替换每行的第一个, 使用"g"可替换所有</span>
+<span class="token function">sed</span> <span class="token parameter variable">-n</span> <span class="token string">'s/linux/unix/gIp'</span> tmp.txt   <span class="token comment"># 全局替换, 忽略大小写, 打印最终结果</span>
+<span class="token function">sed</span> <span class="token parameter variable">-n</span> <span class="token string">'s2linux2unix2gIp'</span> tmp.txt   <span class="token comment"># 全局替换, 忽略大小写, 打印最终结果 (此处用数字2表示分隔, 其实用什么来分隔都可以, 只要是保证前后都使用该分隔即可)</span>
+</code></pre><h5 id="215-awk">2.15. awk </h5>
+<p>功能：与grep，sed不一样，awk以列为单位操作。<br>
+假设有文本123.txt，其中内容为：</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>    I am xiaoming
+    I am from Chinese
+    what about you ?
+    1 4 3 7 5
+</code></pre><p>用法如下：</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">awk</span> <span class="token string">'{print $1}'</span> <span class="token number">123</span>.txt                    <span class="token comment"># 打印第1列 (I I what 1)</span>
+<span class="token function">awk</span> <span class="token string">'{print $NF}'</span> <span class="token number">123</span>.txt                   <span class="token comment"># 打印最后1列 (xiaoming Chinese ? 5)</span>
+<span class="token function">awk</span> <span class="token string">'{print $1,$NF}'</span> <span class="token number">123</span>.txt                <span class="token comment"># 打印第1列和最后1列</span>
+<span class="token function">awk</span> <span class="token string">'NR==1'</span> <span class="token number">123</span>.txt                         <span class="token comment"># 取出第1行数据 (I am xiaoming)</span>
+<span class="token function">awk</span> <span class="token string">'NR&gt;1'</span> <span class="token number">123</span>.txt                          <span class="token comment"># 取出第1行以上的数据 (不包括第1行)</span>
+<span class="token function">awk</span> <span class="token string">'NR&gt;=1'</span> <span class="token number">123</span>.txt                         <span class="token comment"># 取出第1行及以上的数据 (包括第1行)。另外还有"&lt;", "&lt;=", 意思类似</span>
+<span class="token function">awk</span> <span class="token string">'NR==4'</span> <span class="token number">123</span>.txt <span class="token operator">|</span> <span class="token function">awk</span> <span class="token string">'{print $2*$3}'</span>   <span class="token comment"># 取出第4行数据, 并计算第2列和第3列的乘积 (4 * 3 = 12)</span>
+<span class="token function">awk</span> <span class="token string">'NR==4{print $2*$3}'</span> <span class="token number">123</span>.txt            <span class="token comment"># 效果同上</span>
+<span class="token function">awk</span> <span class="token string">'{print $1,"xxxxx",$2}'</span> <span class="token number">123</span>.txt         <span class="token comment"># 在第1列和第2列之间加入一段字符串 (","表示空格)</span>
+<span class="token function">awk</span> <span class="token string">'NR&lt;3 &amp;&amp; NR&gt;=1'</span> <span class="token number">123</span>.txt                 <span class="token comment"># 显示第1行和第2行</span>
+<span class="token function">awk</span> <span class="token string">'NR==3 || NR==1'</span> <span class="token number">123</span>.txt                <span class="token comment"># 显示第1行和第3行</span>
+<span class="token function">awk</span> <span class="token string">'NR==3 || NR==1{print $2}'</span> <span class="token number">123</span>.txt      <span class="token comment"># 显示第1行的第2列, 和第3行的第2列</span>
+<span class="token function">awk</span> <span class="token string">'/am/'</span> <span class="token number">123</span>.txt                          <span class="token comment"># 筛选并打印含有"am"字符串的行</span>
+<span class="token function">awk</span> <span class="token parameter variable">-F</span> <span class="token string">' '</span> <span class="token string">'{print $1"-"$2"-"$3}'</span> <span class="token number">123</span>.txt   <span class="token comment"># "-F"指定分隔符为空格, 一个空格表示一列</span>
+<span class="token function">awk</span> <span class="token parameter variable">-F</span> <span class="token string">'/'</span> <span class="token string">'{print $1"-"$2"-"$3}'</span> <span class="token number">123</span>.txt   <span class="token comment"># "-F"指定分隔符为"/", 一个"/"表示一列</span>
+<span class="token function">awk</span> <span class="token parameter variable">-F</span> <span class="token string">'/'</span> <span class="token string">'$2~/^a/'</span> <span class="token number">123</span>.txt                <span class="token comment"># 在第2列中找到含有字符a开头的行 (am和about均满足匹配条件, 打印第1 ~ 3行)</span>
+<span class="token function">awk</span> <span class="token parameter variable">-F</span> <span class="token string">'/'</span> <span class="token string">'$2~/m/'</span> <span class="token number">123</span>.txt                 <span class="token comment"># 在第2列中找到含有字符m的行 (am满足匹配条件, 打印第1 ~ 2行)</span>
+<span class="token function">awk</span> <span class="token parameter variable">-F</span> <span class="token string">'/'</span> <span class="token string">'$2~/^m/'</span> <span class="token number">123</span>.txt                <span class="token comment"># 在第2列中找到含有字符m开头的行 (无任何行满足条件)</span>
+<span class="token function">awk</span> <span class="token parameter variable">-F</span> <span class="token string">'/'</span> <span class="token string">'$2~/m/{print $2}'</span> <span class="token number">123</span>.txt       <span class="token comment"># 在第2列中找到含有字符m的行 (am满足匹配条件, 打印第1 ~ 2行的第2列)</span>
+<span class="token function">awk</span> <span class="token parameter variable">-F</span> <span class="token string">' '</span> <span class="token string">'$4~/e$/'</span> <span class="token number">123</span>.txt                <span class="token comment"># 在第4列中找到含有字符e结尾的行 (打印: i am from Chinese)</span>
+</code></pre><hr>
+<h4 id="3-磁盘命令">3. 磁盘命令 </h4>
+<h5 id="31-mount">3.1. mount </h5>
+<p>功能：挂载磁盘。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">mount</span> /dev/mmc0blk1p2 /boot/rootfs          <span class="token comment"># 挂载mmc0blk1p2设备到其他路径</span>
+<span class="token function">mount</span> <span class="token parameter variable">-t</span> nfs <span class="token number">127</span>:0.0.1:/tmp /mnt            <span class="token comment"># 挂载本地的tmp目录到/mnt路径 (指定类型为NFS服务)</span>
+<span class="token function">mount</span> <span class="token parameter variable">-t</span> vfat /dev/sda1 /mnt/disk           <span class="token comment"># 挂载一个windows FAT32文件系统</span>
+<span class="token function">mount</span> <span class="token parameter variable">-o</span> loop <span class="token number">123</span>.iso /mnt/iso              <span class="token comment"># 挂载一个iso镜像文件</span>
+
+<span class="token comment"># 挂载远程nfs主机的主目录到本地的/mnt下(前提是/home/ubuntu目录允许nfs服务, 详见下文"网络命令-nfs")</span>
+<span class="token function">mount</span> <span class="token parameter variable">-t</span> nfs <span class="token parameter variable">-o</span> nolock,vers<span class="token operator">=</span><span class="token number">3</span> <span class="token number">192.168</span>.253.231:/home/ubuntu /mnt
+</code></pre><h5 id="32-umount">3.2. umount </h5>
+<p>功能：卸载磁盘</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">umount</span> /boot/rootfs         <span class="token comment"># 卸载该路径的挂接</span>
+<span class="token function">umount</span> <span class="token parameter variable">-n</span> /boot/rootfs      <span class="token comment"># 卸载该路径的挂接, 但不写入/etc/mtab文件 (/etc/mtab无法写入时可以成功卸载)</span>
+</code></pre><h5 id="33-df">3.3. df </h5>
+<p>功能：显示分区列表和磁盘占用</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">df</span>                          <span class="token comment"># 显示已挂载的分区列表 (以块的形式显示)</span>
+<span class="token function">df</span> <span class="token parameter variable">-h</span>                       <span class="token comment"># 显示已挂载的分区列表 (1K = 1024bytes)</span>
+<span class="token function">df</span> <span class="token parameter variable">-H</span>                       <span class="token comment"># 显示已挂载的分区列表 (1K = 1000bytes)</span>
+<span class="token function">df</span> <span class="token parameter variable">-a</span>                       <span class="token comment"># 显示所有 (包含虚拟, 重复和无法访问的)</span>
+<span class="token function">df</span> <span class="token parameter variable">-hT</span>                      <span class="token comment"># 同时显示文件系统类型</span>
+<span class="token function">df</span> <span class="token parameter variable">-h</span> <span class="token parameter variable">-t</span> ext4               <span class="token comment"># 只显示指定类型为ext4的文件系统</span>
+</code></pre><h5 id="34-dd">3.4. dd </h5>
+<p>功能：磁盘数据复制。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code>参数：
+    bs                      <span class="token comment"># 一次读写的字节数 (默认: 512字节)</span>
+                            <span class="token comment">#   支持单位:</span>
+                            <span class="token comment">#       c:  1个char</span>
+                            <span class="token comment">#       w:  2个char</span>
+                            <span class="token comment">#       b:  512bytes</span>
+                            <span class="token comment">#       KB: 1000bytes</span>
+                            <span class="token comment">#       K:  1024bytes</span>
+                            <span class="token comment">#       MB: 1000KB</span>
+                            <span class="token comment">#       M:  1024K</span>
+                            <span class="token comment">#       ...</span>
+                            <span class="token comment">#       1KiB = 1K</span>
+                            <span class="token comment">#       1MiB = 1M</span>
+    cbs                     <span class="token comment"># 一次转换的字节数</span>
+    ibs                     <span class="token comment"># 一次读取的字节数 (会被bs覆盖)</span>
+    obs                     <span class="token comment"># 一次写入的字节数 (会被bs覆盖)</span>
+    <span class="token keyword keyword-if">if</span>                      <span class="token comment"># 输入文件</span>
+    of                      <span class="token comment"># 输出文件</span>
+    seek                    <span class="token comment"># 从输出文件的第几个块开始写 (1块 = obs)</span>
+    skip                    <span class="token comment"># 从输入文件的第几个块开始读 (1块 = ibs)</span>
+    iflag                   <span class="token comment"># 读文件时的选项 (输入标志)</span>
+                            <span class="token comment">#   可选:</span>
+                            <span class="token comment">#       append:     追加模式, 隐含了conv=notrunc;</span>
+                            <span class="token comment">#       direct:     使用直接I/O存取模式;</span>
+                            <span class="token comment">#       dsync:      使用同步I/O存取模式</span>
+                            <span class="token comment">#       nonblock:   使用无阻塞I/O存取模式;</span>
+                            <span class="token comment">#       noatime:    不更新访问时间;</span>
+    oflag                   <span class="token comment"># 写文件时的选项 (输出标志); 同iflag</span>
+    count                   <span class="token comment"># 只复制指定数量的输入块</span>
+    conv                    <span class="token comment"># 符号列表, 主要用于文件设置</span>
+                            <span class="token comment">#   常用:</span>
+                            <span class="token comment">#       nocreat:    不要创建输出文件;</span>
+                            <span class="token comment">#       notrunc:    不要截断输出文件</span>
+
+<span class="token comment"># 将1.img烧写到/dev/sda, 从第2个块开始</span>
+<span class="token function">dd</span> <span class="token assign-left variable">iflag</span><span class="token operator">=</span>dsync <span class="token assign-left variable">oflag</span><span class="token operator">=</span>dsync <span class="token assign-left variable">if</span><span class="token operator">=</span><span class="token number">1</span>.img <span class="token assign-left variable">of</span><span class="token operator">=</span>/dev/sda <span class="token assign-left variable">bs</span><span class="token operator">=</span><span class="token number">512</span> <span class="token assign-left variable">seek</span><span class="token operator">=</span><span class="token number">2</span>
+
+<span class="token comment"># 接着上次最后烧录的位置, 追加一个1.txt</span>
+<span class="token function">dd</span> <span class="token assign-left variable">iflag</span><span class="token operator">=</span>dsync <span class="token assign-left variable">conv</span><span class="token operator">=</span>notrunc <span class="token assign-left variable">oflag</span><span class="token operator">=</span>append <span class="token assign-left variable">if</span><span class="token operator">=</span><span class="token number">1</span>.txt <span class="token assign-left variable">of</span><span class="token operator">=</span>/dev/sda
+</code></pre><h5 id="35-mkfs">3.5. mkfs </h5>
+<p>功能：创建文件系统。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">mkfs</span> /dev/sda1                      <span class="token comment"># 在/dev/sda1分区创建一个文件系统</span>
+<span class="token function">mkfs</span> <span class="token parameter variable">-t</span> vfat <span class="token number">32</span> <span class="token parameter variable">-F</span> /dev/sda1        <span class="token comment"># 创建一个FAT32文件系统</span>
+mkfs.vfat <span class="token parameter variable">-F</span> <span class="token number">32</span> <span class="token parameter variable">-n</span> boot /dev/sda1   <span class="token comment"># 格式化为FAT32分区并命名为boot</span>
+mkfs.ext4 <span class="token parameter variable">-L</span> root /dev/sda2         <span class="token comment"># 格式化为ext4分区并命名为root</span>
+</code></pre><h5 id="36-fdisk">3.6. fdisk </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">fdisk</span> <span class="token parameter variable">-l</span>                    <span class="token comment"># 查看磁盘信息</span>
+<span class="token function">fdisk</span> /dev/sda              <span class="token comment"># 进入命令模式, 可格式化和分区</span>
+</code></pre><hr>
+<h4 id="4-网络命令">4. 网络命令 </h4>
+<h5 id="41-ifconfig">4.1. ifconfig </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">ifconfig</span>                    <span class="token comment"># 网络信息查看</span>
+<span class="token function">ifconfig</span> eth0               <span class="token comment"># 显示一个以太网卡的配置</span>
+<span class="token function">ifconfig</span> eth0 up            <span class="token comment"># 启用eth0</span>
+<span class="token function">ifup</span> eth0                   <span class="token comment"># 同上</span>
+<span class="token function">ifconfig</span> eth0 down          <span class="token comment"># 禁用eth0</span>
+<span class="token function">ifdown</span> eth0                 <span class="token comment"># 同上</span>
+dhclient eth0               <span class="token comment"># 以dhcp模式启用eth0</span>
+
+<span class="token comment"># 设置eth0的ip和子网掩码</span>
+<span class="token function">ifconfig</span> eth0 <span class="token number">192.168</span>.253.231 netmask <span class="token number">255.255</span>.255.0
+<span class="token comment"># 添加默认网关</span>
+route <span class="token function">add</span> default gw <span class="token number">192.168</span>.253.1
+</code></pre><h5 id="42-wget">4.2. wget </h5>
+<p>功能：指定网站下载。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token comment"># 指定网站下载xxx</span>
+<span class="token function">wget</span> https://www.xxxx.com/xxx
+</code></pre><h5 id="43-curl">4.3. curl </h5>
+<p>功能：网络请求。</p>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">curl</span> https://www.xxxx.com   <span class="token comment"># 获取请求, 并输出响应内容</span>
+</code></pre><h5 id="44-ssh">4.4. ssh </h5>
+<pre data-role="codeBlock" data-info="shell" class="language-shell shell"><code><span class="token function">ssh</span> <span class="token parameter variable">-T</span> git@github.com       <span class="token comment"># 尝试连接git</span>
+</code></pre>
+      </div>
+      
+      
+    
+    
+    
+    
+    
+    
+  
+    </body></html>
