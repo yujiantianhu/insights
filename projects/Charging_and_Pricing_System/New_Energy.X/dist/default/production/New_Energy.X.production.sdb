@@ -1,0 +1,581 @@
+[p LITE_MODE AUTOSTATIC IEEE_DBL IEEE_FLT PIC14 PICREGULAR PICMID ]
+[d version 1.1 ]
+[d edition pro ]
+[d chip 16F887 ]
+[d frameptr 6 ]
+"10 C:\Program Files (x86)\Microchip\xc8\v2.00\pic\sources\c90\common\sprcadd.c
+[v ___fladd __fladd `(d  1 e 4 0 ]
+"4 C:\Program Files (x86)\Microchip\xc8\v2.00\pic\sources\c90\common\Umul8_16.c
+[v __Umul8_16 _Umul8_16 `(ui  1 e 2 0 ]
+"6 C:\Program Files (x86)\Microchip\xc8\v2.00\pic\sources\c90\pic\__eeprom.c
+[v ___eecpymem __eecpymem `(v  1 e 1 0 ]
+"39
+[v ___memcpyee __memcpyee `(v  1 e 1 0 ]
+"4 D:\Proteus\New_Energy.X\DELAY.c
+[v _Delay Delay `(v  1 e 1 0 ]
+[v i1_Delay Delay `(v  1 e 1 0 ]
+"14
+[v _Delay_21us Delay_21us `(v  1 e 1 0 ]
+"4 D:\Proteus\New_Energy.X\DS1302.c
+[v _PICIO_INITIAL PICIO_INITIAL `(v  1 e 1 0 ]
+"19
+[v _DS1302_CSH DS1302_CSH `(v  1 e 1 0 ]
+"29
+[v _Write_ds1302 Write_ds1302 `(v  1 e 1 0 ]
+[v i1_Write_ds1302 Write_ds1302 `(v  1 e 1 0 ]
+"45
+[v _WRITE_DS1302 WRITE_DS1302 `(v  1 e 1 0 ]
+"56
+[v _Read_ds1302 Read_ds1302 `(uc  1 e 1 0 ]
+[v i1_Read_ds1302 Read_ds1302 `(uc  1 e 1 0 ]
+"73
+[v _READ_DS1302 READ_DS1302 `(uc  1 e 1 0 ]
+[v i1_READ_DS1302 READ_DS1302 `(uc  1 e 1 0 ]
+"85
+[v _READ_TIME READ_TIME `(v  1 e 1 0 ]
+[v i1_READ_TIME READ_TIME `(v  1 e 1 0 ]
+"94
+[v _GetPresentTime GetPresentTime `(v  1 e 1 0 ]
+[v i1_GetPresentTime GetPresentTime `(v  1 e 1 0 ]
+"105
+[v _TIME_COUNTER TIME_COUNTER `(ui  1 e 2 0 ]
+"121
+[v _SECOND_PLUS SECOND_PLUS `(uc  1 e 1 0 ]
+"155
+[v _MINUTE_PLUS MINUTE_PLUS `(uc  1 e 1 0 ]
+"178
+[v _HOUR_PLUS HOUR_PLUS `(uc  1 e 1 0 ]
+"192
+[v _TIME_DEVICE TIME_DEVICE `(v  1 e 1 0 ]
+"248
+[v _clear_count clear_count `(v  1 e 1 0 ]
+"256
+[v _Charging_Consumption Charging_Consumption `(ul  1 e 4 0 ]
+"287
+[v _Full_Check Full_Check `(uc  1 e 1 0 ]
+"4 D:\Proteus\New_Energy.X\LCD.c
+[v _LCD_INITIAL LCD_INITIAL `(v  1 e 1 0 ]
+"23
+[v _LCD_BUSY LCD_BUSY `(v  1 e 1 0 ]
+"33
+[v _LCD_READ LCD_READ `(uc  1 e 1 0 ]
+"53
+[v _LCD_WRITE LCD_WRITE `(v  1 e 1 0 ]
+"64
+[v _LCD_WRITE_4 LCD_WRITE_4 `(v  1 e 1 0 ]
+"82
+[v _DISP_C DISP_C `(v  1 e 1 0 ]
+"89
+[v _DISP_MENU DISP_MENU `(v  1 e 1 0 ]
+"99
+[v _DISP_PRESENTTIME DISP_PRESENTTIME `(v  1 e 1 0 ]
+"130
+[v _DISP_ENERGY DISP_ENERGY `(v  1 e 1 0 ]
+"35 D:\Proteus\New_Energy.X\main.c
+[v _main main `(v  1 e 1 0 ]
+"130
+[v _isr isr `II(v  1 e 1 0 ]
+"4 D:\Proteus\New_Energy.X\MATH.c
+[v _BCD_CONVER BCD_CONVER `(uc  1 e 1 0 ]
+"16
+[v _BCD BCD `(v  1 e 1 0 ]
+"37
+[v _BCD_CC BCD_CC `(v  1 e 1 0 ]
+"62
+[v _BCD_C BCD_C `(v  1 e 1 0 ]
+"70
+[v _Music_Play Music_Play `(v  1 e 1 0 ]
+"93
+[v _Play_Music Play_Music `(v  1 e 1 0 ]
+"76 D:\Proteus\New_Energy.X/DECLARE.h
+[v _SWW SWW `uc  1 e 1 0 ]
+[v _WW WW `uc  1 e 1 0 ]
+[v _QW QW `uc  1 e 1 0 ]
+[v _BW BW `uc  1 e 1 0 ]
+[v _SW SW `uc  1 e 1 0 ]
+[v _GW GW `uc  1 e 1 0 ]
+"77
+[v _Second Second `uc  1 e 1 0 ]
+[v _Minute Minute `uc  1 e 1 0 ]
+[v _Hour Hour `uc  1 e 1 0 ]
+[v _Day Day `uc  1 e 1 0 ]
+[v _Month Month `uc  1 e 1 0 ]
+"78
+[v _Year Year `ui  1 e 2 0 ]
+"79
+[v _SET_KEY SET_KEY `uc  1 e 1 0 ]
+[v _TIME_KEY TIME_KEY `uc  1 e 1 0 ]
+[v __KEY _KEY `uc  1 e 1 0 ]
+"80
+[v _First_power_output First_power_output `uc  1 e 1 0 ]
+[v _Second_power_output Second_power_output `uc  1 e 1 0 ]
+[v _Third_power_output Third_power_output `uc  1 e 1 0 ]
+"81
+[v _timer_store timer_store `uc  1 e 1 0 ]
+"83
+[v _P2 P2 `uc  1 e 1 0 ]
+"84
+[v _x x `ui  1 e 2 0 ]
+"86
+[v _DD DD `[16]uc  1 e 16 0 ]
+"87
+[v _AA AA `[16]uc  1 e 16 0 ]
+"88
+[v _timer_counter timer_counter `[3]ui  1 e 6 0 ]
+"89
+[v _present_cost present_cost `[3]ul  1 e 12 0 ]
+"90
+[v _second_store second_store `[3]uc  1 e 3 0 ]
+[v _minute_store minute_store `[3]uc  1 e 3 0 ]
+[v _hour_store hour_store `[3]uc  1 e 3 0 ]
+[v _second_counter second_counter `[3]uc  1 e 3 0 ]
+[v _minute_counter minute_counter `[3]uc  1 e 3 0 ]
+[v _hour_counter hour_counter `[3]uc  1 e 3 0 ]
+"91
+[v _count count `[12]ui  1 e 24 0 ]
+"92
+[v _MENU0 MENU0 `DC[1][17]uc  1 e 17 0 ]
+"96
+[v _MENU1 MENU1 `DC[1][17]uc  1 e 17 0 ]
+"100
+[v _MENU2 MENU2 `DC[1][17]uc  1 e 17 0 ]
+"104
+[v _MENU3 MENU3 `DC[1][17]uc  1 e 17 0 ]
+"108
+[v _MENU4 MENU4 `DC[1][17]uc  1 e 17 0 ]
+"112
+[v _MENU5 MENU5 `DC[1][17]uc  1 e 17 0 ]
+"117
+[v _CEF_PR2 CEF_PR2 `DC[12]uc  1 e 12 0 ]
+"119
+[v _CEF_X CEF_X `DC[12]uc  1 e 12 0 ]
+"121
+[v _OPEN_PR2 OPEN_PR2 `DC[12]uc  1 e 12 0 ]
+"123
+[v _OPEN_X OPEN_X `DC[12]ui  1 e 24 0 ]
+"125
+[v _OPEN_DY OPEN_DY `DC[13]uc  1 e 13 0 ]
+"228 C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h
+[v _PORTB PORTB `VEuc  1 e 1 @6 ]
+"290
+[v _PORTC PORTC `VEuc  1 e 1 @7 ]
+"352
+[v _PORTD PORTD `VEuc  1 e 1 @8 ]
+"459
+[v _INTCON INTCON `VEuc  1 e 1 @11 ]
+"772
+[v _T2CON T2CON `VEuc  1 e 1 @18 ]
+"927
+[v _CCPR1L CCPR1L `VEuc  1 e 1 @21 ]
+"941
+[v _CCP1CON CCP1CON `VEuc  1 e 1 @23 ]
+"1416
+[v _TRISA TRISA `VEuc  1 e 1 @133 ]
+"1478
+[v _TRISB TRISB `VEuc  1 e 1 @134 ]
+"1540
+[v _TRISC TRISC `VEuc  1 e 1 @135 ]
+"1602
+[v _TRISD TRISD `VEuc  1 e 1 @136 ]
+"2041
+[v _PR2 PR2 `VEuc  1 e 1 @146 ]
+"2416
+[v _IOCB IOCB `VEuc  1 e 1 @150 ]
+"3387
+[v _ANSEL ANSEL `VEuc  1 e 1 @392 ]
+"3449
+[v _ANSELH ANSELH `VEuc  1 e 1 @393 ]
+"4106
+[v _RB1 RB1 `VEb  1 e 0 @49 ]
+"4109
+[v _RB2 RB2 `VEb  1 e 0 @50 ]
+"4115
+[v _RB4 RB4 `VEb  1 e 0 @52 ]
+"4118
+[v _RB5 RB5 `VEb  1 e 0 @53 ]
+"4130
+[v _RBIF RBIF `VEb  1 e 0 @88 ]
+"4139
+[v _RC2 RC2 `VEb  1 e 0 @58 ]
+"4142
+[v _RC3 RC3 `VEb  1 e 0 @59 ]
+"4145
+[v _RC4 RC4 `VEb  1 e 0 @60 ]
+"4148
+[v _RC5 RC5 `VEb  1 e 0 @61 ]
+"4193
+[v _RD4 RD4 `VEb  1 e 0 @68 ]
+"4196
+[v _RD5 RD5 `VEb  1 e 0 @69 ]
+"4199
+[v _RD6 RD6 `VEb  1 e 0 @70 ]
+"4454
+[v _TRISC2 TRISC2 `VEb  1 e 0 @1082 ]
+"4463
+[v _TRISC5 TRISC5 `VEb  1 e 0 @1085 ]
+"35 D:\Proteus\New_Energy.X\main.c
+[v _main main `(v  1 e 1 0 ]
+{
+"37
+[v main@k k `uc  1 a 1 45 ]
+"127
+} 0
+"248 D:\Proteus\New_Energy.X\DS1302.c
+[v _clear_count clear_count `(v  1 e 1 0 ]
+{
+[v clear_count@R1 R1 `uc  1 a 1 wreg ]
+[v clear_count@R1 R1 `uc  1 a 1 wreg ]
+"250
+[v clear_count@R1 R1 `uc  1 a 1 2 ]
+"255
+} 0
+"192
+[v _TIME_DEVICE TIME_DEVICE `(v  1 e 1 0 ]
+{
+"195
+[v TIME_DEVICE@LI0 LI0 `ui  1 a 2 16 ]
+[v TIME_DEVICE@LI2 LI2 `ui  1 a 2 14 ]
+[v TIME_DEVICE@LI1 LI1 `ui  1 a 2 12 ]
+[v TIME_DEVICE@LI3 LI3 `ui  1 a 2 10 ]
+"192
+[v TIME_DEVICE@R1 R1 `i  1 p 2 5 ]
+[v TIME_DEVICE@vehicle_type vehicle_type `uc  1 p 1 7 ]
+"247
+} 0
+"105
+[v _TIME_COUNTER TIME_COUNTER `(ui  1 e 2 0 ]
+{
+"107
+[v TIME_COUNTER@R3 R3 `i  1 a 2 5 ]
+[v TIME_COUNTER@R2 R2 `uc  1 a 1 8 ]
+[v TIME_COUNTER@R1 R1 `uc  1 a 1 7 ]
+"105
+[v TIME_COUNTER@R4 R4 `i  1 p 2 0 ]
+[v TIME_COUNTER@R5 R5 `uc  1 p 1 2 ]
+[v TIME_COUNTER@R6 R6 `uc  1 p 1 3 ]
+"120
+} 0
+"121
+[v _SECOND_PLUS SECOND_PLUS `(uc  1 e 1 0 ]
+{
+[v SECOND_PLUS@R1 R1 `uc  1 a 1 wreg ]
+"123
+[v SECOND_PLUS@R3 R3 `uc  1 a 1 8 ]
+"121
+[v SECOND_PLUS@R1 R1 `uc  1 a 1 wreg ]
+[v SECOND_PLUS@R2 R2 `uc  1 p 1 5 ]
+"124
+[v SECOND_PLUS@R1 R1 `uc  1 a 1 7 ]
+"154
+} 0
+"85
+[v _READ_TIME READ_TIME `(v  1 e 1 0 ]
+{
+"93
+} 0
+"73
+[v _READ_DS1302 READ_DS1302 `(uc  1 e 1 0 ]
+{
+[v READ_DS1302@addr addr `uc  1 a 1 wreg ]
+"75
+[v READ_DS1302@data data `uc  1 a 1 5 ]
+"73
+[v READ_DS1302@addr addr `uc  1 a 1 wreg ]
+"76
+[v READ_DS1302@addr addr `uc  1 a 1 4 ]
+"84
+} 0
+"56
+[v _Read_ds1302 Read_ds1302 `(uc  1 e 1 0 ]
+{
+"58
+[v Read_ds1302@i i `uc  1 a 1 2 ]
+[v Read_ds1302@data data `uc  1 a 1 1 ]
+"72
+} 0
+"93 D:\Proteus\New_Energy.X\MATH.c
+[v _Play_Music Play_Music `(v  1 e 1 0 ]
+{
+"109
+} 0
+"4 D:\Proteus\New_Energy.X\DS1302.c
+[v _PICIO_INITIAL PICIO_INITIAL `(v  1 e 1 0 ]
+{
+"18
+} 0
+"70 D:\Proteus\New_Energy.X\MATH.c
+[v _Music_Play Music_Play `(v  1 e 1 0 ]
+{
+[v Music_Play@a a `uc  1 a 1 wreg ]
+[v Music_Play@a a `uc  1 a 1 wreg ]
+"72
+[v Music_Play@a a `uc  1 a 1 8 ]
+"92
+} 0
+"155 D:\Proteus\New_Energy.X\DS1302.c
+[v _MINUTE_PLUS MINUTE_PLUS `(uc  1 e 1 0 ]
+{
+[v MINUTE_PLUS@R1 R1 `uc  1 a 1 wreg ]
+"157
+[v MINUTE_PLUS@R3 R3 `uc  1 a 1 8 ]
+"155
+[v MINUTE_PLUS@R1 R1 `uc  1 a 1 wreg ]
+[v MINUTE_PLUS@R2 R2 `uc  1 p 1 5 ]
+"158
+[v MINUTE_PLUS@R1 R1 `uc  1 a 1 7 ]
+"177
+} 0
+"4 D:\Proteus\New_Energy.X\LCD.c
+[v _LCD_INITIAL LCD_INITIAL `(v  1 e 1 0 ]
+{
+"22
+} 0
+"4 D:\Proteus\New_Energy.X\DELAY.c
+[v _Delay Delay `(v  1 e 1 0 ]
+{
+"6
+[v Delay@j j `ui  1 a 2 3 ]
+"7
+[v Delay@k k `uc  1 a 1 5 ]
+"4
+[v Delay@n n `ui  1 p 2 0 ]
+"13
+} 0
+"178 D:\Proteus\New_Energy.X\DS1302.c
+[v _HOUR_PLUS HOUR_PLUS `(uc  1 e 1 0 ]
+{
+[v HOUR_PLUS@R2 R2 `uc  1 a 1 wreg ]
+"180
+[v HOUR_PLUS@R3 R3 `uc  1 a 1 7 ]
+"178
+[v HOUR_PLUS@R2 R2 `uc  1 a 1 wreg ]
+"181
+[v HOUR_PLUS@R2 R2 `uc  1 a 1 6 ]
+"191
+} 0
+"4 D:\Proteus\New_Energy.X\MATH.c
+[v _BCD_CONVER BCD_CONVER `(uc  1 e 1 0 ]
+{
+[v BCD_CONVER@k k `uc  1 a 1 wreg ]
+"6
+[v BCD_CONVER@R2 R2 `uc  1 a 1 3 ]
+[v BCD_CONVER@R1 R1 `uc  1 a 1 2 ]
+"4
+[v BCD_CONVER@k k `uc  1 a 1 wreg ]
+"7
+[v BCD_CONVER@k k `uc  1 a 1 4 ]
+"15
+} 0
+"94 D:\Proteus\New_Energy.X\DS1302.c
+[v _GetPresentTime GetPresentTime `(v  1 e 1 0 ]
+{
+"104
+} 0
+"287
+[v _Full_Check Full_Check `(uc  1 e 1 0 ]
+{
+[v Full_Check@i i `uc  1 a 1 wreg ]
+"289
+[v Full_Check@j j `uc  1 a 1 5 ]
+[v Full_Check@k k `uc  1 a 1 4 ]
+"287
+[v Full_Check@i i `uc  1 a 1 wreg ]
+"290
+[v Full_Check@i i `uc  1 a 1 3 ]
+"301
+} 0
+"19
+[v _DS1302_CSH DS1302_CSH `(v  1 e 1 0 ]
+{
+"28
+} 0
+"45
+[v _WRITE_DS1302 WRITE_DS1302 `(v  1 e 1 0 ]
+{
+[v WRITE_DS1302@addr addr `uc  1 a 1 wreg ]
+[v WRITE_DS1302@addr addr `uc  1 a 1 wreg ]
+[v WRITE_DS1302@data data `uc  1 p 1 3 ]
+"47
+[v WRITE_DS1302@addr addr `uc  1 a 1 4 ]
+"55
+} 0
+"29
+[v _Write_ds1302 Write_ds1302 `(v  1 e 1 0 ]
+{
+[v Write_ds1302@data data `uc  1 a 1 wreg ]
+"31
+[v Write_ds1302@i i `uc  1 a 1 2 ]
+"29
+[v Write_ds1302@data data `uc  1 a 1 wreg ]
+"32
+[v Write_ds1302@data data `uc  1 a 1 1 ]
+"44
+} 0
+"99 D:\Proteus\New_Energy.X\LCD.c
+[v _DISP_PRESENTTIME DISP_PRESENTTIME `(v  1 e 1 0 ]
+{
+"129
+} 0
+"62 D:\Proteus\New_Energy.X\MATH.c
+[v _BCD_C BCD_C `(v  1 e 1 0 ]
+{
+[v BCD_C@R1 R1 `ui  1 p 2 0 ]
+"69
+} 0
+"130 D:\Proteus\New_Energy.X\LCD.c
+[v _DISP_ENERGY DISP_ENERGY `(v  1 e 1 0 ]
+{
+[v DISP_ENERGY@R1 R1 `uc  1 a 1 wreg ]
+[v DISP_ENERGY@R1 R1 `uc  1 a 1 wreg ]
+"132
+[v DISP_ENERGY@R1 R1 `uc  1 a 1 16 ]
+"159
+} 0
+"89
+[v _DISP_MENU DISP_MENU `(v  1 e 1 0 ]
+{
+[v DISP_MENU@A A `*.24DCuc  1 a 1 wreg ]
+"91
+[v DISP_MENU@J J `uc  1 a 1 2 ]
+[v DISP_MENU@I I `uc  1 a 1 1 ]
+"89
+[v DISP_MENU@A A `*.24DCuc  1 a 1 wreg ]
+"92
+[v DISP_MENU@A A `*.24DCuc  1 a 1 3 ]
+"98
+} 0
+"82
+[v _DISP_C DISP_C `(v  1 e 1 0 ]
+{
+[v DISP_C@line line `uc  1 a 1 wreg ]
+"84
+[v DISP_C@I I `uc  1 a 1 12 ]
+"82
+[v DISP_C@line line `uc  1 a 1 wreg ]
+"85
+[v DISP_C@line line `uc  1 a 1 11 ]
+"88
+} 0
+"53
+[v _LCD_WRITE LCD_WRITE `(v  1 e 1 0 ]
+{
+[v LCD_WRITE@R1 R1 `uc  1 a 1 wreg ]
+"55
+[v LCD_WRITE@R2 R2 `uc  1 a 1 9 ]
+"53
+[v LCD_WRITE@R1 R1 `uc  1 a 1 wreg ]
+[v LCD_WRITE@FLAG FLAG `uc  1 p 1 5 ]
+"56
+[v LCD_WRITE@R1 R1 `uc  1 a 1 8 ]
+"63
+} 0
+"64
+[v _LCD_WRITE_4 LCD_WRITE_4 `(v  1 e 1 0 ]
+{
+[v LCD_WRITE_4@R1 R1 `uc  1 a 1 wreg ]
+[v LCD_WRITE_4@R1 R1 `uc  1 a 1 wreg ]
+[v LCD_WRITE_4@FLAG FLAG `uc  1 p 1 0 ]
+"66
+[v LCD_WRITE_4@R1 R1 `uc  1 a 1 1 ]
+"81
+} 0
+"23
+[v _LCD_BUSY LCD_BUSY `(v  1 e 1 0 ]
+{
+"25
+[v LCD_BUSY@R1 R1 `uc  1 a 1 4 ]
+"32
+} 0
+"33
+[v _LCD_READ LCD_READ `(uc  1 e 1 0 ]
+{
+"35
+[v LCD_READ@R1 R1 `uc  1 a 1 2 ]
+"52
+} 0
+"14 D:\Proteus\New_Energy.X\DELAY.c
+[v _Delay_21us Delay_21us `(v  1 e 1 0 ]
+{
+[v Delay_21us@n n `uc  1 a 1 wreg ]
+[v Delay_21us@n n `uc  1 a 1 wreg ]
+[v Delay_21us@n n `uc  1 a 1 0 ]
+"20
+} 0
+"37 D:\Proteus\New_Energy.X\MATH.c
+[v _BCD_CC BCD_CC `(v  1 e 1 0 ]
+{
+[v BCD_CC@R1 R1 `ul  1 p 4 0 ]
+"61
+} 0
+"16
+[v _BCD BCD `(v  1 e 1 0 ]
+{
+[v BCD@R1 R1 `ui  1 p 2 0 ]
+"36
+} 0
+"256 D:\Proteus\New_Energy.X\DS1302.c
+[v _Charging_Consumption Charging_Consumption `(ul  1 e 4 0 ]
+{
+[v Charging_Consumption@vehicle_type vehicle_type `uc  1 a 1 wreg ]
+"258
+[v Charging_Consumption@LI0 LI0 `ul  1 a 4 37 ]
+[v Charging_Consumption@LI2 LI2 `ul  1 a 4 33 ]
+[v Charging_Consumption@LI1 LI1 `ul  1 a 4 29 ]
+[v Charging_Consumption@LI3 LI3 `ul  1 a 4 25 ]
+[v Charging_Consumption@R2 R2 `ul  1 a 4 20 ]
+"256
+[v Charging_Consumption@vehicle_type vehicle_type `uc  1 a 1 wreg ]
+"259
+[v Charging_Consumption@vehicle_type vehicle_type `uc  1 a 1 24 ]
+"286
+} 0
+"130 D:\Proteus\New_Energy.X\main.c
+[v _isr isr `II(v  1 e 1 0 ]
+{
+"174
+} 0
+"85 D:\Proteus\New_Energy.X\DS1302.c
+[v i1_READ_TIME READ_TIME `(v  1 e 1 0 ]
+{
+"93
+} 0
+"73
+[v i1_READ_DS1302 READ_DS1302 `(uc  1 e 1 0 ]
+{
+[v i1READ_DS1302@addr addr `uc  1 a 1 wreg ]
+[v i1READ_DS1302@data READ_DS1302 `uc  1 a 1 5 ]
+[v i1READ_DS1302@addr addr `uc  1 a 1 wreg ]
+"76
+[v i1READ_DS1302@addr addr `uc  1 a 1 4 ]
+"84
+} 0
+"29
+[v i1_Write_ds1302 Write_ds1302 `(v  1 e 1 0 ]
+{
+[v i1Write_ds1302@data data `uc  1 a 1 wreg ]
+[v i1Write_ds1302@i Write_ds1302 `uc  1 a 1 2 ]
+[v i1Write_ds1302@data data `uc  1 a 1 wreg ]
+"32
+[v i1Write_ds1302@data data `uc  1 a 1 1 ]
+"44
+} 0
+"56
+[v i1_Read_ds1302 Read_ds1302 `(uc  1 e 1 0 ]
+{
+[v i1Read_ds1302@i Read_ds1302 `uc  1 a 1 2 ]
+[v i1Read_ds1302@data Read_ds1302 `uc  1 a 1 1 ]
+"72
+} 0
+"94
+[v i1_GetPresentTime GetPresentTime `(v  1 e 1 0 ]
+{
+"104
+} 0
+"4 D:\Proteus\New_Energy.X\DELAY.c
+[v i1_Delay Delay `(v  1 e 1 0 ]
+{
+[v i1Delay@j Delay `ui  1 a 2 3 ]
+[v i1Delay@k Delay `uc  1 a 1 5 ]
+[v i1Delay@n n `ui  1 p 2 0 ]
+"13
+} 0

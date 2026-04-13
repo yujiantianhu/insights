@@ -1,0 +1,1807 @@
+Version 4.0 HI-TECH Software Intermediate Code
+"3387 C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 3387: extern volatile unsigned char ANSEL __attribute__((address(0x188)));
+[v _ANSEL `Vuc ~T0 @X0 0 e@392 ]
+"3449
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 3449: extern volatile unsigned char ANSELH __attribute__((address(0x189)));
+[v _ANSELH `Vuc ~T0 @X0 0 e@393 ]
+"1416
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1416: extern volatile unsigned char TRISA __attribute__((address(0x085)));
+[v _TRISA `Vuc ~T0 @X0 0 e@133 ]
+"1602
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1602: extern volatile unsigned char TRISD __attribute__((address(0x088)));
+[v _TRISD `Vuc ~T0 @X0 0 e@136 ]
+"1478
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1478: extern volatile unsigned char TRISB __attribute__((address(0x086)));
+[v _TRISB `Vuc ~T0 @X0 0 e@134 ]
+"1540
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1540: extern volatile unsigned char TRISC __attribute__((address(0x087)));
+[v _TRISC `Vuc ~T0 @X0 0 e@135 ]
+"290
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 290: extern volatile unsigned char PORTC __attribute__((address(0x007)));
+[v _PORTC `Vuc ~T0 @X0 0 e@7 ]
+"459
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 459: extern volatile unsigned char INTCON __attribute__((address(0x00B)));
+[v _INTCON `Vuc ~T0 @X0 0 e@11 ]
+"2416
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 2416: extern volatile unsigned char IOCB __attribute__((address(0x096)));
+[v _IOCB `Vuc ~T0 @X0 0 e@150 ]
+"228
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 228: extern volatile unsigned char PORTB __attribute__((address(0x006)));
+[v _PORTB `Vuc ~T0 @X0 0 e@6 ]
+"4130
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 4130: extern volatile __bit RBIF __attribute__((address(0x58)));
+[v _RBIF `Vb ~T0 @X0 0 e@88 ]
+"38 ./DECLARE.h
+[; ;./DECLARE.h: 38:     void WRITE_DS1302(char addr,char data);
+[v _WRITE_DS1302 `(v ~T0 @X0 0 ef2`uc`uc ]
+"4463 C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 4463: extern volatile __bit TRISC5 __attribute__((address(0x43D)));
+[v _TRISC5 `Vb ~T0 @X0 0 e@1085 ]
+"4145
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 4145: extern volatile __bit RC4 __attribute__((address(0x3C)));
+[v _RC4 `Vb ~T0 @X0 0 e@60 ]
+"31 C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic.h
+[v ___nop `(v ~T0 @X0 0 ef ]
+[p i ___nop ]
+"4148 C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 4148: extern volatile __bit RC5 __attribute__((address(0x3D)));
+[v _RC5 `Vb ~T0 @X0 0 e@61 ]
+"4142
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 4142: extern volatile __bit RC3 __attribute__((address(0x3B)));
+[v _RC3 `Vb ~T0 @X0 0 e@59 ]
+"22 ./DECLARE.h
+[; ;./DECLARE.h: 22:     char BCD_CONVER(char k);
+[v _BCD_CONVER `(uc ~T0 @X0 0 ef1`uc ]
+"54 C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 54: __asm("INDF equ 00h");
+[; <" INDF equ 00h ;# ">
+"61
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 61: __asm("TMR0 equ 01h");
+[; <" TMR0 equ 01h ;# ">
+"68
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 68: __asm("PCL equ 02h");
+[; <" PCL equ 02h ;# ">
+"75
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 75: __asm("STATUS equ 03h");
+[; <" STATUS equ 03h ;# ">
+"161
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 161: __asm("FSR equ 04h");
+[; <" FSR equ 04h ;# ">
+"168
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 168: __asm("PORTA equ 05h");
+[; <" PORTA equ 05h ;# ">
+"230
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 230: __asm("PORTB equ 06h");
+[; <" PORTB equ 06h ;# ">
+"292
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 292: __asm("PORTC equ 07h");
+[; <" PORTC equ 07h ;# ">
+"354
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 354: __asm("PORTD equ 08h");
+[; <" PORTD equ 08h ;# ">
+"416
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 416: __asm("PORTE equ 09h");
+[; <" PORTE equ 09h ;# ">
+"454
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 454: __asm("PCLATH equ 0Ah");
+[; <" PCLATH equ 0Ah ;# ">
+"461
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 461: __asm("INTCON equ 0Bh");
+[; <" INTCON equ 0Bh ;# ">
+"539
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 539: __asm("PIR1 equ 0Ch");
+[; <" PIR1 equ 0Ch ;# ">
+"595
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 595: __asm("PIR2 equ 0Dh");
+[; <" PIR2 equ 0Dh ;# ">
+"652
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 652: __asm("TMR1 equ 0Eh");
+[; <" TMR1 equ 0Eh ;# ">
+"659
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 659: __asm("TMR1L equ 0Eh");
+[; <" TMR1L equ 0Eh ;# ">
+"666
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 666: __asm("TMR1H equ 0Fh");
+[; <" TMR1H equ 0Fh ;# ">
+"673
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 673: __asm("T1CON equ 010h");
+[; <" T1CON equ 010h ;# ">
+"767
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 767: __asm("TMR2 equ 011h");
+[; <" TMR2 equ 011h ;# ">
+"774
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 774: __asm("T2CON equ 012h");
+[; <" T2CON equ 012h ;# ">
+"845
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 845: __asm("SSPBUF equ 013h");
+[; <" SSPBUF equ 013h ;# ">
+"852
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 852: __asm("SSPCON equ 014h");
+[; <" SSPCON equ 014h ;# ">
+"922
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 922: __asm("CCPR1 equ 015h");
+[; <" CCPR1 equ 015h ;# ">
+"929
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 929: __asm("CCPR1L equ 015h");
+[; <" CCPR1L equ 015h ;# ">
+"936
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 936: __asm("CCPR1H equ 016h");
+[; <" CCPR1H equ 016h ;# ">
+"943
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 943: __asm("CCP1CON equ 017h");
+[; <" CCP1CON equ 017h ;# ">
+"1040
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1040: __asm("RCSTA equ 018h");
+[; <" RCSTA equ 018h ;# ">
+"1135
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1135: __asm("TXREG equ 019h");
+[; <" TXREG equ 019h ;# ">
+"1142
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1142: __asm("RCREG equ 01Ah");
+[; <" RCREG equ 01Ah ;# ">
+"1149
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1149: __asm("CCPR2 equ 01Bh");
+[; <" CCPR2 equ 01Bh ;# ">
+"1156
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1156: __asm("CCPR2L equ 01Bh");
+[; <" CCPR2L equ 01Bh ;# ">
+"1163
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1163: __asm("CCPR2H equ 01Ch");
+[; <" CCPR2H equ 01Ch ;# ">
+"1170
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1170: __asm("CCP2CON equ 01Dh");
+[; <" CCP2CON equ 01Dh ;# ">
+"1240
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1240: __asm("ADRESH equ 01Eh");
+[; <" ADRESH equ 01Eh ;# ">
+"1247
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1247: __asm("ADCON0 equ 01Fh");
+[; <" ADCON0 equ 01Fh ;# ">
+"1348
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1348: __asm("OPTION_REG equ 081h");
+[; <" OPTION_REG equ 081h ;# ">
+"1418
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1418: __asm("TRISA equ 085h");
+[; <" TRISA equ 085h ;# ">
+"1480
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1480: __asm("TRISB equ 086h");
+[; <" TRISB equ 086h ;# ">
+"1542
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1542: __asm("TRISC equ 087h");
+[; <" TRISC equ 087h ;# ">
+"1604
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1604: __asm("TRISD equ 088h");
+[; <" TRISD equ 088h ;# ">
+"1666
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1666: __asm("TRISE equ 089h");
+[; <" TRISE equ 089h ;# ">
+"1704
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1704: __asm("PIE1 equ 08Ch");
+[; <" PIE1 equ 08Ch ;# ">
+"1760
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1760: __asm("PIE2 equ 08Dh");
+[; <" PIE2 equ 08Dh ;# ">
+"1817
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1817: __asm("PCON equ 08Eh");
+[; <" PCON equ 08Eh ;# ">
+"1864
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1864: __asm("OSCCON equ 08Fh");
+[; <" OSCCON equ 08Fh ;# ">
+"1929
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1929: __asm("OSCTUNE equ 090h");
+[; <" OSCTUNE equ 090h ;# ">
+"1981
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 1981: __asm("SSPCON2 equ 091h");
+[; <" SSPCON2 equ 091h ;# ">
+"2043
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 2043: __asm("PR2 equ 092h");
+[; <" PR2 equ 092h ;# ">
+"2050
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 2050: __asm("SSPADD equ 093h");
+[; <" SSPADD equ 093h ;# ">
+"2057
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 2057: __asm("SSPMSK equ 093h");
+[; <" SSPMSK equ 093h ;# ">
+"2062
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 2062: __asm("MSK equ 093h");
+[; <" MSK equ 093h ;# ">
+"2179
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 2179: __asm("SSPSTAT equ 094h");
+[; <" SSPSTAT equ 094h ;# ">
+"2348
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 2348: __asm("WPUB equ 095h");
+[; <" WPUB equ 095h ;# ">
+"2418
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 2418: __asm("IOCB equ 096h");
+[; <" IOCB equ 096h ;# ">
+"2488
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 2488: __asm("VRCON equ 097h");
+[; <" VRCON equ 097h ;# ">
+"2558
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 2558: __asm("TXSTA equ 098h");
+[; <" TXSTA equ 098h ;# ">
+"2644
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 2644: __asm("SPBRG equ 099h");
+[; <" SPBRG equ 099h ;# ">
+"2706
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 2706: __asm("SPBRGH equ 09Ah");
+[; <" SPBRGH equ 09Ah ;# ">
+"2776
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 2776: __asm("PWM1CON equ 09Bh");
+[; <" PWM1CON equ 09Bh ;# ">
+"2846
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 2846: __asm("ECCPAS equ 09Ch");
+[; <" ECCPAS equ 09Ch ;# ">
+"2928
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 2928: __asm("PSTRCON equ 09Dh");
+[; <" PSTRCON equ 09Dh ;# ">
+"2972
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 2972: __asm("ADRESL equ 09Eh");
+[; <" ADRESL equ 09Eh ;# ">
+"2979
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 2979: __asm("ADCON1 equ 09Fh");
+[; <" ADCON1 equ 09Fh ;# ">
+"3013
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 3013: __asm("WDTCON equ 0105h");
+[; <" WDTCON equ 0105h ;# ">
+"3066
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 3066: __asm("CM1CON0 equ 0107h");
+[; <" CM1CON0 equ 0107h ;# ">
+"3131
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 3131: __asm("CM2CON0 equ 0108h");
+[; <" CM2CON0 equ 0108h ;# ">
+"3196
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 3196: __asm("CM2CON1 equ 0109h");
+[; <" CM2CON1 equ 0109h ;# ">
+"3247
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 3247: __asm("EEDATA equ 010Ch");
+[; <" EEDATA equ 010Ch ;# ">
+"3252
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 3252: __asm("EEDAT equ 010Ch");
+[; <" EEDAT equ 010Ch ;# ">
+"3259
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 3259: __asm("EEADR equ 010Dh");
+[; <" EEADR equ 010Dh ;# ">
+"3266
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 3266: __asm("EEDATH equ 010Eh");
+[; <" EEDATH equ 010Eh ;# ">
+"3273
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 3273: __asm("EEADRH equ 010Fh");
+[; <" EEADRH equ 010Fh ;# ">
+"3280
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 3280: __asm("SRCON equ 0185h");
+[; <" SRCON equ 0185h ;# ">
+"3337
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 3337: __asm("BAUDCTL equ 0187h");
+[; <" BAUDCTL equ 0187h ;# ">
+"3389
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 3389: __asm("ANSEL equ 0188h");
+[; <" ANSEL equ 0188h ;# ">
+"3451
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 3451: __asm("ANSELH equ 0189h");
+[; <" ANSELH equ 0189h ;# ">
+"3501
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 3501: __asm("EECON1 equ 018Ch");
+[; <" EECON1 equ 018Ch ;# ">
+"3546
+[; ;C:\Program Files (x86)\Microchip\xc8\v2.00\pic\include\pic16f887.h: 3546: __asm("EECON2 equ 018Dh");
+[; <" EECON2 equ 018Dh ;# ">
+"76 ./DECLARE.h
+[; ;./DECLARE.h: 76:     char SWW,WW,QW,BW,SW,GW;
+[v _SWW `uc ~T0 @X0 1 e ]
+[v _WW `uc ~T0 @X0 1 e ]
+[v _QW `uc ~T0 @X0 1 e ]
+[v _BW `uc ~T0 @X0 1 e ]
+[v _SW `uc ~T0 @X0 1 e ]
+[v _GW `uc ~T0 @X0 1 e ]
+"77
+[; ;./DECLARE.h: 77:     char Second,Minute,Hour,Day,Month;
+[v _Second `uc ~T0 @X0 1 e ]
+[v _Minute `uc ~T0 @X0 1 e ]
+[v _Hour `uc ~T0 @X0 1 e ]
+[v _Day `uc ~T0 @X0 1 e ]
+[v _Month `uc ~T0 @X0 1 e ]
+"78
+[; ;./DECLARE.h: 78:     unsigned int Year;
+[v _Year `ui ~T0 @X0 1 e ]
+"79
+[; ;./DECLARE.h: 79:     char SET_KEY,TIME_KEY,_KEY;
+[v _SET_KEY `uc ~T0 @X0 1 e ]
+[v _TIME_KEY `uc ~T0 @X0 1 e ]
+[v __KEY `uc ~T0 @X0 1 e ]
+"80
+[; ;./DECLARE.h: 80:     char First_power_output,Second_power_output,Third_power_output;
+[v _First_power_output `uc ~T0 @X0 1 e ]
+[v _Second_power_output `uc ~T0 @X0 1 e ]
+[v _Third_power_output `uc ~T0 @X0 1 e ]
+"81
+[; ;./DECLARE.h: 81:     char timer_store;
+[v _timer_store `uc ~T0 @X0 1 e ]
+"82
+[; ;./DECLARE.h: 82:     unsigned char P1=0;
+[v _P1 `uc ~T0 @X0 1 e ]
+[i _P1
+-> -> 0 `i `uc
+]
+"83
+[; ;./DECLARE.h: 83:     unsigned char P2=0;
+[v _P2 `uc ~T0 @X0 1 e ]
+[i _P2
+-> -> 0 `i `uc
+]
+"84
+[; ;./DECLARE.h: 84:     unsigned int x=0;
+[v _x `ui ~T0 @X0 1 e ]
+[i _x
+-> -> 0 `i `ui
+]
+"86
+[; ;./DECLARE.h: 86:     char DD[16]={0};
+[v _DD `uc ~T0 @X0 -> 16 `i e ]
+[i _DD
+:U ..
+-> -> 0 `i `uc
+..
+]
+"87
+[; ;./DECLARE.h: 87:     char AA[16]={0};
+[v _AA `uc ~T0 @X0 -> 16 `i e ]
+[i _AA
+:U ..
+-> -> 0 `i `uc
+..
+]
+"88
+[; ;./DECLARE.h: 88:     unsigned int timer_counter[3]={0};
+[v _timer_counter `ui ~T0 @X0 -> 3 `i e ]
+[i _timer_counter
+:U ..
+-> -> 0 `i `ui
+..
+]
+"89
+[; ;./DECLARE.h: 89:     unsigned long present_cost[3]={0};
+[v _present_cost `ul ~T0 @X0 -> 3 `i e ]
+[i _present_cost
+:U ..
+-> -> -> 0 `i `l `ul
+..
+]
+"90
+[; ;./DECLARE.h: 90:     char second_store[3]={0},minute_store[3]={0},hour_store[3]={0},second_counter[3]={0},minute_counter[3]={0},hour_counter[3]={0};
+[v _second_store `uc ~T0 @X0 -> 3 `i e ]
+[i _second_store
+:U ..
+-> -> 0 `i `uc
+..
+]
+[v _minute_store `uc ~T0 @X0 -> 3 `i e ]
+[i _minute_store
+:U ..
+-> -> 0 `i `uc
+..
+]
+[v _hour_store `uc ~T0 @X0 -> 3 `i e ]
+[i _hour_store
+:U ..
+-> -> 0 `i `uc
+..
+]
+[v _second_counter `uc ~T0 @X0 -> 3 `i e ]
+[i _second_counter
+:U ..
+-> -> 0 `i `uc
+..
+]
+[v _minute_counter `uc ~T0 @X0 -> 3 `i e ]
+[i _minute_counter
+:U ..
+-> -> 0 `i `uc
+..
+]
+[v _hour_counter `uc ~T0 @X0 -> 3 `i e ]
+[i _hour_counter
+:U ..
+-> -> 0 `i `uc
+..
+]
+"91
+[; ;./DECLARE.h: 91:     unsigned int count[12]={0};
+[v _count `ui ~T0 @X0 -> 12 `i e ]
+[i _count
+:U ..
+-> -> 0 `i `ui
+..
+]
+[v F1364 `Cuc ~T0 @X0 -> 17 `i t ]
+"92
+[; ;./DECLARE.h: 92:     const char MENU0[1][17]=
+[v _MENU0 `F1364 ~T0 @X0 -> -> 1 `i `ux e ]
+[i _MENU0
+:U ..
+:U ..
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 47 `c
+-> 32 `c
+-> 32 `c
+-> 47 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 0 `c
+..
+..
+]
+[v F1366 `Cuc ~T0 @X0 -> 17 `i t ]
+"96
+[; ;./DECLARE.h: 96:     const char MENU1[1][17]=
+[v _MENU1 `F1366 ~T0 @X0 -> -> 1 `i `ux e ]
+[i _MENU1
+:U ..
+:U ..
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 58 `c
+-> 32 `c
+-> 32 `c
+-> 58 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 0 `c
+..
+..
+]
+[v F1368 `Cuc ~T0 @X0 -> 17 `i t ]
+"100
+[; ;./DECLARE.h: 100:     const char MENU2[1][17]=
+[v _MENU2 `F1368 ~T0 @X0 -> -> 1 `i `ux e ]
+[i _MENU2
+:U ..
+:U ..
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 87 `c
+-> 101 `c
+-> 108 `c
+-> 99 `c
+-> 111 `c
+-> 109 `c
+-> 101 `c
+-> 33 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 0 `c
+..
+..
+]
+[v F1370 `Cuc ~T0 @X0 -> 17 `i t ]
+"104
+[; ;./DECLARE.h: 104:     const char MENU3[1][17]=
+[v _MENU3 `F1370 ~T0 @X0 -> -> 1 `i `ux e ]
+[i _MENU3
+:U ..
+:U ..
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 46 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 0 `c
+..
+..
+]
+[v F1372 `Cuc ~T0 @X0 -> 17 `i t ]
+"108
+[; ;./DECLARE.h: 108:     const char MENU4[1][17]=
+[v _MENU4 `F1372 ~T0 @X0 -> -> 1 `i `ux e ]
+[i _MENU4
+:U ..
+:U ..
+-> 86 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 84 `c
+-> 61 `c
+-> 32 `c
+-> 32 `c
+-> 58 `c
+-> 32 `c
+-> 32 `c
+-> 58 `c
+-> 32 `c
+-> 32 `c
+-> 0 `c
+..
+..
+]
+[v F1374 `Cuc ~T0 @X0 -> 17 `i t ]
+"112
+[; ;./DECLARE.h: 112:     const char MENU5[1][17]=
+[v _MENU5 `F1374 ~T0 @X0 -> -> 1 `i `ux e ]
+[i _MENU5
+:U ..
+:U ..
+-> 86 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 32 `c
+-> 67 `c
+-> 104 `c
+-> 97 `c
+-> 114 `c
+-> 101 `c
+-> 100 `c
+-> 32 `c
+-> 33 `c
+-> 32 `c
+-> 32 `c
+-> 0 `c
+..
+..
+]
+"117
+[; ;./DECLARE.h: 117:     unsigned const char CEF_PR2[12]={94,117,79,117,79,70,79,117,70,79,117,79};
+[v _CEF_PR2 `Cuc ~T0 @X0 -> 12 `i e ]
+[i _CEF_PR2
+:U ..
+-> -> 94 `i `uc
+-> -> 117 `i `uc
+-> -> 79 `i `uc
+-> -> 117 `i `uc
+-> -> 79 `i `uc
+-> -> 70 `i `uc
+-> -> 79 `i `uc
+-> -> 117 `i `uc
+-> -> 70 `i `uc
+-> -> 79 `i `uc
+-> -> 117 `i `uc
+-> -> 79 `i `uc
+..
+]
+"119
+[; ;./DECLARE.h: 119:     unsigned const char CEF_X[12]={190,239,160,239,160,142,160,239,142,160,239,160};
+[v _CEF_X `Cuc ~T0 @X0 -> 12 `i e ]
+[i _CEF_X
+:U ..
+-> -> 190 `i `uc
+-> -> 239 `i `uc
+-> -> 160 `i `uc
+-> -> 239 `i `uc
+-> -> 160 `i `uc
+-> -> 142 `i `uc
+-> -> 160 `i `uc
+-> -> 239 `i `uc
+-> -> 142 `i `uc
+-> -> 160 `i `uc
+-> -> 239 `i `uc
+-> -> 160 `i `uc
+..
+]
+"121
+[; ;./DECLARE.h: 121:     unsigned const char OPEN_PR2[12]={79,89,141,126,94,106,178,158,106,117,188,158,31};
+[v _OPEN_PR2 `Cuc ~T0 @X0 -> 12 `i e ]
+[i _OPEN_PR2
+:U ..
+-> -> 79 `i `uc
+-> -> 89 `i `uc
+-> -> 141 `i `uc
+-> -> 126 `i `uc
+-> -> 94 `i `uc
+-> -> 106 `i `uc
+-> -> 178 `i `uc
+-> -> 158 `i `uc
+-> -> 106 `i `uc
+-> -> 117 `i `uc
+-> -> 188 `i `uc
+-> -> 158 `i `uc
+..
+]
+"123
+[; ;./DECLARE.h: 123:     unsigned const int OPEN_X[12]={160,179,284,253,190,213,358,318,213,239,379,318,64};
+[v _OPEN_X `Cui ~T0 @X0 -> 12 `i e ]
+[i _OPEN_X
+:U ..
+-> -> 160 `i `ui
+-> -> 179 `i `ui
+-> -> 284 `i `ui
+-> -> 253 `i `ui
+-> -> 190 `i `ui
+-> -> 213 `i `ui
+-> -> 358 `i `ui
+-> -> 318 `i `ui
+-> -> 213 `i `ui
+-> -> 239 `i `ui
+-> -> 379 `i `ui
+-> -> 318 `i `ui
+..
+]
+"125
+[; ;./DECLARE.h: 125:     unsigned const char OPEN_DY[13]={150,150,200,250,150,150,200,250,150,150,150,250,250};
+[v _OPEN_DY `Cuc ~T0 @X0 -> 13 `i e ]
+[i _OPEN_DY
+:U ..
+-> -> 150 `i `uc
+-> -> 150 `i `uc
+-> -> 200 `i `uc
+-> -> 250 `i `uc
+-> -> 150 `i `uc
+-> -> 150 `i `uc
+-> -> 200 `i `uc
+-> -> 250 `i `uc
+-> -> 150 `i `uc
+-> -> 150 `i `uc
+-> -> 150 `i `uc
+-> -> 250 `i `uc
+-> -> 250 `i `uc
+..
+]
+"4 DS1302.c
+[; ;DS1302.c: 4: void PICIO_INITIAL(void)
+[v _PICIO_INITIAL `(v ~T0 @X0 1 ef ]
+"5
+[; ;DS1302.c: 5: {
+{
+[e :U _PICIO_INITIAL ]
+[f ]
+"6
+[; ;DS1302.c: 6:     ANSEL=0x00;
+[e = _ANSEL -> -> 0 `i `uc ]
+"7
+[; ;DS1302.c: 7:     ANSELH=0x00;
+[e = _ANSELH -> -> 0 `i `uc ]
+"8
+[; ;DS1302.c: 8:     TRISA=0xD0;
+[e = _TRISA -> -> 208 `i `uc ]
+"9
+[; ;DS1302.c: 9:     TRISD=0x00;
+[e = _TRISD -> -> 0 `i `uc ]
+"10
+[; ;DS1302.c: 10:     TRISB=0xFF;
+[e = _TRISB -> -> 255 `i `uc ]
+"11
+[; ;DS1302.c: 11:     TRISC=0x00;
+[e = _TRISC -> -> 0 `i `uc ]
+"12
+[; ;DS1302.c: 12:     PORTC=0x00;
+[e = _PORTC -> -> 0 `i `uc ]
+"14
+[; ;DS1302.c: 14:     INTCON=0xA8;
+[e = _INTCON -> -> 168 `i `uc ]
+"15
+[; ;DS1302.c: 15:     IOCB=0x36;
+[e = _IOCB -> -> 54 `i `uc ]
+"16
+[; ;DS1302.c: 16:     PORTB=PORTB;
+[e = _PORTB _PORTB ]
+"17
+[; ;DS1302.c: 17:     RBIF=0;
+[e = _RBIF -> -> 0 `i `b ]
+"18
+[; ;DS1302.c: 18: }
+[e :UE 138 ]
+}
+"19
+[; ;DS1302.c: 19: void DS1302_CSH(void)
+[v _DS1302_CSH `(v ~T0 @X0 1 ef ]
+"20
+[; ;DS1302.c: 20: {
+{
+[e :U _DS1302_CSH ]
+[f ]
+"21
+[; ;DS1302.c: 21:     WRITE_DS1302(0x8E,0x00);
+[e ( _WRITE_DS1302 (2 , -> -> 142 `i `uc -> -> 0 `i `uc ]
+"22
+[; ;DS1302.c: 22:     WRITE_DS1302(0x80,0x00);
+[e ( _WRITE_DS1302 (2 , -> -> 128 `i `uc -> -> 0 `i `uc ]
+"23
+[; ;DS1302.c: 23:     WRITE_DS1302(0x82,0x59);
+[e ( _WRITE_DS1302 (2 , -> -> 130 `i `uc -> -> 89 `i `uc ]
+"24
+[; ;DS1302.c: 24:     WRITE_DS1302(0x84,0x10);
+[e ( _WRITE_DS1302 (2 , -> -> 132 `i `uc -> -> 16 `i `uc ]
+"25
+[; ;DS1302.c: 25:     WRITE_DS1302(0x86,0x11);
+[e ( _WRITE_DS1302 (2 , -> -> 134 `i `uc -> -> 17 `i `uc ]
+"26
+[; ;DS1302.c: 26:     WRITE_DS1302(0x88,0x04);
+[e ( _WRITE_DS1302 (2 , -> -> 136 `i `uc -> -> 4 `i `uc ]
+"27
+[; ;DS1302.c: 27:     WRITE_DS1302(0x8C,0x19);
+[e ( _WRITE_DS1302 (2 , -> -> 140 `i `uc -> -> 25 `i `uc ]
+"28
+[; ;DS1302.c: 28: }
+[e :UE 139 ]
+}
+"29
+[; ;DS1302.c: 29: void Write_ds1302(char data)
+[v _Write_ds1302 `(v ~T0 @X0 1 ef1`uc ]
+"30
+[; ;DS1302.c: 30: {
+{
+[e :U _Write_ds1302 ]
+"29
+[; ;DS1302.c: 29: void Write_ds1302(char data)
+[v _data `uc ~T0 @X0 1 r1 ]
+"30
+[; ;DS1302.c: 30: {
+[f ]
+"31
+[; ;DS1302.c: 31:     char i;
+[v _i `uc ~T0 @X0 1 a ]
+"32
+[; ;DS1302.c: 32:     TRISC5=0;
+[e = _TRISC5 -> -> 0 `i `b ]
+"33
+[; ;DS1302.c: 33:     RC4=0;
+[e = _RC4 -> -> 0 `i `b ]
+"34
+[; ;DS1302.c: 34:     __nop();__nop();
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+"35
+[; ;DS1302.c: 35:     for(i=0;i<8;i++)
+{
+[e = _i -> -> 0 `i `uc ]
+[e $ < -> _i `i -> 8 `i 141  ]
+[e $U 142  ]
+[e :U 141 ]
+"36
+[; ;DS1302.c: 36:     {
+{
+"37
+[; ;DS1302.c: 37:         RC5=data&0x01;
+[e = _RC5 -> & -> _data `i -> 1 `i `b ]
+"38
+[; ;DS1302.c: 38:         __nop();__nop();
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+"39
+[; ;DS1302.c: 39:         RC4=1;
+[e = _RC4 -> -> 1 `i `b ]
+"40
+[; ;DS1302.c: 40:         __nop();__nop();
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+"41
+[; ;DS1302.c: 41:         RC4=0;
+[e = _RC4 -> -> 0 `i `b ]
+"42
+[; ;DS1302.c: 42:         data>>=1;
+[e =>> _data -> -> 1 `i `uc ]
+"43
+[; ;DS1302.c: 43:     }
+}
+[e ++ _i -> -> 1 `i `uc ]
+[e $ < -> _i `i -> 8 `i 141  ]
+[e :U 142 ]
+}
+"44
+[; ;DS1302.c: 44: }
+[e :UE 140 ]
+}
+"45
+[; ;DS1302.c: 45: void WRITE_DS1302(char addr,char data)
+[v _WRITE_DS1302 `(v ~T0 @X0 1 ef2`uc`uc ]
+"46
+[; ;DS1302.c: 46: {
+{
+[e :U _WRITE_DS1302 ]
+"45
+[; ;DS1302.c: 45: void WRITE_DS1302(char addr,char data)
+[v _addr `uc ~T0 @X0 1 r1 ]
+[v _data `uc ~T0 @X0 1 r2 ]
+"46
+[; ;DS1302.c: 46: {
+[f ]
+"47
+[; ;DS1302.c: 47:     RC3=0;
+[e = _RC3 -> -> 0 `i `b ]
+"48
+[; ;DS1302.c: 48:     RC4=0;
+[e = _RC4 -> -> 0 `i `b ]
+"49
+[; ;DS1302.c: 49:     RC3=1;
+[e = _RC3 -> -> 1 `i `b ]
+"50
+[; ;DS1302.c: 50:     __nop();__nop();
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+"51
+[; ;DS1302.c: 51:     Write_ds1302(addr);
+[e ( _Write_ds1302 (1 _addr ]
+"52
+[; ;DS1302.c: 52:     Write_ds1302(data);
+[e ( _Write_ds1302 (1 _data ]
+"53
+[; ;DS1302.c: 53:     RC4=1;
+[e = _RC4 -> -> 1 `i `b ]
+"54
+[; ;DS1302.c: 54:     RC3=0;
+[e = _RC3 -> -> 0 `i `b ]
+"55
+[; ;DS1302.c: 55: }
+[e :UE 144 ]
+}
+"56
+[; ;DS1302.c: 56: char Read_ds1302(void)
+[v _Read_ds1302 `(uc ~T0 @X0 1 ef ]
+"57
+[; ;DS1302.c: 57: {
+{
+[e :U _Read_ds1302 ]
+[f ]
+"58
+[; ;DS1302.c: 58:     char i,data;
+[v _i `uc ~T0 @X0 1 a ]
+[v _data `uc ~T0 @X0 1 a ]
+"59
+[; ;DS1302.c: 59:     TRISC5=1;
+[e = _TRISC5 -> -> 1 `i `b ]
+"60
+[; ;DS1302.c: 60:     __nop();__nop();
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+"61
+[; ;DS1302.c: 61:     for(i=0;i<8;i++)
+{
+[e = _i -> -> 0 `i `uc ]
+[e $ < -> _i `i -> 8 `i 146  ]
+[e $U 147  ]
+[e :U 146 ]
+"62
+[; ;DS1302.c: 62:     {
+{
+"63
+[; ;DS1302.c: 63:         data>>=1;
+[e =>> _data -> -> 1 `i `uc ]
+"64
+[; ;DS1302.c: 64:         if(RC5==1)
+[e $ ! == -> _RC5 `i -> 1 `i 149  ]
+"65
+[; ;DS1302.c: 65:             data|=0x80;
+[e =| _data -> -> 128 `i `uc ]
+[e :U 149 ]
+"66
+[; ;DS1302.c: 66:         RC4=1;
+[e = _RC4 -> -> 1 `i `b ]
+"67
+[; ;DS1302.c: 67:         __nop();__nop();
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+"68
+[; ;DS1302.c: 68:         RC4=0;
+[e = _RC4 -> -> 0 `i `b ]
+"69
+[; ;DS1302.c: 69:         __nop();__nop();
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+"70
+[; ;DS1302.c: 70:     }
+}
+[e ++ _i -> -> 1 `i `uc ]
+[e $ < -> _i `i -> 8 `i 146  ]
+[e :U 147 ]
+}
+"71
+[; ;DS1302.c: 71:     return data;
+[e ) _data ]
+[e $UE 145  ]
+"72
+[; ;DS1302.c: 72: }
+[e :UE 145 ]
+}
+"73
+[; ;DS1302.c: 73: char READ_DS1302(char addr)
+[v _READ_DS1302 `(uc ~T0 @X0 1 ef1`uc ]
+"74
+[; ;DS1302.c: 74: {
+{
+[e :U _READ_DS1302 ]
+"73
+[; ;DS1302.c: 73: char READ_DS1302(char addr)
+[v _addr `uc ~T0 @X0 1 r1 ]
+"74
+[; ;DS1302.c: 74: {
+[f ]
+"75
+[; ;DS1302.c: 75:     char data;
+[v _data `uc ~T0 @X0 1 a ]
+"76
+[; ;DS1302.c: 76:     RC3=0;
+[e = _RC3 -> -> 0 `i `b ]
+"77
+[; ;DS1302.c: 77:     RC4=0;
+[e = _RC4 -> -> 0 `i `b ]
+"78
+[; ;DS1302.c: 78:     RC3=1;
+[e = _RC3 -> -> 1 `i `b ]
+"79
+[; ;DS1302.c: 79:     Write_ds1302(addr);
+[e ( _Write_ds1302 (1 _addr ]
+"80
+[; ;DS1302.c: 80:     data=Read_ds1302();
+[e = _data ( _Read_ds1302 ..  ]
+"81
+[; ;DS1302.c: 81:     RC4=1;
+[e = _RC4 -> -> 1 `i `b ]
+"82
+[; ;DS1302.c: 82:     RC3=0;
+[e = _RC3 -> -> 0 `i `b ]
+"83
+[; ;DS1302.c: 83:     return data;
+[e ) _data ]
+[e $UE 150  ]
+"84
+[; ;DS1302.c: 84: }
+[e :UE 150 ]
+}
+"85
+[; ;DS1302.c: 85: void READ_TIME(void)
+[v _READ_TIME `(v ~T0 @X0 1 ef ]
+"86
+[; ;DS1302.c: 86: {
+{
+[e :U _READ_TIME ]
+[f ]
+"87
+[; ;DS1302.c: 87:     AA[0]=READ_DS1302(0x81);
+[e = *U + &U _AA * -> -> -> 0 `i `ui `ux -> -> # *U &U _AA `ui `ux ( _READ_DS1302 (1 -> -> 129 `i `uc ]
+"88
+[; ;DS1302.c: 88:     AA[1]=READ_DS1302(0x83);
+[e = *U + &U _AA * -> -> -> 1 `i `ui `ux -> -> # *U &U _AA `ui `ux ( _READ_DS1302 (1 -> -> 131 `i `uc ]
+"89
+[; ;DS1302.c: 89:     AA[2]=READ_DS1302(0x85);
+[e = *U + &U _AA * -> -> -> 2 `i `ui `ux -> -> # *U &U _AA `ui `ux ( _READ_DS1302 (1 -> -> 133 `i `uc ]
+"90
+[; ;DS1302.c: 90:     AA[4]=READ_DS1302(0x87);
+[e = *U + &U _AA * -> -> -> 4 `i `ui `ux -> -> # *U &U _AA `ui `ux ( _READ_DS1302 (1 -> -> 135 `i `uc ]
+"91
+[; ;DS1302.c: 91:     AA[5]=READ_DS1302(0x89);
+[e = *U + &U _AA * -> -> -> 5 `i `ui `ux -> -> # *U &U _AA `ui `ux ( _READ_DS1302 (1 -> -> 137 `i `uc ]
+"92
+[; ;DS1302.c: 92:     AA[6]=READ_DS1302(0x8D);
+[e = *U + &U _AA * -> -> -> 6 `i `ui `ux -> -> # *U &U _AA `ui `ux ( _READ_DS1302 (1 -> -> 141 `i `uc ]
+"93
+[; ;DS1302.c: 93: }
+[e :UE 151 ]
+}
+"94
+[; ;DS1302.c: 94: void GetPresentTime(void)
+[v _GetPresentTime `(v ~T0 @X0 1 ef ]
+"95
+[; ;DS1302.c: 95: {
+{
+[e :U _GetPresentTime ]
+[f ]
+"96
+[; ;DS1302.c: 96:     Second=AA[0];
+[e = _Second *U + &U _AA * -> -> -> 0 `i `ui `ux -> -> # *U &U _AA `ui `ux ]
+"97
+[; ;DS1302.c: 97:     Minute=AA[1];
+[e = _Minute *U + &U _AA * -> -> -> 1 `i `ui `ux -> -> # *U &U _AA `ui `ux ]
+"98
+[; ;DS1302.c: 98:     Hour=AA[2];
+[e = _Hour *U + &U _AA * -> -> -> 2 `i `ui `ux -> -> # *U &U _AA `ui `ux ]
+"99
+[; ;DS1302.c: 99:     Day=AA[4];
+[e = _Day *U + &U _AA * -> -> -> 4 `i `ui `ux -> -> # *U &U _AA `ui `ux ]
+"100
+[; ;DS1302.c: 100:     Month=AA[5];
+[e = _Month *U + &U _AA * -> -> -> 5 `i `ui `ux -> -> # *U &U _AA `ui `ux ]
+"101
+[; ;DS1302.c: 101:     if(Year==0x0000)
+[e $ ! == _Year -> -> 0 `i `ui 153  ]
+"102
+[; ;DS1302.c: 102:         Year=0x2000;
+[e = _Year -> -> 8192 `i `ui ]
+[e :U 153 ]
+"103
+[; ;DS1302.c: 103:     Year=(Year&0xFF00)|AA[6];
+[e = _Year | & _Year -> 65280 `ui -> *U + &U _AA * -> -> -> 6 `i `ui `ux -> -> # *U &U _AA `ui `ux `ui ]
+"104
+[; ;DS1302.c: 104: }
+[e :UE 152 ]
+}
+"105
+[; ;DS1302.c: 105: unsigned int TIME_COUNTER(int R4,char R5,char R6)
+[v _TIME_COUNTER `(ui ~T0 @X0 1 ef3`i`uc`uc ]
+"106
+[; ;DS1302.c: 106: {
+{
+[e :U _TIME_COUNTER ]
+"105
+[; ;DS1302.c: 105: unsigned int TIME_COUNTER(int R4,char R5,char R6)
+[v _R4 `i ~T0 @X0 1 r1 ]
+[v _R5 `uc ~T0 @X0 1 r2 ]
+[v _R6 `uc ~T0 @X0 1 r3 ]
+"106
+[; ;DS1302.c: 106: {
+[f ]
+"107
+[; ;DS1302.c: 107:     char R1,R2;int R3=0;
+[v _R1 `uc ~T0 @X0 1 a ]
+[v _R2 `uc ~T0 @X0 1 a ]
+[v _R3 `i ~T0 @X0 1 a ]
+[e = _R3 -> 0 `i ]
+"108
+[; ;DS1302.c: 108:     R1=R6;R2=R5;R3=R4;
+[e = _R1 _R6 ]
+[e = _R2 _R5 ]
+[e = _R3 _R4 ]
+"109
+[; ;DS1302.c: 109:     while(R1>0)
+[e $U 155  ]
+[e :U 156 ]
+"110
+[; ;DS1302.c: 110:     {
+{
+"111
+[; ;DS1302.c: 111:         R1--;
+[e -- _R1 -> -> 1 `i `uc ]
+"112
+[; ;DS1302.c: 112:         R2+=60;
+[e =+ _R2 -> -> 60 `i `uc ]
+"113
+[; ;DS1302.c: 113:     }
+}
+[e :U 155 ]
+"109
+[; ;DS1302.c: 109:     while(R1>0)
+[e $ > -> _R1 `i -> 0 `i 156  ]
+[e :U 157 ]
+"114
+[; ;DS1302.c: 114:     while(R2>0)
+[e $U 158  ]
+[e :U 159 ]
+"115
+[; ;DS1302.c: 115:     {
+{
+"116
+[; ;DS1302.c: 116:         R2--;
+[e -- _R2 -> -> 1 `i `uc ]
+"117
+[; ;DS1302.c: 117:         R3+=60;
+[e =+ _R3 -> 60 `i ]
+"118
+[; ;DS1302.c: 118:     }
+}
+[e :U 158 ]
+"114
+[; ;DS1302.c: 114:     while(R2>0)
+[e $ > -> _R2 `i -> 0 `i 159  ]
+[e :U 160 ]
+"119
+[; ;DS1302.c: 119:     return R3;
+[e ) -> _R3 `ui ]
+[e $UE 154  ]
+"120
+[; ;DS1302.c: 120: }
+[e :UE 154 ]
+}
+"121
+[; ;DS1302.c: 121: char SECOND_PLUS(char R1,char R2)
+[v _SECOND_PLUS `(uc ~T0 @X0 1 ef2`uc`uc ]
+"122
+[; ;DS1302.c: 122: {
+{
+[e :U _SECOND_PLUS ]
+"121
+[; ;DS1302.c: 121: char SECOND_PLUS(char R1,char R2)
+[v _R1 `uc ~T0 @X0 1 r1 ]
+[v _R2 `uc ~T0 @X0 1 r2 ]
+"122
+[; ;DS1302.c: 122: {
+[f ]
+"123
+[; ;DS1302.c: 123:     char R3;
+[v _R3 `uc ~T0 @X0 1 a ]
+"124
+[; ;DS1302.c: 124:     Second=BCD_CONVER(Second);
+[e = _Second ( _BCD_CONVER (1 _Second ]
+"125
+[; ;DS1302.c: 125:     Minute=BCD_CONVER(Minute);
+[e = _Minute ( _BCD_CONVER (1 _Minute ]
+"126
+[; ;DS1302.c: 126:     Hour=BCD_CONVER(Hour);
+[e = _Hour ( _BCD_CONVER (1 _Hour ]
+"127
+[; ;DS1302.c: 127:     timer_store=BCD_CONVER(R1);
+[e = _timer_store ( _BCD_CONVER (1 _R1 ]
+"128
+[; ;DS1302.c: 128:     if(Second>=timer_store)
+[e $ ! >= -> _Second `i -> _timer_store `i 162  ]
+"129
+[; ;DS1302.c: 129:     {
+{
+"130
+[; ;DS1302.c: 130:         R3=Second-timer_store;
+[e = _R3 -> - -> _Second `i -> _timer_store `i `uc ]
+"131
+[; ;DS1302.c: 131:     }
+}
+[e $U 163  ]
+"132
+[; ;DS1302.c: 132:     else
+[e :U 162 ]
+"133
+[; ;DS1302.c: 133:     {
+{
+"134
+[; ;DS1302.c: 134:         R3=Second+60-timer_store;
+[e = _R3 -> - + -> _Second `i -> 60 `i -> _timer_store `i `uc ]
+"135
+[; ;DS1302.c: 135:         if(Minute>=1)
+[e $ ! >= -> _Minute `i -> 1 `i 164  ]
+"136
+[; ;DS1302.c: 136:         {
+{
+"137
+[; ;DS1302.c: 137:             Minute--;
+[e -- _Minute -> -> 1 `i `uc ]
+"138
+[; ;DS1302.c: 138:         }
+}
+[e $U 165  ]
+"139
+[; ;DS1302.c: 139:         else
+[e :U 164 ]
+"140
+[; ;DS1302.c: 140:         {
+{
+"141
+[; ;DS1302.c: 141:             Minute=Minute+59;
+[e = _Minute -> + -> _Minute `i -> 59 `i `uc ]
+"142
+[; ;DS1302.c: 142:             timer_store=BCD_CONVER(R2);
+[e = _timer_store ( _BCD_CONVER (1 _R2 ]
+"143
+[; ;DS1302.c: 143:             if(Hour<timer_store)
+[e $ ! < -> _Hour `i -> _timer_store `i 166  ]
+"144
+[; ;DS1302.c: 144:             {
+{
+"145
+[; ;DS1302.c: 145:                 Hour=Hour+23;
+[e = _Hour -> + -> _Hour `i -> 23 `i `uc ]
+"146
+[; ;DS1302.c: 146:             }
+}
+[e $U 167  ]
+"147
+[; ;DS1302.c: 147:             else
+[e :U 166 ]
+"148
+[; ;DS1302.c: 148:             {
+{
+"149
+[; ;DS1302.c: 149:                 Hour--;
+[e -- _Hour -> -> 1 `i `uc ]
+"150
+[; ;DS1302.c: 150:             }
+}
+[e :U 167 ]
+"151
+[; ;DS1302.c: 151:         }
+}
+[e :U 165 ]
+"152
+[; ;DS1302.c: 152:     }
+}
+[e :U 163 ]
+"153
+[; ;DS1302.c: 153:     return R3;
+[e ) _R3 ]
+[e $UE 161  ]
+"154
+[; ;DS1302.c: 154: }
+[e :UE 161 ]
+}
+"155
+[; ;DS1302.c: 155: char MINUTE_PLUS(char R1,char R2)
+[v _MINUTE_PLUS `(uc ~T0 @X0 1 ef2`uc`uc ]
+"156
+[; ;DS1302.c: 156: {
+{
+[e :U _MINUTE_PLUS ]
+"155
+[; ;DS1302.c: 155: char MINUTE_PLUS(char R1,char R2)
+[v _R1 `uc ~T0 @X0 1 r1 ]
+[v _R2 `uc ~T0 @X0 1 r2 ]
+"156
+[; ;DS1302.c: 156: {
+[f ]
+"157
+[; ;DS1302.c: 157:     char R3;
+[v _R3 `uc ~T0 @X0 1 a ]
+"158
+[; ;DS1302.c: 158:     timer_store=BCD_CONVER(R1);
+[e = _timer_store ( _BCD_CONVER (1 _R1 ]
+"159
+[; ;DS1302.c: 159:     if(Minute>=timer_store)
+[e $ ! >= -> _Minute `i -> _timer_store `i 169  ]
+"160
+[; ;DS1302.c: 160:     {
+{
+"161
+[; ;DS1302.c: 161:         R3=Minute-timer_store;
+[e = _R3 -> - -> _Minute `i -> _timer_store `i `uc ]
+"162
+[; ;DS1302.c: 162:     }
+}
+[e $U 170  ]
+"163
+[; ;DS1302.c: 163:     else
+[e :U 169 ]
+"164
+[; ;DS1302.c: 164:     {
+{
+"165
+[; ;DS1302.c: 165:         R3=Minute+60-timer_store;
+[e = _R3 -> - + -> _Minute `i -> 60 `i -> _timer_store `i `uc ]
+"166
+[; ;DS1302.c: 166:         timer_store=BCD_CONVER(R2);
+[e = _timer_store ( _BCD_CONVER (1 _R2 ]
+"167
+[; ;DS1302.c: 167:         if(Hour<timer_store)
+[e $ ! < -> _Hour `i -> _timer_store `i 171  ]
+"168
+[; ;DS1302.c: 168:         {
+{
+"169
+[; ;DS1302.c: 169:             Hour=Hour+23;
+[e = _Hour -> + -> _Hour `i -> 23 `i `uc ]
+"170
+[; ;DS1302.c: 170:         }
+}
+[e $U 172  ]
+"171
+[; ;DS1302.c: 171:         else
+[e :U 171 ]
+"172
+[; ;DS1302.c: 172:         {
+{
+"173
+[; ;DS1302.c: 173:             Hour--;
+[e -- _Hour -> -> 1 `i `uc ]
+"174
+[; ;DS1302.c: 174:         }
+}
+[e :U 172 ]
+"175
+[; ;DS1302.c: 175:     }
+}
+[e :U 170 ]
+"176
+[; ;DS1302.c: 176:     return R3;
+[e ) _R3 ]
+[e $UE 168  ]
+"177
+[; ;DS1302.c: 177: }
+[e :UE 168 ]
+}
+"178
+[; ;DS1302.c: 178: char HOUR_PLUS(char R2)
+[v _HOUR_PLUS `(uc ~T0 @X0 1 ef1`uc ]
+"179
+[; ;DS1302.c: 179: {
+{
+[e :U _HOUR_PLUS ]
+"178
+[; ;DS1302.c: 178: char HOUR_PLUS(char R2)
+[v _R2 `uc ~T0 @X0 1 r1 ]
+"179
+[; ;DS1302.c: 179: {
+[f ]
+"180
+[; ;DS1302.c: 180:     char R3;
+[v _R3 `uc ~T0 @X0 1 a ]
+"181
+[; ;DS1302.c: 181:     timer_store=BCD_CONVER(R2);
+[e = _timer_store ( _BCD_CONVER (1 _R2 ]
+"182
+[; ;DS1302.c: 182:     if(Hour>=timer_store)
+[e $ ! >= -> _Hour `i -> _timer_store `i 174  ]
+"183
+[; ;DS1302.c: 183:     {
+{
+"184
+[; ;DS1302.c: 184:         R3=Hour-timer_store;
+[e = _R3 -> - -> _Hour `i -> _timer_store `i `uc ]
+"185
+[; ;DS1302.c: 185:     }
+}
+[e $U 175  ]
+"186
+[; ;DS1302.c: 186:     else
+[e :U 174 ]
+"187
+[; ;DS1302.c: 187:     {
+{
+"188
+[; ;DS1302.c: 188:         R3=Hour+24-timer_store;
+[e = _R3 -> - + -> _Hour `i -> 24 `i -> _timer_store `i `uc ]
+"189
+[; ;DS1302.c: 189:     }
+}
+[e :U 175 ]
+"190
+[; ;DS1302.c: 190:     return R3;
+[e ) _R3 ]
+[e $UE 173  ]
+"191
+[; ;DS1302.c: 191: }
+[e :UE 173 ]
+}
+"192
+[; ;DS1302.c: 192: void TIME_DEVICE(int R1,char vehicle_type)
+[v _TIME_DEVICE `(v ~T0 @X0 1 ef2`i`uc ]
+"193
+[; ;DS1302.c: 193: {
+{
+[e :U _TIME_DEVICE ]
+"192
+[; ;DS1302.c: 192: void TIME_DEVICE(int R1,char vehicle_type)
+[v _R1 `i ~T0 @X0 1 r1 ]
+[v _vehicle_type `uc ~T0 @X0 1 r2 ]
+"193
+[; ;DS1302.c: 193: {
+[f ]
+"194
+[; ;DS1302.c: 194:     Hour=BCD_CONVER(Hour);
+[e = _Hour ( _BCD_CONVER (1 _Hour ]
+"195
+[; ;DS1302.c: 195:     unsigned int LI0,LI1,LI2,LI3;
+[v _LI0 `ui ~T0 @X0 1 a ]
+[v _LI1 `ui ~T0 @X0 1 a ]
+[v _LI2 `ui ~T0 @X0 1 a ]
+[v _LI3 `ui ~T0 @X0 1 a ]
+"196
+[; ;DS1302.c: 196:     LI3=count[(vehicle_type<<2)+3];
+[e = _LI3 *U + &U _count * -> -> + << -> _vehicle_type `i -> 2 `i -> 3 `i `ui `ux -> -> # *U &U _count `ui `ux ]
+"197
+[; ;DS1302.c: 197:     LI2=count[(vehicle_type<<2)+2];
+[e = _LI2 *U + &U _count * -> -> + << -> _vehicle_type `i -> 2 `i -> 2 `i `ui `ux -> -> # *U &U _count `ui `ux ]
+"198
+[; ;DS1302.c: 198:     LI1=count[(vehicle_type<<2)+1];
+[e = _LI1 *U + &U _count * -> -> + << -> _vehicle_type `i -> 2 `i -> 1 `i `ui `ux -> -> # *U &U _count `ui `ux ]
+"199
+[; ;DS1302.c: 199:     LI0=count[(vehicle_type<<2)+0];
+[e = _LI0 *U + &U _count * -> -> + << -> _vehicle_type `i -> 2 `i -> 0 `i `ui `ux -> -> # *U &U _count `ui `ux ]
+"200
+[; ;DS1302.c: 200:     __nop();__nop();
+[e ( ___nop ..  ]
+[e ( ___nop ..  ]
+"201
+[; ;DS1302.c: 201:     if((Month==0x07)||(Month==0x08))
+[e $ ! || == -> _Month `i -> 7 `i == -> _Month `i -> 8 `i 177  ]
+"202
+[; ;DS1302.c: 202:     {
+{
+"203
+[; ;DS1302.c: 203:         if((Hour==7)||(Hour==8)||(Hour==9))
+[e $ ! || || == -> _Hour `i -> 7 `i == -> _Hour `i -> 8 `i == -> _Hour `i -> 9 `i 178  ]
+"204
+[; ;DS1302.c: 204:             LI0=R1-LI1;
+[e = _LI0 - -> _R1 `ui _LI1 ]
+[e $U 179  ]
+"205
+[; ;DS1302.c: 205:         else if(Hour==10)
+[e :U 178 ]
+[e $ ! == -> _Hour `i -> 10 `i 180  ]
+"206
+[; ;DS1302.c: 206:             LI2=R1-LI0;
+[e = _LI2 - -> _R1 `ui _LI0 ]
+[e $U 181  ]
+"207
+[; ;DS1302.c: 207:         else if((Hour==11)||(Hour==12))
+[e :U 180 ]
+[e $ ! || == -> _Hour `i -> 11 `i == -> _Hour `i -> 12 `i 182  ]
+"208
+[; ;DS1302.c: 208:             LI3=R1-LI2-LI0;
+[e = _LI3 - - -> _R1 `ui _LI2 _LI0 ]
+[e $U 183  ]
+"209
+[; ;DS1302.c: 209:         else if((Hour==13)||(Hour==14))
+[e :U 182 ]
+[e $ ! || == -> _Hour `i -> 13 `i == -> _Hour `i -> 14 `i 184  ]
+"210
+[; ;DS1302.c: 210:             LI2=R1-LI3;
+[e = _LI2 - -> _R1 `ui _LI3 ]
+[e $U 185  ]
+"211
+[; ;DS1302.c: 211:         else if(Hour==15)
+[e :U 184 ]
+[e $ ! == -> _Hour `i -> 15 `i 186  ]
+"212
+[; ;DS1302.c: 212:             LI0=R1-LI2;
+[e = _LI0 - -> _R1 `ui _LI2 ]
+[e $U 187  ]
+"213
+[; ;DS1302.c: 213:         else if(Hour==16)
+[e :U 186 ]
+[e $ ! == -> _Hour `i -> 16 `i 188  ]
+"214
+[; ;DS1302.c: 214:         {
+{
+"215
+[; ;DS1302.c: 215:             LI3=R1-LI0-LI2;
+[e = _LI3 - - -> _R1 `ui _LI0 _LI2 ]
+"216
+[; ;DS1302.c: 216:             if((Minute==0x59)&&(Second==0x59))
+[e $ ! && == -> _Minute `i -> 89 `i == -> _Second `i -> 89 `i 189  ]
+"217
+[; ;DS1302.c: 217:                 LI1=LI0;
+[e = _LI1 _LI0 ]
+[e :U 189 ]
+"218
+[; ;DS1302.c: 218:         }
+}
+[e $U 190  ]
+"219
+[; ;DS1302.c: 219:         else if((Hour==18)||(Hour==19)||(Hour==20))
+[e :U 188 ]
+[e $ ! || || == -> _Hour `i -> 18 `i == -> _Hour `i -> 19 `i == -> _Hour `i -> 20 `i 191  ]
+"220
+[; ;DS1302.c: 220:             LI2=R1-LI3-LI0;
+[e = _LI2 - - -> _R1 `ui _LI3 _LI0 ]
+[e $U 192  ]
+"221
+[; ;DS1302.c: 221:         else if((Hour==21)||(Hour==22))
+[e :U 191 ]
+[e $ ! || == -> _Hour `i -> 21 `i == -> _Hour `i -> 22 `i 193  ]
+"222
+[; ;DS1302.c: 222:             LI0=R1-LI2;
+[e = _LI0 - -> _R1 `ui _LI2 ]
+[e $U 194  ]
+"223
+[; ;DS1302.c: 223:         else if((Hour==23)||((Hour>=0)&&(Hour<7)))
+[e :U 193 ]
+[e $ ! || == -> _Hour `i -> 23 `i && >= -> _Hour `i -> 0 `i < -> _Hour `i -> 7 `i 195  ]
+"224
+[; ;DS1302.c: 224:             LI1=R1-LI0;
+[e = _LI1 - -> _R1 `ui _LI0 ]
+[e $U 196  ]
+"225
+[; ;DS1302.c: 225:         else if(Hour==17)
+[e :U 195 ]
+[e $ ! == -> _Hour `i -> 17 `i 197  ]
+"226
+[; ;DS1302.c: 226:             LI0=R1-LI3-LI1;
+[e = _LI0 - - -> _R1 `ui _LI3 _LI1 ]
+[e :U 197 ]
+[e :U 196 ]
+[e :U 194 ]
+[e :U 192 ]
+[e :U 190 ]
+[e :U 187 ]
+[e :U 185 ]
+[e :U 183 ]
+[e :U 181 ]
+[e :U 179 ]
+"227
+[; ;DS1302.c: 227:     }
+}
+[e $U 198  ]
+"228
+[; ;DS1302.c: 228:     else
+[e :U 177 ]
+"229
+[; ;DS1302.c: 229:     {
+{
+"230
+[; ;DS1302.c: 230:         if((Hour>=7)&&(Hour<10))
+[e $ ! && >= -> _Hour `i -> 7 `i < -> _Hour `i -> 10 `i 199  ]
+"231
+[; ;DS1302.c: 231:             LI0=R1-LI1;
+[e = _LI0 - -> _R1 `ui _LI1 ]
+[e $U 200  ]
+"232
+[; ;DS1302.c: 232:         else if((Hour>=10)&&(Hour<15))
+[e :U 199 ]
+[e $ ! && >= -> _Hour `i -> 10 `i < -> _Hour `i -> 15 `i 201  ]
+"233
+[; ;DS1302.c: 233:             LI2=R1-LI0;
+[e = _LI2 - -> _R1 `ui _LI0 ]
+[e $U 202  ]
+"234
+[; ;DS1302.c: 234:         else if((Hour>=15)&&(Hour<18))
+[e :U 201 ]
+[e $ ! && >= -> _Hour `i -> 15 `i < -> _Hour `i -> 18 `i 203  ]
+"235
+[; ;DS1302.c: 235:             LI0=R1-LI2;
+[e = _LI0 - -> _R1 `ui _LI2 ]
+[e $U 204  ]
+"236
+[; ;DS1302.c: 236:         else if((Hour>=18)&&(Hour<21))
+[e :U 203 ]
+[e $ ! && >= -> _Hour `i -> 18 `i < -> _Hour `i -> 21 `i 205  ]
+"237
+[; ;DS1302.c: 237:             LI2=R1-LI0;
+[e = _LI2 - -> _R1 `ui _LI0 ]
+[e $U 206  ]
+"238
+[; ;DS1302.c: 238:         else if((Hour>=21)&&(Hour<23))
+[e :U 205 ]
+[e $ ! && >= -> _Hour `i -> 21 `i < -> _Hour `i -> 23 `i 207  ]
+"239
+[; ;DS1302.c: 239:             LI0=R1-LI2;
+[e = _LI0 - -> _R1 `ui _LI2 ]
+[e $U 208  ]
+"240
+[; ;DS1302.c: 240:         else if((Hour==23)||((Hour>=0)&&(Hour<7)))
+[e :U 207 ]
+[e $ ! || == -> _Hour `i -> 23 `i && >= -> _Hour `i -> 0 `i < -> _Hour `i -> 7 `i 209  ]
+"241
+[; ;DS1302.c: 241:             LI1=R1-LI0;
+[e = _LI1 - -> _R1 `ui _LI0 ]
+[e :U 209 ]
+[e :U 208 ]
+[e :U 206 ]
+[e :U 204 ]
+[e :U 202 ]
+[e :U 200 ]
+"242
+[; ;DS1302.c: 242:     }
+}
+[e :U 198 ]
+"243
+[; ;DS1302.c: 243:     count[(vehicle_type<<2)+0]=LI0;
+[e = *U + &U _count * -> -> + << -> _vehicle_type `i -> 2 `i -> 0 `i `ui `ux -> -> # *U &U _count `ui `ux _LI0 ]
+"244
+[; ;DS1302.c: 244:     count[(vehicle_type<<2)+1]=LI1;
+[e = *U + &U _count * -> -> + << -> _vehicle_type `i -> 2 `i -> 1 `i `ui `ux -> -> # *U &U _count `ui `ux _LI1 ]
+"245
+[; ;DS1302.c: 245:     count[(vehicle_type<<2)+2]=LI2;
+[e = *U + &U _count * -> -> + << -> _vehicle_type `i -> 2 `i -> 2 `i `ui `ux -> -> # *U &U _count `ui `ux _LI2 ]
+"246
+[; ;DS1302.c: 246:     count[(vehicle_type<<2)+3]=LI3;
+[e = *U + &U _count * -> -> + << -> _vehicle_type `i -> 2 `i -> 3 `i `ui `ux -> -> # *U &U _count `ui `ux _LI3 ]
+"247
+[; ;DS1302.c: 247: }
+[e :UE 176 ]
+}
+"248
+[; ;DS1302.c: 248: void clear_count(char R1)
+[v _clear_count `(v ~T0 @X0 1 ef1`uc ]
+"249
+[; ;DS1302.c: 249: {
+{
+[e :U _clear_count ]
+"248
+[; ;DS1302.c: 248: void clear_count(char R1)
+[v _R1 `uc ~T0 @X0 1 r1 ]
+"249
+[; ;DS1302.c: 249: {
+[f ]
+"250
+[; ;DS1302.c: 250:     count[(R1<<2)+0]=0;
+[e = *U + &U _count * -> -> + << -> _R1 `i -> 2 `i -> 0 `i `ui `ux -> -> # *U &U _count `ui `ux -> -> 0 `i `ui ]
+"251
+[; ;DS1302.c: 251:     count[(R1<<2)+1]=0;
+[e = *U + &U _count * -> -> + << -> _R1 `i -> 2 `i -> 1 `i `ui `ux -> -> # *U &U _count `ui `ux -> -> 0 `i `ui ]
+"252
+[; ;DS1302.c: 252:     count[(R1<<2)+2]=0;
+[e = *U + &U _count * -> -> + << -> _R1 `i -> 2 `i -> 2 `i `ui `ux -> -> # *U &U _count `ui `ux -> -> 0 `i `ui ]
+"253
+[; ;DS1302.c: 253:     count[(R1<<2)+3]=0;
+[e = *U + &U _count * -> -> + << -> _R1 `i -> 2 `i -> 3 `i `ui `ux -> -> # *U &U _count `ui `ux -> -> 0 `i `ui ]
+"254
+[; ;DS1302.c: 254:     timer_counter[R1]=0;
+[e = *U + &U _timer_counter * -> _R1 `ux -> -> # *U &U _timer_counter `ui `ux -> -> 0 `i `ui ]
+"255
+[; ;DS1302.c: 255: }
+[e :UE 210 ]
+}
+"256
+[; ;DS1302.c: 256: unsigned long Charging_Consumption(char vehicle_type)
+[v _Charging_Consumption `(ul ~T0 @X0 1 ef1`uc ]
+"257
+[; ;DS1302.c: 257: {
+{
+[e :U _Charging_Consumption ]
+"256
+[; ;DS1302.c: 256: unsigned long Charging_Consumption(char vehicle_type)
+[v _vehicle_type `uc ~T0 @X0 1 r1 ]
+"257
+[; ;DS1302.c: 257: {
+[f ]
+"258
+[; ;DS1302.c: 258:     unsigned long R2;unsigned long LI3,LI2,LI1,LI0;
+[v _R2 `ul ~T0 @X0 1 a ]
+[v _LI3 `ul ~T0 @X0 1 a ]
+[v _LI2 `ul ~T0 @X0 1 a ]
+[v _LI1 `ul ~T0 @X0 1 a ]
+[v _LI0 `ul ~T0 @X0 1 a ]
+"259
+[; ;DS1302.c: 259:     LI3=count[(vehicle_type<<2)+3];
+[e = _LI3 -> *U + &U _count * -> -> + << -> _vehicle_type `i -> 2 `i -> 3 `i `ui `ux -> -> # *U &U _count `ui `ux `ul ]
+"260
+[; ;DS1302.c: 260:     LI2=count[(vehicle_type<<2)+2];
+[e = _LI2 -> *U + &U _count * -> -> + << -> _vehicle_type `i -> 2 `i -> 2 `i `ui `ux -> -> # *U &U _count `ui `ux `ul ]
+"261
+[; ;DS1302.c: 261:     LI1=count[(vehicle_type<<2)+1];
+[e = _LI1 -> *U + &U _count * -> -> + << -> _vehicle_type `i -> 2 `i -> 1 `i `ui `ux -> -> # *U &U _count `ui `ux `ul ]
+"262
+[; ;DS1302.c: 262:     LI0=count[(vehicle_type<<2)+0];
+[e = _LI0 -> *U + &U _count * -> -> + << -> _vehicle_type `i -> 2 `i -> 0 `i `ui `ux -> -> # *U &U _count `ui `ux `ul ]
+"263
+[; ;DS1302.c: 263:     if((Month==0x07)||(Month==0x08))
+[e $ ! || == -> _Month `i -> 7 `i == -> _Month `i -> 8 `i 212  ]
+"264
+[; ;DS1302.c: 264:     {
+{
+"265
+[; ;DS1302.c: 265:         if(Hour==17)
+[e $ ! == -> _Hour `i -> 17 `i 213  ]
+"266
+[; ;DS1302.c: 266:         {
+{
+"267
+[; ;DS1302.c: 267:             R2=(LI0<<3)+(LI0<<2)+(LI0<<1);
+[e = _R2 + + << _LI0 -> 3 `i << _LI0 -> 2 `i << _LI0 -> 1 `i ]
+"268
+[; ;DS1302.c: 268:             R2+=(LI1<<3)+(LI1<<2)+(LI1<<1);
+[e =+ _R2 + + << _LI1 -> 3 `i << _LI1 -> 2 `i << _LI1 -> 1 `i ]
+"269
+[; ;DS1302.c: 269:             R2+=(LI3<<4)+(LI3<<3)+LI3;
+[e =+ _R2 + + << _LI3 -> 4 `i << _LI3 -> 3 `i _LI3 ]
+"270
+[; ;DS1302.c: 270:         }
+}
+[e $U 214  ]
+"271
+[; ;DS1302.c: 271:         else
+[e :U 213 ]
+"272
+[; ;DS1302.c: 272:         {
+{
+"273
+[; ;DS1302.c: 273:             R2=(LI3<<4)+(LI3<<3)+LI3;
+[e = _R2 + + << _LI3 -> 4 `i << _LI3 -> 3 `i _LI3 ]
+"274
+[; ;DS1302.c: 274:             R2+=(LI2<<4)+(LI2<<2)+(LI2<<1)+LI2;
+[e =+ _R2 + + + << _LI2 -> 4 `i << _LI2 -> 2 `i << _LI2 -> 1 `i _LI2 ]
+"275
+[; ;DS1302.c: 275:             R2+=(LI1<<2)+(LI1<<1);
+[e =+ _R2 + << _LI1 -> 2 `i << _LI1 -> 1 `i ]
+"276
+[; ;DS1302.c: 276:             R2+=(LI0<<3)+(LI0<<2)+(LI0<<1);
+[e =+ _R2 + + << _LI0 -> 3 `i << _LI0 -> 2 `i << _LI0 -> 1 `i ]
+"277
+[; ;DS1302.c: 277:         }
+}
+[e :U 214 ]
+"278
+[; ;DS1302.c: 278:     }
+}
+[e $U 215  ]
+"279
+[; ;DS1302.c: 279:     else
+[e :U 212 ]
+"280
+[; ;DS1302.c: 280:     {
+{
+"281
+[; ;DS1302.c: 281:         R2=(LI2<<4)+(LI2<<2)+(LI2<<1)+LI2;
+[e = _R2 + + + << _LI2 -> 4 `i << _LI2 -> 2 `i << _LI2 -> 1 `i _LI2 ]
+"282
+[; ;DS1302.c: 282:         R2+=(LI1<<2)+(LI1<<1);
+[e =+ _R2 + << _LI1 -> 2 `i << _LI1 -> 1 `i ]
+"283
+[; ;DS1302.c: 283:         R2+=(LI0<<3)+(LI0<<2)+(LI0<<1);
+[e =+ _R2 + + << _LI0 -> 3 `i << _LI0 -> 2 `i << _LI0 -> 1 `i ]
+"284
+[; ;DS1302.c: 284:     }
+}
+[e :U 215 ]
+"285
+[; ;DS1302.c: 285:     return R2;
+[e ) _R2 ]
+[e $UE 211  ]
+"286
+[; ;DS1302.c: 286: }
+[e :UE 211 ]
+}
+"287
+[; ;DS1302.c: 287: char Full_Check(char i)
+[v _Full_Check `(uc ~T0 @X0 1 ef1`uc ]
+"288
+[; ;DS1302.c: 288: {
+{
+[e :U _Full_Check ]
+"287
+[; ;DS1302.c: 287: char Full_Check(char i)
+[v _i `uc ~T0 @X0 1 r1 ]
+"288
+[; ;DS1302.c: 288: {
+[f ]
+"289
+[; ;DS1302.c: 289:     char j,k;
+[v _j `uc ~T0 @X0 1 a ]
+[v _k `uc ~T0 @X0 1 a ]
+"290
+[; ;DS1302.c: 290:     for(j=i;j>0;j--)
+{
+[e = _j _i ]
+[e $ > -> _j `i -> 0 `i 217  ]
+[e $U 218  ]
+[e :U 217 ]
+"291
+[; ;DS1302.c: 291:     {
+{
+"292
+[; ;DS1302.c: 292:         if((*(timer_counter+j-1))>=10)
+[e $ ! >= *U - + &U _timer_counter * -> -> _j `i `x -> -> # *U &U _timer_counter `i `x * -> -> 1 `i `x -> -> # *U + &U _timer_counter * -> -> _j `i `x -> -> # *U &U _timer_counter `i `x `i `x -> -> 10 `i `ui 220  ]
+"293
+[; ;DS1302.c: 293:         {
+{
+"294
+[; ;DS1302.c: 294:             k=1;
+[e = _k -> -> 1 `i `uc ]
+"295
+[; ;DS1302.c: 295:             break;
+[e $U 218  ]
+"296
+[; ;DS1302.c: 296:         }
+}
+[e $U 221  ]
+"297
+[; ;DS1302.c: 297:         else
+[e :U 220 ]
+"298
+[; ;DS1302.c: 298:             k=0;
+[e = _k -> -> 0 `i `uc ]
+[e :U 221 ]
+"299
+[; ;DS1302.c: 299:     }
+}
+[e -- _j -> -> 1 `i `uc ]
+[e $ > -> _j `i -> 0 `i 217  ]
+[e :U 218 ]
+}
+"300
+[; ;DS1302.c: 300:     return k;
+[e ) _k ]
+[e $UE 216  ]
+"301
+[; ;DS1302.c: 301: }
+[e :UE 216 ]
+}

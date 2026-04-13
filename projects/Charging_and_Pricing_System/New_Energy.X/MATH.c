@@ -1,0 +1,109 @@
+#include <xc.h>
+#include"DECLARE.h"
+
+char BCD_CONVER(char k)
+{
+    char R1,R2;
+    R1=k>>4;
+    R2=k&0x0F;
+    while(R1>0)
+    {
+        R1--;
+        R2+=10;
+    }
+    return R2;
+}
+void BCD(unsigned int R1)                                                       //BCD码转换，五位数
+{
+    WW=0;QW=0;BW=0;SW=0;GW=0;
+    while(R1>=10000)
+    {
+        R1-=10000;WW++;
+    }
+    while(R1>=1000)
+    {
+        R1-=1000;QW++;
+    }
+    while(R1>=100)
+    {
+        R1-=100;BW++;
+    }
+    while(R1>=10)
+    {
+        R1-=10;SW++;
+    }
+    GW=R1;
+}
+void BCD_CC(unsigned long R1)
+{
+    SWW=0;WW=0;QW=0;BW=0;SW=0;GW=0;
+    while(R1>=100000)
+    {
+        R1-=100000;SWW++;
+    }
+    while(R1>=10000)
+    {
+        R1-=10000;WW++;
+    }
+    while(R1>=1000)
+    {
+        R1-=1000;QW++;
+    }
+    while(R1>=100)
+    {
+        R1-=100;BW++;
+    }
+    while(R1>=10)
+    {
+        R1-=10;SW++;
+    }
+    GW=R1;
+}
+void BCD_C(unsigned int R1)
+{
+    SW=0;GW=0;BW=0;QW=0;
+    GW=R1&0x000F;
+    SW=(R1&0x00F0)>>4;
+    BW=(R1&0x0F00)>>8;
+    QW=(R1&0xF000)>>12;    
+}
+void Music_Play(char a)
+{
+    if(a==1)
+    {
+        TRISC2=0;
+        PR2=CEF_PR2[P2];//设定定时器的溢出值
+        x=CEF_X[P2];
+        CCPR1L=(CEF_X[P2])>>2;//取x的高八位
+        x=x&0b00000011;//取x的低两位
+        CCP1CON=(x<<4)&0b00110000;//取x的低两位
+        CCP1CON=CCP1CON|0b00001100;//1100，PWM模式
+        T2CON=0b00000110;//后分频1:1，预分频1:16，启动定时器，方波产生
+        Delay(100);
+        P2++;
+        if(P2>=12)
+            P2=0;//音乐放完后重放
+    }
+    if(a==0)
+    {
+        CCP1CON=0;
+        RC2=0;P2=0;
+    }
+}
+void Play_Music(void)
+{
+    for(P2=0;P2<=12;P2++)
+    {
+        TRISC2=0;
+        PR2=OPEN_PR2[P2];//设定定时器的溢出值
+        x=OPEN_X[P2];
+        CCPR1L=(OPEN_X[P2])>>2;//取x的高八位
+        x=x&0b00000011;//取x的低两位
+        CCP1CON=(x<<4)&0b00110000;//取x的低两位
+        CCP1CON=CCP1CON|0b00001100;//1100，PWM模式
+        T2CON=0b00000110;//后分频1:1，预分频1:16，启动定时器，方波产生
+        Delay(OPEN_DY[P2]);
+    }
+    CCP1CON=0;
+    RC2=0;P2=0;
+}

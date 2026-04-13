@@ -1,0 +1,13 @@
+
+T6CA8 001:991 SEGGER J-Link V6.46 Log File (0063ms, 0173ms total)
+T6CA8 001:991 DLL Compiled: May 23 2019 17:49:56 (0063ms, 0173ms total)
+T6CA8 001:991 Logging started @ 2020-05-06 10:29 (0063ms, 0173ms total)
+T6CA8 002:055 JLINK_SetWarnOutHandler(...) (0010ms, 0183ms total)
+T6CA8 002:066 JLINK_OpenEx(...)
+  ***** Error: Cannot connect to J-Link via USB.  returns "Cannot connect to J-Link via USB." (0015ms, 0199ms total)
+
+  ***** API Error: API JLINK_GetHardwareVersion function called before JLINKARM_Open()
+T6CA8 002:082 
+  ***** Error: Cannot connect to J-Link via USB.JLINK_Close() (0001ms, 0205ms total)
+T6CA8 005:152  (0001ms, 0205ms total)
+T6CA8 005:152 Closed (0001ms, 0205ms total)

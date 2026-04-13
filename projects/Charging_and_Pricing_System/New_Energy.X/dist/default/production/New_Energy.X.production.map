@@ -1,0 +1,2118 @@
+Microchip MPLAB XC8 Compiler V2.00 ()
+
+Linker command line:
+
+-W-3 --edf=C:\Program Files (x86)\Microchip\xc8\v2.00\pic\dat\en_msgs.txt \
+  -cs -h+dist/default/production\New_Energy.X.production.sym \
+  --cmf=dist/default/production\New_Energy.X.production.cmf -z -Q16F887 \
+  -oC:\Users\asus\AppData\Local\Temp\s7o4.2 --defsym=__MPLAB_BUILD=1 \
+  -Mdist/default/production/New_Energy.X.production.map -E1 -ver=XC8 \
+  --acfsm=1493 -ASTACK=0110h-016fh -pstack=STACK -ACODE=00h-07FFhx4 \
+  -ASTRCODE=00h-01FFFh -ASTRING=00h-0FFhx32 -ACONST=00h-0FFhx32 \
+  -AENTRY=00h-0FFhx32 -ACOMMON=070h-07Fh -ABANK0=020h-06Fh \
+  -ABANK1=0A0h-0EFh -ABANK2=0110h-016Fh -ABANK3=0190h-01EFh \
+  -ARAM=020h-06Fh,0A0h-0EFh,0110h-016Fh,0190h-01EFh \
+  -AABS1=020h-07Fh,0A0h-0EFh,0110h-016Fh,0190h-01EFh -ASFR0=00h-01Fh \
+  -ASFR1=080h-09Fh -ASFR2=0100h-010Fh -ASFR3=0180h-018Fh \
+  -preset_vec=00h,intentry=04h,init,end_init -ppowerup=CODE -pcinit=CODE \
+  -pfunctab=ENTRY -ACONFIG=02007h-02008h -pconfig=CONFIG -DCONFIG=2 \
+  -AIDLOC=02000h-02003h -pidloc=IDLOC -DIDLOC=2 -AEEDATA=00h-0FFh/02100h \
+  -peeprom_data=EEDATA -DEEDATA=2 -DCODE=2 -DSTRCODE=2 -DSTRING=2 -DCONST=2 \
+  -DENTRY=2 -k C:\Users\asus\AppData\Local\Temp\s7o4.o \
+  dist/default/production\New_Energy.X.production.o 
+
+Object code version is 3.11
+
+Machine type is 16F887
+
+
+
+                Name                               Link     Load   Length Selector   Space Scale
+C:\Users\asus\AppData\Local\Temp\s7o4.o
+                end_init                              C        C        3        8       0
+                reset_vec                             0        0        3        0       0
+                config                             2007     2007        2     400E       0
+dist/default/production\New_Energy.X.production.o
+                cinit                                 F        F       19        8       0
+                intentry                              4        4        8        8       0
+                text40                             126B     126B       29     24D6       0
+                text39                             14AD     14AD       3A     295A       0
+                text38                             1294     1294       2D     2528       0
+                text37                             140D     140D       34     281A       0
+                text36                             11B3     11B3       1B     2366       0
+                text35                             15A4     15A4       43     2B48       0
+                text34                              99E      99E       A8     133C       0
+                text33                               28       28      487        8       0
+                text32                              8B8      8B8       64     1170       0
+                text31                              C40      C40      115     1880       0
+                text30                             11A5     11A5        E     234A       0
+                text29                             137A     137A       30     26F4       0
+                text28                              7E7      7E7       13        8       0
+                text27                             13AA     13AA       30     2754       0
+                text26                             14E7     14E7       3D     29CE       0
+                text25                             131C     131C       2F     2638       0
+                text24                             1524     1524       40     2A48       0
+                text23                              B32      B32      10E     1664       0
+                text22                             12EE     12EE       2E     25DC       0
+                text21                              A46      A46       EC     148C       0
+                text20                             1475     1475       38     28EA       0
+                text19                             1204     1204       1D     2408       0
+                text18                             162D     162D       4F     2C5A       0
+                text17                             1441     1441       34     2882       0
+                text16                             15E7     15E7       46     2BCE       0
+                text15                             1221     1221       24     2442       0
+                text14                             1245     1245       26     248A       0
+                text13                             12C1     12C1       2D     2582       0
+                text12                              760      760       87        8       0
+                text11                             1564     1564       40     2AC8       0
+                text10                             178E     178E       72     2F1C       0
+                text9                              11CE     11CE       1B     239C       0
+                text8                               91C      91C       82     1238       0
+                text7                              134B     134B       2F     2696       0
+                text6                              11E9     11E9       1B     23D2       0
+                text5                              167C     167C       4F     2CF8       0
+                text4                              171F     171F       6F     2E3E       0
+                text3                              13DA     13DA       33     27B4       0
+                text2                               4AF      4AF      2B1        8       0
+                text1                              16CB     16CB       54     2D96       0
+                maintext                            D55      D55      2AB     1AAA       0
+                cstackBANK0                          20       20       2E       20       1
+                cstackCOMMON                         70       70        A       70       1
+                clrtext                            119D     119D        8     233A       0
+                bssBANK1                             A0       A0       50       A0       1
+                bssBANK0                             4E       4E       20       20       1
+                bssCOMMON                            7A       7A        4       70       1
+                strings                             800      800       B5     1000       0
+
+TOTAL           Name                               Link     Load   Length     Space
+        CLASS   STACK          
+
+        CLASS   CODE           
+                end_init                              C        C        3         0
+                cinit                                 F        F       19         0
+                intentry                              4        4        8         0
+                reset_vec                             0        0        3         0
+                text40                             126B     126B       29         0
+                text39                             14AD     14AD       3A         0
+                text38                             1294     1294       2D         0
+                text37                             140D     140D       34         0
+                text36                             11B3     11B3       1B         0
+                text35                             15A4     15A4       43         0
+                text34                              99E      99E       A8         0
+                text33                               28       28      487         0
+                text32                              8B8      8B8       64         0
+                text31                              C40      C40      115         0
+                text30                             11A5     11A5        E         0
+                text29                             137A     137A       30         0
+                text28                              7E7      7E7       13         0
+                text27                             13AA     13AA       30         0
+                text26                             14E7     14E7       3D         0
+                text25                             131C     131C       2F         0
+                text24                             1524     1524       40         0
+                text23                              B32      B32      10E         0
+                text22                             12EE     12EE       2E         0
+                text21                              A46      A46       EC         0
+                text20                             1475     1475       38         0
+                text19                             1204     1204       1D         0
+                text18                             162D     162D       4F         0
+                text17                             1441     1441       34         0
+                text16                             15E7     15E7       46         0
+                text15                             1221     1221       24         0
+                text14                             1245     1245       26         0
+                text13                             12C1     12C1       2D         0
+                text12                              760      760       87         0
+                text11                             1564     1564       40         0
+                text10                             178E     178E       72         0
+                text9                              11CE     11CE       1B         0
+                text8                               91C      91C       82         0
+                text7                              134B     134B       2F         0
+                text6                              11E9     11E9       1B         0
+                text5                              167C     167C       4F         0
+                text4                              171F     171F       6F         0
+                text3                              13DA     13DA       33         0
+                text2                               4AF      4AF      2B1         0
+                text1                              16CB     16CB       54         0
+                maintext                            D55      D55      2AB         0
+                clrtext                            119D     119D        8         0
+
+        CLASS   STRCODE        
+
+        CLASS   STRING         
+                strings                             800      800       B5         0
+
+        CLASS   CONST          
+
+        CLASS   ENTRY          
+
+        CLASS   COMMON         
+                cstackCOMMON                         70       70        A         1
+                bssCOMMON                            7A       7A        4         1
+
+        CLASS   BANK0          
+                cstackBANK0                          20       20       2E         1
+                bssBANK0                             4E       4E       20         1
+
+        CLASS   BANK1          
+                bssBANK1                             A0       A0       50         1
+
+        CLASS   BANK2          
+
+        CLASS   BANK3          
+
+        CLASS   RAM            
+
+        CLASS   ABS1           
+                abs_s1                               7E       7E        2         1
+
+        CLASS   SFR0           
+
+        CLASS   SFR1           
+
+        CLASS   SFR2           
+
+        CLASS   SFR3           
+
+        CLASS   CONFIG         
+                config                             2007     2007        2         0
+
+        CLASS   IDLOC          
+
+        CLASS   EEDATA         
+
+
+
+SEGMENTS        Name                           Load    Length   Top    Selector   Space  Class     Delta
+
+                reset_vec                      000000  000003  000003         0       0  CODE        2
+                intentry                       000004  0007F6  0007FA         8       0  CODE        2
+                cstackBANK0                    000020  00004E  00006E        20       1  BANK0       1
+                cstackCOMMON                   000070  00000E  00007E        70       1  COMMON      1
+                bssBANK1                       0000A0  000050  0000F0        A0       1  BANK1       1
+                strings                        000800  0000B5  0008B5      1000       0  STRING      2
+                text32                         0008B8  000064  00091C      1170       0  CODE        2
+                text8                          00091C  000082  00099E      1238       0  CODE        2
+                text34                         00099E  0000A8  000A46      133C       0  CODE        2
+                text21                         000A46  0000EC  000B32      148C       0  CODE        2
+                text23                         000B32  00010E  000C40      1664       0  CODE        2
+                text31                         000C40  000115  000D55      1880       0  CODE        2
+                maintext                       000D55  0002AB  001000      1AAA       0  CODE        2
+                clrtext                        00119D  000008  0011A5      233A       0  CODE        2
+                text30                         0011A5  00000E  0011B3      234A       0  CODE        2
+                text36                         0011B3  00001B  0011CE      2366       0  CODE        2
+                text9                          0011CE  00001B  0011E9      239C       0  CODE        2
+                text6                          0011E9  00001B  001204      23D2       0  CODE        2
+                text19                         001204  00001D  001221      2408       0  CODE        2
+                text15                         001221  000024  001245      2442       0  CODE        2
+                text14                         001245  000026  00126B      248A       0  CODE        2
+                text40                         00126B  000029  001294      24D6       0  CODE        2
+                text38                         001294  00002D  0012C1      2528       0  CODE        2
+                text13                         0012C1  00002D  0012EE      2582       0  CODE        2
+                text22                         0012EE  00002E  00131C      25DC       0  CODE        2
+                text25                         00131C  00002F  00134B      2638       0  CODE        2
+                text7                          00134B  00002F  00137A      2696       0  CODE        2
+                text29                         00137A  000030  0013AA      26F4       0  CODE        2
+                text27                         0013AA  000030  0013DA      2754       0  CODE        2
+                text3                          0013DA  000033  00140D      27B4       0  CODE        2
+                text37                         00140D  000034  001441      281A       0  CODE        2
+                text17                         001441  000034  001475      2882       0  CODE        2
+                text20                         001475  000038  0014AD      28EA       0  CODE        2
+                text39                         0014AD  00003A  0014E7      295A       0  CODE        2
+                text26                         0014E7  00003D  001524      29CE       0  CODE        2
+                text24                         001524  000040  001564      2A48       0  CODE        2
+                text11                         001564  000040  0015A4      2AC8       0  CODE        2
+                text35                         0015A4  000043  0015E7      2B48       0  CODE        2
+                text16                         0015E7  000046  00162D      2BCE       0  CODE        2
+                text18                         00162D  00004F  00167C      2C5A       0  CODE        2
+                text5                          00167C  00004F  0016CB      2CF8       0  CODE        2
+                text1                          0016CB  000054  00171F      2D96       0  CODE        2
+                text4                          00171F  00006F  00178E      2E3E       0  CODE        2
+                text10                         00178E  000072  001800      2F1C       0  CODE        2
+                config                         002007  000002  002009      400E       0  CONFIG      2
+
+
+UNUSED ADDRESS RANGES
+
+        Name                Unused          Largest block    Delta
+        BANK0            006E-006F              2           1
+        BANK2            0110-016F             60           1
+        BANK3            0190-01EF             60           1
+        CODE             0003-0003              1           2
+                         07FA-07FF              6
+                         08B5-08B7              3
+                         1000-119C            19D
+                         1800-1FFF            800
+        CONST            0003-0003              1           2
+                         07FA-07FF              6
+                         08B5-08B7              3
+                         1000-119C            100
+                         1800-1FFF            100
+        EEDATA           2100-21FF            100           2
+        ENTRY            0003-0003              1           2
+                         07FA-07FF              6
+                         08B5-08B7              3
+                         1000-119C            100
+                         1800-1FFF            100
+        IDLOC            2000-2003              4           2
+        RAM              006E-006F              2           1
+                         0110-016F             60
+                         0190-01EF             60
+        SFR0             0000-001F             20           1
+        SFR1             0080-009F             20           1
+        SFR2             0100-010F             10           1
+        SFR3             0180-018F             10           1
+        STACK            0110-016F             60           1
+        STRCODE          0003-0003              1           2
+                         07FA-07FF              6
+                         08B5-08B7              3
+                         1000-119C            19D
+                         1800-1FFF            800
+        STRING           0003-0003              1           2
+                         07FA-07FF              6
+                         08B5-08B7              3
+                         1000-119C            100
+                         1800-1FFF            100
+
+                                  Symbol Table
+
+?_Charging_Consumption            cstackBANK0  0020
+?_TIME_COUNTER                    cstackBANK0  0020
+BCD@R1                            cstackBANK0  0020
+BCD_C@R1                          cstackBANK0  0020
+BCD_CC@R1                         cstackBANK0  0020
+BCD_CONVER@R1                     cstackBANK0  0022
+BCD_CONVER@R2                     cstackBANK0  0023
+BCD_CONVER@k                      cstackBANK0  0024
+Charging_Consumption@LI0          cstackBANK0  0045
+Charging_Consumption@LI1          cstackBANK0  003D
+Charging_Consumption@LI2          cstackBANK0  0041
+Charging_Consumption@LI3          cstackBANK0  0039
+Charging_Consumption@R2           cstackBANK0  0034
+Charging_Consumption@vehicle_type cstackBANK0  0038
+DISP_C@I                          cstackBANK0  002C
+DISP_C@line                       cstackBANK0  002B
+DISP_ENERGY@R1                    cstackBANK0  0030
+DISP_MENU@A                       cstackBANK0  0023
+DISP_MENU@I                       cstackBANK0  0021
+DISP_MENU@J                       cstackBANK0  0022
+Delay@j                           cstackBANK0  0023
+Delay@k                           cstackBANK0  0025
+Delay@n                           cstackBANK0  0020
+Delay_21us@n                      cstackBANK0  0020
+Full_Check@i                      cstackBANK0  0023
+Full_Check@j                      cstackBANK0  0025
+Full_Check@k                      cstackBANK0  0024
+HOUR_PLUS@R2                      cstackBANK0  0026
+HOUR_PLUS@R3                      cstackBANK0  0027
+LCD_BUSY@R1                       cstackBANK0  0024
+LCD_READ@R1                       cstackBANK0  0022
+LCD_WRITE@FLAG                    cstackBANK0  0025
+LCD_WRITE@R1                      cstackBANK0  0028
+LCD_WRITE@R2                      cstackBANK0  0029
+LCD_WRITE_4@FLAG                  cstackBANK0  0020
+LCD_WRITE_4@R1                    cstackBANK0  0021
+MINUTE_PLUS@R1                    cstackBANK0  0027
+MINUTE_PLUS@R2                    cstackBANK0  0025
+MINUTE_PLUS@R3                    cstackBANK0  0028
+Music_Play@a                      cstackBANK0  0028
+READ_DS1302@addr                  cstackBANK0  0024
+READ_DS1302@data                  cstackBANK0  0025
+Read_ds1302@data                  cstackBANK0  0021
+Read_ds1302@i                     cstackBANK0  0022
+SECOND_PLUS@R1                    cstackBANK0  0027
+SECOND_PLUS@R2                    cstackBANK0  0025
+SECOND_PLUS@R3                    cstackBANK0  0028
+TIME_COUNTER@R1                   cstackBANK0  0027
+TIME_COUNTER@R2                   cstackBANK0  0028
+TIME_COUNTER@R3                   cstackBANK0  0025
+TIME_COUNTER@R4                   cstackBANK0  0020
+TIME_COUNTER@R5                   cstackBANK0  0022
+TIME_COUNTER@R6                   cstackBANK0  0023
+TIME_DEVICE@LI0                   cstackBANK0  0030
+TIME_DEVICE@LI1                   cstackBANK0  002C
+TIME_DEVICE@LI2                   cstackBANK0  002E
+TIME_DEVICE@LI3                   cstackBANK0  002A
+TIME_DEVICE@R1                    cstackBANK0  0025
+TIME_DEVICE@vehicle_type          cstackBANK0  0027
+WRITE_DS1302@addr                 cstackBANK0  0024
+WRITE_DS1302@data                 cstackBANK0  0023
+Write_ds1302@data                 cstackBANK0  0021
+Write_ds1302@i                    cstackBANK0  0022
+_AA                               bssBANK1     00B8
+_ANSEL                            (abs)        0188
+_ANSELH                           (abs)        0189
+_BCD                              text32       08B8
+_BCD_C                            text22       12EE
+_BCD_CC                           text31       0C40
+_BCD_CONVER                       text15       1221
+_BW                               bssBANK0     006A
+_CCP1CON                          (abs)        0017
+_CCPR1L                           (abs)        0015
+_CEF_PR2                          strings      0843
+_CEF_X                            strings      0837
+_Charging_Consumption             text33       0028
+_DD                               bssBANK1     00C8
+_DISP_C                           text25       131C
+_DISP_ENERGY                      text23       0B32
+_DISP_MENU                        text24       1524
+_DISP_PRESENTTIME                 text21       0A46
+_DS1302_CSH                       text18       162D
+_Day                              bssBANK0     0067
+_Delay                            text13       12C1
+_Delay_21us                       text30       11A5
+_First_power_output               bssCOMMON    007A
+_Full_Check                       text17       1441
+_GW                               bssBANK0     0068
+_GetPresentTime                   text16       15E7
+_HOUR_PLUS                        text14       1245
+_Hour                             bssCOMMON    007B
+_INTCON                           (abs)        000B
+_IOCB                             (abs)        0096
+_LCD_BUSY                         text28       07E7
+_LCD_INITIAL                      text12       0760
+_LCD_READ                         text29       137A
+_LCD_WRITE                        text26       14E7
+_LCD_WRITE_4                      text27       13AA
+_MENU0                            strings      08A4
+_MENU1                            strings      0893
+_MENU2                            strings      0882
+_MENU3                            strings      0871
+_MENU4                            strings      0860
+_MENU5                            strings      084F
+_MINUTE_PLUS                      text11       1564
+_Minute                           bssCOMMON    007C
+_Month                            bssBANK0     0066
+_Music_Play                       text10       178E
+_OPEN_DY                          strings      081E
+_OPEN_PR2                         strings      082B
+_OPEN_X                           strings      0806
+_P2                               bssBANK0     005E
+_PICIO_INITIAL                    text9        11CE
+_PORTB                            (abs)        0006
+_PORTC                            (abs)        0007
+_PORTD                            (abs)        0008
+_PR2                              (abs)        0092
+_Play_Music                       text8        091C
+_QW                               bssBANK0     006B
+_RB1                              (abs)        0031
+_RB2                              (abs)        0032
+_RB4                              (abs)        0034
+_RB5                              (abs)        0035
+_RBIF                             (abs)        0058
+_RC2                              (abs)        003A
+_RC3                              (abs)        003B
+_RC4                              (abs)        003C
+_RC5                              (abs)        003D
+_RD4                              (abs)        0044
+_RD5                              (abs)        0045
+_RD6                              (abs)        0046
+_READ_DS1302                      text6        11E9
+_READ_TIME                        text5        167C
+_Read_ds1302                      text7        134B
+_SECOND_PLUS                      text4        171F
+_SET_KEY                          bssBANK0     0065
+_SW                               bssBANK0     0069
+_SWW                              bssBANK0     006D
+_Second                           bssCOMMON    007D
+_Second_power_output              bssBANK0     0062
+_T2CON                            (abs)        0012
+_TIME_COUNTER                     text3        13DA
+_TIME_DEVICE                      text2        04AF
+_TIME_KEY                         bssBANK0     0064
+_TRISA                            (abs)        0085
+_TRISB                            (abs)        0086
+_TRISC                            (abs)        0087
+_TRISC2                           (abs)        043A
+_TRISC5                           (abs)        043D
+_TRISD                            (abs)        0088
+_Third_power_output               bssBANK0     0061
+_WRITE_DS1302                     text19       1204
+_WW                               bssBANK0     006C
+_Write_ds1302                     text20       1475
+_Year                             bssBANK0     005C
+__CFG_BOR4V$BOR40V                (abs)        0000
+__CFG_BOREN$OFF                   (abs)        0000
+__CFG_CP$OFF                      (abs)        0000
+__CFG_CPD$OFF                     (abs)        0000
+__CFG_FCMEN$OFF                   (abs)        0000
+__CFG_FOSC$XT                     (abs)        0000
+__CFG_IESO$OFF                    (abs)        0000
+__CFG_LVP$OFF                     (abs)        0000
+__CFG_MCLRE$ON                    (abs)        0000
+__CFG_PWRTE$OFF                   (abs)        0000
+__CFG_WDTE$OFF                    (abs)        0000
+__CFG_WRT$OFF                     (abs)        0000
+__Habs1                           abs1         0000
+__Hbank0                          bank0        0000
+__Hbank1                          bank1        0000
+__Hbank2                          bank2        0000
+__Hbank3                          bank3        0000
+__HbssBANK0                       bssBANK0     0000
+__HbssBANK1                       bssBANK1     0000
+__HbssCOMMON                      bssCOMMON    0000
+__Hcinit                          cinit        0028
+__Hclrtext                        clrtext      0000
+__Hcode                           code         0000
+__Hcommon                         common       0000
+__Hconfig                         config       2009
+__HcstackBANK0                    cstackBANK0  0000
+__HcstackCOMMON                   cstackCOMMON 0000
+__Heeprom_data                    eeprom_data  0000
+__Hend_init                       end_init     000F
+__Hfunctab                        functab      0000
+__Hidloc                          idloc        0000
+__Hinit                           init         000C
+__Hintentry                       intentry     000C
+__Hmaintext                       maintext     0000
+__Hpowerup                        powerup      0000
+__Hram                            ram          0000
+__Hreset_vec                      reset_vec    0003
+__Hsfr0                           sfr0         0000
+__Hsfr1                           sfr1         0000
+__Hsfr2                           sfr2         0000
+__Hsfr3                           sfr3         0000
+__Hspace_0                        (abs)        2009
+__Hspace_1                        (abs)        00F0
+__Hspace_2                        (abs)        0000
+__Hspace_3                        (abs)        0000
+__Hstack                          stack        0000
+__Hstrings                        strings      0000
+__Htext                           text         0000
+__KEY                             bssBANK0     0063
+__Labs1                           abs1         0000
+__Lbank0                          bank0        0000
+__Lbank1                          bank1        0000
+__Lbank2                          bank2        0000
+__Lbank3                          bank3        0000
+__LbssBANK0                       bssBANK0     0000
+__LbssBANK1                       bssBANK1     0000
+__LbssCOMMON                      bssCOMMON    0000
+__Lcinit                          cinit        000F
+__Lclrtext                        clrtext      0000
+__Lcode                           code         0000
+__Lcommon                         common       0000
+__Lconfig                         config       2007
+__LcstackBANK0                    cstackBANK0  0000
+__LcstackCOMMON                   cstackCOMMON 0000
+__Leeprom_data                    eeprom_data  0000
+__Lend_init                       end_init     000C
+__Lfunctab                        functab      0000
+__Lidloc                          idloc        0000
+__Linit                           init         000C
+__Lintentry                       intentry     0004
+__Lmaintext                       maintext     0000
+__Lpowerup                        powerup      0000
+__Lram                            ram          0000
+__Lreset_vec                      reset_vec    0000
+__Lsfr0                           sfr0         0000
+__Lsfr1                           sfr1         0000
+__Lsfr2                           sfr2         0000
+__Lsfr3                           sfr3         0000
+__Lspace_0                        (abs)        0000
+__Lspace_1                        (abs)        0000
+__Lspace_2                        (abs)        0000
+__Lspace_3                        (abs)        0000
+__Lstack                          stack        0000
+__Lstrings                        strings      0000
+__Ltext                           text         0000
+__S0                              (abs)        2009
+__S1                              (abs)        00F0
+__S2                              (abs)        0000
+__S3                              (abs)        0000
+___int_sp                         stack        0000
+___latbits                        (abs)        0002
+___sp                             stack        0000
+__end_of_BCD                      text32       091C
+__end_of_BCD_C                    text22       131C
+__end_of_BCD_CC                   text31       0D55
+__end_of_BCD_CONVER               text15       1245
+__end_of_CEF_PR2                  strings      084F
+__end_of_CEF_X                    strings      0843
+__end_of_Charging_Consumption     text33       04AF
+__end_of_DISP_C                   text25       134B
+__end_of_DISP_ENERGY              text23       0C40
+__end_of_DISP_MENU                text24       1564
+__end_of_DISP_PRESENTTIME         text21       0B32
+__end_of_DS1302_CSH               text18       167C
+__end_of_Delay                    text13       12EE
+__end_of_Delay_21us               text30       11B3
+__end_of_Full_Check               text17       1475
+__end_of_GetPresentTime           text16       162D
+__end_of_HOUR_PLUS                text14       126B
+__end_of_LCD_BUSY                 text28       07FA
+__end_of_LCD_INITIAL              text12       07E7
+__end_of_LCD_READ                 text29       13AA
+__end_of_LCD_WRITE                text26       1524
+__end_of_LCD_WRITE_4              text27       13DA
+__end_of_MENU0                    strings      08B5
+__end_of_MENU1                    strings      08A4
+__end_of_MENU2                    strings      0893
+__end_of_MENU3                    strings      0882
+__end_of_MENU4                    strings      0871
+__end_of_MENU5                    strings      0860
+__end_of_MINUTE_PLUS              text11       15A4
+__end_of_Music_Play               text10       1800
+__end_of_OPEN_DY                  strings      082B
+__end_of_OPEN_PR2                 strings      0837
+__end_of_OPEN_X                   strings      081E
+__end_of_PICIO_INITIAL            text9        11E9
+__end_of_Play_Music               text8        099E
+__end_of_READ_DS1302              text6        1204
+__end_of_READ_TIME                text5        16CB
+__end_of_Read_ds1302              text7        137A
+__end_of_SECOND_PLUS              text4        178E
+__end_of_TIME_COUNTER             text3        140D
+__end_of_TIME_DEVICE              text2        0760
+__end_of_WRITE_DS1302             text19       1221
+__end_of_Write_ds1302             text20       14AD
+__end_of__initialization          cinit        0024
+__end_of__stringtab               strings      0806
+__end_of_clear_count              text1        171F
+__end_of_isr                      text34       0A46
+__end_of_main                     maintext     1000
+__end_ofi1_Delay                  text40       1294
+__end_ofi1_GetPresentTime         text39       14E7
+__end_ofi1_READ_DS1302            text36       11CE
+__end_ofi1_READ_TIME              text35       15E7
+__end_ofi1_Read_ds1302            text38       12C1
+__end_ofi1_Write_ds1302           text37       1441
+__initialization                  cinit        000F
+__pbssBANK0                       bssBANK0     004E
+__pbssBANK1                       bssBANK1     00A0
+__pbssCOMMON                      bssCOMMON    007A
+__pcstackBANK0                    cstackBANK0  0020
+__pcstackCOMMON                   cstackCOMMON 0070
+__pintentry                       intentry     0004
+__pmaintext                       maintext     0D55
+__pstrings                        strings      0800
+__ptext1                          text1        16CB
+__ptext10                         text10       178E
+__ptext11                         text11       1564
+__ptext12                         text12       0760
+__ptext13                         text13       12C1
+__ptext14                         text14       1245
+__ptext15                         text15       1221
+__ptext16                         text16       15E7
+__ptext17                         text17       1441
+__ptext18                         text18       162D
+__ptext19                         text19       1204
+__ptext2                          text2        04AF
+__ptext20                         text20       1475
+__ptext21                         text21       0A46
+__ptext22                         text22       12EE
+__ptext23                         text23       0B32
+__ptext24                         text24       1524
+__ptext25                         text25       131C
+__ptext26                         text26       14E7
+__ptext27                         text27       13AA
+__ptext28                         text28       07E7
+__ptext29                         text29       137A
+__ptext3                          text3        13DA
+__ptext30                         text30       11A5
+__ptext31                         text31       0C40
+__ptext32                         text32       08B8
+__ptext33                         text33       0028
+__ptext34                         text34       099E
+__ptext35                         text35       15A4
+__ptext36                         text36       11B3
+__ptext37                         text37       140D
+__ptext38                         text38       1294
+__ptext39                         text39       14AD
+__ptext4                          text4        171F
+__ptext40                         text40       126B
+__ptext5                          text5        167C
+__ptext6                          text6        11E9
+__ptext7                          text7        134B
+__ptext8                          text8        091C
+__ptext9                          text9        11CE
+__size_of_BCD                     (abs)        0000
+__size_of_BCD_C                   (abs)        0000
+__size_of_BCD_CC                  (abs)        0000
+__size_of_BCD_CONVER              (abs)        0000
+__size_of_Charging_Consumption    (abs)        0000
+__size_of_DISP_C                  (abs)        0000
+__size_of_DISP_ENERGY             (abs)        0000
+__size_of_DISP_MENU               (abs)        0000
+__size_of_DISP_PRESENTTIME        (abs)        0000
+__size_of_DS1302_CSH              (abs)        0000
+__size_of_Delay                   (abs)        0000
+__size_of_Delay_21us              (abs)        0000
+__size_of_Full_Check              (abs)        0000
+__size_of_GetPresentTime          (abs)        0000
+__size_of_HOUR_PLUS               (abs)        0000
+__size_of_LCD_BUSY                (abs)        0000
+__size_of_LCD_INITIAL             (abs)        0000
+__size_of_LCD_READ                (abs)        0000
+__size_of_LCD_WRITE               (abs)        0000
+__size_of_LCD_WRITE_4             (abs)        0000
+__size_of_MINUTE_PLUS             (abs)        0000
+__size_of_Music_Play              (abs)        0000
+__size_of_PICIO_INITIAL           (abs)        0000
+__size_of_Play_Music              (abs)        0000
+__size_of_READ_DS1302             (abs)        0000
+__size_of_READ_TIME               (abs)        0000
+__size_of_Read_ds1302             (abs)        0000
+__size_of_SECOND_PLUS             (abs)        0000
+__size_of_TIME_COUNTER            (abs)        0000
+__size_of_TIME_DEVICE             (abs)        0000
+__size_of_WRITE_DS1302            (abs)        0000
+__size_of_Write_ds1302            (abs)        0000
+__size_of_clear_count             (abs)        0000
+__size_of_isr                     (abs)        0000
+__size_of_main                    (abs)        0000
+__size_ofi1_Delay                 (abs)        0000
+__size_ofi1_GetPresentTime        (abs)        0000
+__size_ofi1_READ_DS1302           (abs)        0000
+__size_ofi1_READ_TIME             (abs)        0000
+__size_ofi1_Read_ds1302           (abs)        0000
+__size_ofi1_Write_ds1302          (abs)        0000
+__stringbase                      strings      0805
+__stringtab                       strings      0800
+_clear_count                      text1        16CB
+_count                            bssBANK1     00A0
+_hour_counter                     bssBANK1     00E4
+_hour_store                       bssBANK0     0057
+_isr                              text34       099E
+_main                             maintext     0D55
+_minute_counter                   bssBANK1     00E7
+_minute_store                     bssBANK1     00EA
+_present_cost                     bssBANK1     00D8
+_second_counter                   bssBANK0     0054
+_second_store                     bssBANK1     00ED
+_timer_counter                    bssBANK0     004E
+_timer_store                      bssBANK0     0060
+_x                                bssBANK0     005A
+btemp                             (abs)        007E
+clear_count@R1                    cstackBANK0  0022
+clear_ram0                        clrtext      119D
+end_of_initialization             cinit        0024
+i1Delay@j                         cstackCOMMON 0073
+i1Delay@k                         cstackCOMMON 0075
+i1Delay@n                         cstackCOMMON 0070
+i1READ_DS1302@addr                cstackCOMMON 0074
+i1READ_DS1302@data                cstackCOMMON 0075
+i1Read_ds1302@data                cstackCOMMON 0071
+i1Read_ds1302@i                   cstackCOMMON 0072
+i1Write_ds1302@data               cstackCOMMON 0071
+i1Write_ds1302@i                  cstackCOMMON 0072
+i1_Delay                          text40       126B
+i1_GetPresentTime                 text39       14AD
+i1_READ_DS1302                    text36       11B3
+i1_READ_TIME                      text35       15A4
+i1_Read_ds1302                    text38       1294
+i1_Write_ds1302                   text37       140D
+interrupt_function                intentry     0004
+intlevel0                         functab      0000
+intlevel1                         functab      0000
+intlevel2                         functab      0000
+intlevel3                         functab      0000
+intlevel4                         functab      0000
+intlevel5                         functab      0000
+main@k                            cstackBANK0  004D
+reset_vec                         reset_vec    0000
+saved_w                           (abs)        007E
+stackhi                           (abs)        0000
+stacklo                           (abs)        0000
+start                             init         000C
+start_initialization              cinit        000F
+wtemp0                            (abs)        007E
+
+
+FUNCTION INFORMATION:
+
+ *************** function _main *****************
+ Defined at:
+		line 35 in file "main.c"
+ Parameters:    Size  Location     Type
+		None
+ Auto vars:     Size  Location     Type
+  k               1   45[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, fsr0l, fsr0h, status,2, status,0, btemp+1, pclath, cstack
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       1       0       0       0
+      Temps:          0       4       0       0       0
+      Totals:         0       5       0       0       0
+Total ram usage:        5 bytes
+ Hardware stack levels required when called:    9
+ This function calls:
+		_Charging_Consumption
+		_DISP_C
+		_DISP_ENERGY
+		_DISP_MENU
+		_DISP_PRESENTTIME
+		_DS1302_CSH
+		_Delay
+		_Full_Check
+		_GetPresentTime
+		_HOUR_PLUS
+		_LCD_INITIAL
+		_MINUTE_PLUS
+		_Music_Play
+		_PICIO_INITIAL
+		_Play_Music
+		_READ_TIME
+		_SECOND_PLUS
+		_TIME_COUNTER
+		_TIME_DEVICE
+		_clear_count
+ This function is called by:
+		Startup code after reset
+ This function uses a non-reentrant model
+
+
+ *************** function _clear_count *****************
+ Defined at:
+		line 248 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+  R1              1    wreg     unsigned char 
+ Auto vars:     Size  Location     Type
+  R1              1    2[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, fsr0l, fsr0h, status,2, status,0
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       1       0       0       0
+      Temps:          0       2       0       0       0
+      Totals:         0       3       0       0       0
+Total ram usage:        3 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    4
+ This function calls:
+		Nothing
+ This function is called by:
+		_main
+ This function uses a non-reentrant model
+
+
+ *************** function _TIME_DEVICE *****************
+ Defined at:
+		line 192 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+  R1              2    5[BANK0 ] int 
+  vehicle_type    1    7[BANK0 ] unsigned char 
+ Auto vars:     Size  Location     Type
+  LI0             2   16[BANK0 ] unsigned int 
+  LI2             2   14[BANK0 ] unsigned int 
+  LI1             2   12[BANK0 ] unsigned int 
+  LI3             2   10[BANK0 ] unsigned int 
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, fsr0l, fsr0h, status,2, status,0, pclath, cstack
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       3       0       0       0
+      Locals:         0       8       0       0       0
+      Temps:          0       2       0       0       0
+      Totals:         0      13       0       0       0
+Total ram usage:       13 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    5
+ This function calls:
+		_BCD_CONVER
+ This function is called by:
+		_main
+ This function uses a non-reentrant model
+
+
+ *************** function _TIME_COUNTER *****************
+ Defined at:
+		line 105 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+  R4              2    0[BANK0 ] int 
+  R5              1    2[BANK0 ] unsigned char 
+  R6              1    3[BANK0 ] unsigned char 
+ Auto vars:     Size  Location     Type
+  R3              2    5[BANK0 ] int 
+  R2              1    8[BANK0 ] unsigned char 
+  R1              1    7[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  2    0[BANK0 ] unsigned int 
+ Registers used:
+		wreg, status,2, status,0
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       4       0       0       0
+      Locals:         0       4       0       0       0
+      Temps:          0       1       0       0       0
+      Totals:         0       9       0       0       0
+Total ram usage:        9 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    4
+ This function calls:
+		Nothing
+ This function is called by:
+		_main
+ This function uses a non-reentrant model
+
+
+ *************** function _SECOND_PLUS *****************
+ Defined at:
+		line 121 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+  R1              1    wreg     unsigned char 
+  R2              1    5[BANK0 ] unsigned char 
+ Auto vars:     Size  Location     Type
+  R1              1    7[BANK0 ] unsigned char 
+  R3              1    8[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      unsigned char 
+ Registers used:
+		wreg, status,2, status,0, pclath, cstack
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       1       0       0       0
+      Locals:         0       2       0       0       0
+      Temps:          0       1       0       0       0
+      Totals:         0       4       0       0       0
+Total ram usage:        4 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    5
+ This function calls:
+		_BCD_CONVER
+ This function is called by:
+		_main
+ This function uses a non-reentrant model
+
+
+ *************** function _READ_TIME *****************
+ Defined at:
+		line 85 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+		None
+ Auto vars:     Size  Location     Type
+		None
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, status,2, status,0, pclath, cstack
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       0       0       0       0
+      Temps:          0       1       0       0       0
+      Totals:         0       1       0       0       0
+Total ram usage:        1 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    6
+ This function calls:
+		_READ_DS1302
+ This function is called by:
+		_main
+ This function uses a non-reentrant model
+
+
+ *************** function _READ_DS1302 *****************
+ Defined at:
+		line 73 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+  addr            1    wreg     unsigned char 
+ Auto vars:     Size  Location     Type
+  addr            1    4[BANK0 ] unsigned char 
+  data            1    5[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      unsigned char 
+ Registers used:
+		wreg, status,2, status,0, pclath, cstack
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       2       0       0       0
+      Temps:          0       1       0       0       0
+      Totals:         0       3       0       0       0
+Total ram usage:        3 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    5
+ This function calls:
+		_Read_ds1302
+		_Write_ds1302
+ This function is called by:
+		_READ_TIME
+ This function uses a non-reentrant model
+
+
+ *************** function _Read_ds1302 *****************
+ Defined at:
+		line 56 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+		None
+ Auto vars:     Size  Location     Type
+  i               1    2[BANK0 ] unsigned char 
+  data            1    1[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      unsigned char 
+ Registers used:
+		wreg, status,2, status,0
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       2       0       0       0
+      Temps:          0       1       0       0       0
+      Totals:         0       3       0       0       0
+Total ram usage:        3 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    4
+ This function calls:
+		Nothing
+ This function is called by:
+		_READ_DS1302
+ This function uses a non-reentrant model
+
+
+ *************** function _Play_Music *****************
+ Defined at:
+		line 93 in file "MATH.c"
+ Parameters:    Size  Location     Type
+		None
+ Auto vars:     Size  Location     Type
+		None
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, fsr0l, fsr0h, status,2, status,0, btemp+1, pclath, cstack
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       0       0       0       0
+      Temps:          0       3       0       0       0
+      Totals:         0       3       0       0       0
+Total ram usage:        3 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    5
+ This function calls:
+		_Delay
+ This function is called by:
+		_main
+ This function uses a non-reentrant model
+
+
+ *************** function _PICIO_INITIAL *****************
+ Defined at:
+		line 4 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+		None
+ Auto vars:     Size  Location     Type
+		None
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, status,2
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       0       0       0       0
+      Temps:          0       0       0       0       0
+      Totals:         0       0       0       0       0
+Total ram usage:        0 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    4
+ This function calls:
+		Nothing
+ This function is called by:
+		_main
+ This function uses a non-reentrant model
+
+
+ *************** function _Music_Play *****************
+ Defined at:
+		line 70 in file "MATH.c"
+ Parameters:    Size  Location     Type
+  a               1    wreg     unsigned char 
+ Auto vars:     Size  Location     Type
+  a               1    8[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, fsr0l, fsr0h, status,2, status,0, pclath, cstack
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       1       0       0       0
+      Temps:          0       2       0       0       0
+      Totals:         0       3       0       0       0
+Total ram usage:        3 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    5
+ This function calls:
+		_Delay
+ This function is called by:
+		_main
+ This function uses a non-reentrant model
+
+
+ *************** function _MINUTE_PLUS *****************
+ Defined at:
+		line 155 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+  R1              1    wreg     unsigned char 
+  R2              1    5[BANK0 ] unsigned char 
+ Auto vars:     Size  Location     Type
+  R1              1    7[BANK0 ] unsigned char 
+  R3              1    8[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      unsigned char 
+ Registers used:
+		wreg, status,2, status,0, pclath, cstack
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       1       0       0       0
+      Locals:         0       2       0       0       0
+      Temps:          0       1       0       0       0
+      Totals:         0       4       0       0       0
+Total ram usage:        4 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    5
+ This function calls:
+		_BCD_CONVER
+ This function is called by:
+		_main
+ This function uses a non-reentrant model
+
+
+ *************** function _LCD_INITIAL *****************
+ Defined at:
+		line 4 in file "LCD.c"
+ Parameters:    Size  Location     Type
+		None
+ Auto vars:     Size  Location     Type
+		None
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, status,2, status,0, pclath, cstack
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       0       0       0       0
+      Temps:          0       0       0       0       0
+      Totals:         0       0       0       0       0
+Total ram usage:        0 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    7
+ This function calls:
+		_Delay
+		_Delay_21us
+		_LCD_BUSY
+		_LCD_WRITE
+		_LCD_WRITE_4
+ This function is called by:
+		_main
+ This function uses a non-reentrant model
+
+
+ *************** function _Delay *****************
+ Defined at:
+		line 4 in file "DELAY.c"
+ Parameters:    Size  Location     Type
+  n               2    0[BANK0 ] unsigned int 
+ Auto vars:     Size  Location     Type
+  j               2    3[BANK0 ] unsigned int 
+  k               1    5[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, status,2, status,0
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       2       0       0       0
+      Locals:         0       3       0       0       0
+      Temps:          0       1       0       0       0
+      Totals:         0       6       0       0       0
+Total ram usage:        6 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    4
+ This function calls:
+		Nothing
+ This function is called by:
+		_main
+		_LCD_INITIAL
+		_Music_Play
+		_Play_Music
+ This function uses a non-reentrant model
+
+
+ *************** function _HOUR_PLUS *****************
+ Defined at:
+		line 178 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+  R2              1    wreg     unsigned char 
+ Auto vars:     Size  Location     Type
+  R2              1    6[BANK0 ] unsigned char 
+  R3              1    7[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      unsigned char 
+ Registers used:
+		wreg, status,2, status,0, pclath, cstack
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       2       0       0       0
+      Temps:          0       1       0       0       0
+      Totals:         0       3       0       0       0
+Total ram usage:        3 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    5
+ This function calls:
+		_BCD_CONVER
+ This function is called by:
+		_main
+ This function uses a non-reentrant model
+
+
+ *************** function _BCD_CONVER *****************
+ Defined at:
+		line 4 in file "MATH.c"
+ Parameters:    Size  Location     Type
+  k               1    wreg     unsigned char 
+ Auto vars:     Size  Location     Type
+  k               1    4[BANK0 ] unsigned char 
+  R2              1    3[BANK0 ] unsigned char 
+  R1              1    2[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      unsigned char 
+ Registers used:
+		wreg, status,2, status,0
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       3       0       0       0
+      Temps:          0       2       0       0       0
+      Totals:         0       5       0       0       0
+Total ram usage:        5 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    4
+ This function calls:
+		Nothing
+ This function is called by:
+		_SECOND_PLUS
+		_MINUTE_PLUS
+		_HOUR_PLUS
+		_TIME_DEVICE
+ This function uses a non-reentrant model
+
+
+ *************** function _GetPresentTime *****************
+ Defined at:
+		line 94 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+		None
+ Auto vars:     Size  Location     Type
+		None
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, status,2, status,0
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       0       0       0       0
+      Temps:          0       4       0       0       0
+      Totals:         0       4       0       0       0
+Total ram usage:        4 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    4
+ This function calls:
+		Nothing
+ This function is called by:
+		_main
+ This function uses a non-reentrant model
+
+
+ *************** function _Full_Check *****************
+ Defined at:
+		line 287 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+  i               1    wreg     unsigned char 
+ Auto vars:     Size  Location     Type
+  i               1    3[BANK0 ] unsigned char 
+  j               1    5[BANK0 ] unsigned char 
+  k               1    4[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      unsigned char 
+ Registers used:
+		wreg, fsr0l, fsr0h, status,2, status,0
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       3       0       0       0
+      Temps:          0       3       0       0       0
+      Totals:         0       6       0       0       0
+Total ram usage:        6 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    4
+ This function calls:
+		Nothing
+ This function is called by:
+		_main
+ This function uses a non-reentrant model
+
+
+ *************** function _DS1302_CSH *****************
+ Defined at:
+		line 19 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+		None
+ Auto vars:     Size  Location     Type
+		None
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, status,2, status,0, pclath, cstack
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       0       0       0       0
+      Temps:          0       1       0       0       0
+      Totals:         0       1       0       0       0
+Total ram usage:        1 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    6
+ This function calls:
+		_WRITE_DS1302
+ This function is called by:
+		_main
+ This function uses a non-reentrant model
+
+
+ *************** function _WRITE_DS1302 *****************
+ Defined at:
+		line 45 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+  addr            1    wreg     unsigned char 
+  data            1    3[BANK0 ] unsigned char 
+ Auto vars:     Size  Location     Type
+  addr            1    4[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, status,2, status,0, pclath, cstack
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       1       0       0       0
+      Locals:         0       1       0       0       0
+      Temps:          0       0       0       0       0
+      Totals:         0       2       0       0       0
+Total ram usage:        2 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    5
+ This function calls:
+		_Write_ds1302
+ This function is called by:
+		_DS1302_CSH
+ This function uses a non-reentrant model
+
+
+ *************** function _Write_ds1302 *****************
+ Defined at:
+		line 29 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+  data            1    wreg     unsigned char 
+ Auto vars:     Size  Location     Type
+  data            1    1[BANK0 ] unsigned char 
+  i               1    2[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, status,2, status,0
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       2       0       0       0
+      Temps:          0       1       0       0       0
+      Totals:         0       3       0       0       0
+Total ram usage:        3 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    4
+ This function calls:
+		Nothing
+ This function is called by:
+		_WRITE_DS1302
+		_READ_DS1302
+ This function uses a non-reentrant model
+
+
+ *************** function _DISP_PRESENTTIME *****************
+ Defined at:
+		line 99 in file "LCD.c"
+ Parameters:    Size  Location     Type
+		None
+ Auto vars:     Size  Location     Type
+		None
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, fsr0l, fsr0h, status,2, status,0, pclath, cstack
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       0       0       0       0
+      Temps:          0       2       0       0       0
+      Totals:         0       2       0       0       0
+Total ram usage:        2 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    8
+ This function calls:
+		_BCD_C
+		_DISP_C
+		_DISP_MENU
+ This function is called by:
+		_main
+ This function uses a non-reentrant model
+
+
+ *************** function _BCD_C *****************
+ Defined at:
+		line 62 in file "MATH.c"
+ Parameters:    Size  Location     Type
+  R1              2    0[BANK0 ] unsigned int 
+ Auto vars:     Size  Location     Type
+		None
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, status,2, status,0
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       2       0       0       0
+      Locals:         0       0       0       0       0
+      Temps:          0       3       0       0       0
+      Totals:         0       5       0       0       0
+Total ram usage:        5 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    4
+ This function calls:
+		Nothing
+ This function is called by:
+		_DISP_PRESENTTIME
+ This function uses a non-reentrant model
+
+
+ *************** function _DISP_ENERGY *****************
+ Defined at:
+		line 130 in file "LCD.c"
+ Parameters:    Size  Location     Type
+  R1              1    wreg     unsigned char 
+ Auto vars:     Size  Location     Type
+  R1              1   16[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, fsr0l, fsr0h, status,2, status,0, pclath, cstack
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       1       0       0       0
+      Temps:          0       3       0       0       0
+      Totals:         0       4       0       0       0
+Total ram usage:        4 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    8
+ This function calls:
+		_BCD
+		_BCD_CC
+		_DISP_C
+		_DISP_MENU
+ This function is called by:
+		_main
+ This function uses a non-reentrant model
+
+
+ *************** function _DISP_MENU *****************
+ Defined at:
+		line 89 in file "LCD.c"
+ Parameters:    Size  Location     Type
+  A               1    wreg     PTR const unsigned char 
+		 -> MENU3(17), MENU5(17), MENU4(17), MENU1(17), 
+		 -> MENU0(17), MENU2(17), 
+ Auto vars:     Size  Location     Type
+  A               1    3[BANK0 ] PTR const unsigned char 
+		 -> MENU3(17), MENU5(17), MENU4(17), MENU1(17), 
+		 -> MENU0(17), MENU2(17), 
+  J               1    2[BANK0 ] unsigned char 
+  I               1    1[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, fsr0l, fsr0h, status,2, status,0, pclath
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       3       0       0       0
+      Temps:          0       1       0       0       0
+      Totals:         0       4       0       0       0
+Total ram usage:        4 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    4
+ This function calls:
+		Nothing
+ This function is called by:
+		_main
+		_DISP_PRESENTTIME
+		_DISP_ENERGY
+ This function uses a non-reentrant model
+
+
+ *************** function _DISP_C *****************
+ Defined at:
+		line 82 in file "LCD.c"
+ Parameters:    Size  Location     Type
+  line            1    wreg     unsigned char 
+ Auto vars:     Size  Location     Type
+  line            1   11[BANK0 ] unsigned char 
+  I               1   12[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, fsr0l, fsr0h, status,2, status,0, pclath, cstack
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       2       0       0       0
+      Temps:          0       1       0       0       0
+      Totals:         0       3       0       0       0
+Total ram usage:        3 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    7
+ This function calls:
+		_LCD_WRITE
+ This function is called by:
+		_main
+		_DISP_PRESENTTIME
+		_DISP_ENERGY
+ This function uses a non-reentrant model
+
+
+ *************** function _LCD_WRITE *****************
+ Defined at:
+		line 53 in file "LCD.c"
+ Parameters:    Size  Location     Type
+  R1              1    wreg     unsigned char 
+  FLAG            1    5[BANK0 ] unsigned char 
+ Auto vars:     Size  Location     Type
+  R1              1    8[BANK0 ] unsigned char 
+  R2              1    9[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, status,2, status,0, pclath, cstack
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       1       0       0       0
+      Locals:         0       2       0       0       0
+      Temps:          0       2       0       0       0
+      Totals:         0       5       0       0       0
+Total ram usage:        5 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    6
+ This function calls:
+		_Delay_21us
+		_LCD_BUSY
+		_LCD_WRITE_4
+ This function is called by:
+		_LCD_INITIAL
+		_DISP_C
+ This function uses a non-reentrant model
+
+
+ *************** function _LCD_WRITE_4 *****************
+ Defined at:
+		line 64 in file "LCD.c"
+ Parameters:    Size  Location     Type
+  R1              1    wreg     unsigned char 
+  FLAG            1    0[BANK0 ] unsigned char 
+ Auto vars:     Size  Location     Type
+  R1              1    1[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, status,2, status,0
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       1       0       0       0
+      Locals:         0       1       0       0       0
+      Temps:          0       0       0       0       0
+      Totals:         0       2       0       0       0
+Total ram usage:        2 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    4
+ This function calls:
+		Nothing
+ This function is called by:
+		_LCD_INITIAL
+		_LCD_WRITE
+ This function uses a non-reentrant model
+
+
+ *************** function _LCD_BUSY *****************
+ Defined at:
+		line 23 in file "LCD.c"
+ Parameters:    Size  Location     Type
+		None
+ Auto vars:     Size  Location     Type
+  R1              1    4[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, status,2, status,0, pclath, cstack
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       1       0       0       0
+      Temps:          0       1       0       0       0
+      Totals:         0       2       0       0       0
+Total ram usage:        2 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    5
+ This function calls:
+		_LCD_READ
+ This function is called by:
+		_LCD_INITIAL
+		_LCD_WRITE
+ This function uses a non-reentrant model
+
+
+ *************** function _LCD_READ *****************
+ Defined at:
+		line 33 in file "LCD.c"
+ Parameters:    Size  Location     Type
+		None
+ Auto vars:     Size  Location     Type
+  R1              1    2[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      unsigned char 
+ Registers used:
+		wreg, status,2, status,0
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       1       0       0       0
+      Temps:          0       2       0       0       0
+      Totals:         0       3       0       0       0
+Total ram usage:        3 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    4
+ This function calls:
+		Nothing
+ This function is called by:
+		_LCD_BUSY
+ This function uses a non-reentrant model
+
+
+ *************** function _Delay_21us *****************
+ Defined at:
+		line 14 in file "DELAY.c"
+ Parameters:    Size  Location     Type
+  n               1    wreg     unsigned char 
+ Auto vars:     Size  Location     Type
+  n               1    0[BANK0 ] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, status,2, status,0
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       1       0       0       0
+      Temps:          0       0       0       0       0
+      Totals:         0       1       0       0       0
+Total ram usage:        1 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    4
+ This function calls:
+		Nothing
+ This function is called by:
+		_LCD_INITIAL
+		_LCD_WRITE
+ This function uses a non-reentrant model
+
+
+ *************** function _BCD_CC *****************
+ Defined at:
+		line 37 in file "MATH.c"
+ Parameters:    Size  Location     Type
+  R1              4    0[BANK0 ] unsigned long 
+ Auto vars:     Size  Location     Type
+		None
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, status,2, status,0
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       4       0       0       0
+      Locals:         0       0       0       0       0
+      Temps:          0       4       0       0       0
+      Totals:         0       8       0       0       0
+Total ram usage:        8 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    4
+ This function calls:
+		Nothing
+ This function is called by:
+		_DISP_ENERGY
+ This function uses a non-reentrant model
+
+
+ *************** function _BCD *****************
+ Defined at:
+		line 16 in file "MATH.c"
+ Parameters:    Size  Location     Type
+  R1              2    0[BANK0 ] unsigned int 
+ Auto vars:     Size  Location     Type
+		None
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, status,2, status,0
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       2       0       0       0
+      Locals:         0       0       0       0       0
+      Temps:          0       1       0       0       0
+      Totals:         0       3       0       0       0
+Total ram usage:        3 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    4
+ This function calls:
+		Nothing
+ This function is called by:
+		_DISP_ENERGY
+ This function uses a non-reentrant model
+
+
+ *************** function _Charging_Consumption *****************
+ Defined at:
+		line 256 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+  vehicle_type    1    wreg     unsigned char 
+ Auto vars:     Size  Location     Type
+  vehicle_type    1   24[BANK0 ] unsigned char 
+  LI0             4   37[BANK0 ] unsigned long 
+  LI2             4   33[BANK0 ] unsigned long 
+  LI1             4   29[BANK0 ] unsigned long 
+  LI3             4   25[BANK0 ] unsigned long 
+  R2              4   20[BANK0 ] unsigned long 
+ Return value:  Size  Location     Type
+                  4    0[BANK0 ] unsigned long 
+ Registers used:
+		wreg, fsr0l, fsr0h, status,2, status,0
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       4       0       0       0
+      Locals:         0      21       0       0       0
+      Temps:          0      16       0       0       0
+      Totals:         0      41       0       0       0
+Total ram usage:       41 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    4
+ This function calls:
+		Nothing
+ This function is called by:
+		_main
+ This function uses a non-reentrant model
+
+
+ *************** function _isr *****************
+ Defined at:
+		line 130 in file "main.c"
+ Parameters:    Size  Location     Type
+		None
+ Auto vars:     Size  Location     Type
+		None
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, status,2, status,0, pclath, cstack
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       0       0       0       0
+      Temps:          3       0       0       0       0
+      Totals:         3       0       0       0       0
+Total ram usage:        3 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    3
+ This function calls:
+		i1_Delay
+		i1_GetPresentTime
+		i1_READ_TIME
+ This function is called by:
+		Interrupt level 1
+ This function uses a non-reentrant model
+
+
+ *************** function i1_READ_TIME *****************
+ Defined at:
+		line 85 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+		None
+ Auto vars:     Size  Location     Type
+		None
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, status,2, status,0, pclath, cstack
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       0       0       0       0
+      Temps:          1       0       0       0       0
+      Totals:         1       0       0       0       0
+Total ram usage:        1 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    2
+ This function calls:
+		i1_READ_DS1302
+ This function is called by:
+		_isr
+ This function uses a non-reentrant model
+
+
+ *************** function i1_READ_DS1302 *****************
+ Defined at:
+		line 73 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+  addr            1    wreg     unsigned char 
+ Auto vars:     Size  Location     Type
+  addr            1    4[COMMON] unsigned char 
+  READ_DS1302     1    5[COMMON] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      unsigned char 
+ Registers used:
+		wreg, status,2, status,0, pclath, cstack
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         2       0       0       0       0
+      Temps:          1       0       0       0       0
+      Totals:         3       0       0       0       0
+Total ram usage:        3 bytes
+ Hardware stack levels used:    1
+ Hardware stack levels required when called:    1
+ This function calls:
+		i1_Read_ds1302
+		i1_Write_ds1302
+ This function is called by:
+		i1_READ_TIME
+ This function uses a non-reentrant model
+
+
+ *************** function i1_Write_ds1302 *****************
+ Defined at:
+		line 29 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+  data            1    wreg     unsigned char 
+ Auto vars:     Size  Location     Type
+  data            1    1[COMMON] unsigned char 
+  Write_ds1302    1    2[COMMON] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, status,2, status,0
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         2       0       0       0       0
+      Temps:          1       0       0       0       0
+      Totals:         3       0       0       0       0
+Total ram usage:        3 bytes
+ Hardware stack levels used:    1
+ This function calls:
+		Nothing
+ This function is called by:
+		i1_READ_DS1302
+ This function uses a non-reentrant model
+
+
+ *************** function i1_Read_ds1302 *****************
+ Defined at:
+		line 56 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+		None
+ Auto vars:     Size  Location     Type
+  Read_ds1302     1    2[COMMON] unsigned char 
+  Read_ds1302     1    1[COMMON] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      unsigned char 
+ Registers used:
+		wreg, status,2, status,0
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         2       0       0       0       0
+      Temps:          1       0       0       0       0
+      Totals:         3       0       0       0       0
+Total ram usage:        3 bytes
+ Hardware stack levels used:    1
+ This function calls:
+		Nothing
+ This function is called by:
+		i1_READ_DS1302
+ This function uses a non-reentrant model
+
+
+ *************** function i1_GetPresentTime *****************
+ Defined at:
+		line 94 in file "DS1302.c"
+ Parameters:    Size  Location     Type
+		None
+ Auto vars:     Size  Location     Type
+		None
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, status,2, status,0
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         0       0       0       0       0
+      Locals:         0       0       0       0       0
+      Temps:          4       0       0       0       0
+      Totals:         4       0       0       0       0
+Total ram usage:        4 bytes
+ Hardware stack levels used:    1
+ This function calls:
+		Nothing
+ This function is called by:
+		_isr
+ This function uses a non-reentrant model
+
+
+ *************** function i1_Delay *****************
+ Defined at:
+		line 4 in file "DELAY.c"
+ Parameters:    Size  Location     Type
+  n               2    0[COMMON] unsigned int 
+ Auto vars:     Size  Location     Type
+  Delay           2    3[COMMON] unsigned int 
+  Delay           1    5[COMMON] unsigned char 
+ Return value:  Size  Location     Type
+                  1    wreg      void 
+ Registers used:
+		wreg, status,2, status,0
+ Tracked objects:
+		On entry : 
+		On exit  : 
+		Unchanged: 
+ Data sizes:     COMMON   BANK0   BANK1   BANK3   BANK2
+      Params:         2       0       0       0       0
+      Locals:         3       0       0       0       0
+      Temps:          1       0       0       0       0
+      Totals:         6       0       0       0       0
+Total ram usage:        6 bytes
+ Hardware stack levels used:    1
+ This function calls:
+		Nothing
+ This function is called by:
+		_isr
+ This function uses a non-reentrant model
+
+
+
+MODULE INFORMATION
+
+Module		Function		Class		Link	Load	Size
+DS1302.c
+		_TIME_DEVICE   		CODE           	04AF	0000	690
+		_Full_Check    		CODE           	1441	0000	53
+		_PICIO_INITIAL 		CODE           	11CE	0000	28
+		_SECOND_PLUS   		CODE           	171F	0000	112
+		_HOUR_PLUS     		CODE           	1245	0000	39
+		_Charging_Consumption		CODE           	0028	0000	1160
+		_WRITE_DS1302  		CODE           	1204	0000	30
+		_READ_TIME     		CODE           	167C	0000	80
+		_clear_count   		CODE           	16CB	0000	85
+		_TIME_COUNTER  		CODE           	13DA	0000	52
+		_GetPresentTime		CODE           	15E7	0000	71
+		_MINUTE_PLUS   		CODE           	1564	0000	65
+		_Read_ds1302   		CODE           	134B	0000	48
+		_Write_ds1302  		CODE           	1475	0000	57
+		_DS1302_CSH    		CODE           	162D	0000	80
+		_READ_DS1302   		CODE           	11E9	0000	28
+
+DS1302.c estimated size: 2678
+
+MATH.c
+		_BCD           		CODE           	08B8	0000	101
+		_Music_Play    		CODE           	178E	0000	115
+		_Play_Music    		CODE           	091C	0000	131
+		_BCD_CONVER    		CODE           	1221	0000	37
+		_BCD_C         		CODE           	12EE	0000	47
+		_BCD_CC        		CODE           	0C40	0000	278
+
+MATH.c estimated size: 709
+
+shared
+		i1_READ_TIME   		CODE           	15A4	0000	68
+		__stringtab    		STRING         	0800	0000	7
+		i1_READ_DS1302 		CODE           	11B3	0000	28
+		_MENU5         		STRING         	084F	0000	18
+		_OPEN_DY       		STRING         	081E	0000	14
+		_MENU0         		STRING         	08A4	0000	18
+		i1_Read_ds1302 		CODE           	1294	0000	46
+		i1_GetPresentTime		CODE           	14AD	0000	59
+		_MENU1         		STRING         	0893	0000	18
+		i1_Delay       		CODE           	126B	0000	42
+		__initialization		CODE           	000F	0000	22
+		_OPEN_PR2      		STRING         	082B	0000	13
+		_CEF_X         		STRING         	0837	0000	13
+		_MENU2         		STRING         	0882	0000	18
+		_MENU3         		STRING         	0871	0000	18
+		_CEF_PR2       		STRING         	0843	0000	13
+		i1_Write_ds1302		CODE           	140D	0000	53
+		_OPEN_X        		STRING         	0806	0000	25
+		_MENU4         		STRING         	0860	0000	18
+
+shared estimated size: 511
+
+DELAY.c
+		_Delay         		CODE           	12C1	0000	46
+		_Delay_21us    		CODE           	11A5	0000	15
+
+DELAY.c estimated size: 61
+
+main.c
+		_main          		CODE           	0D55	0000	684
+		_isr           		CODE           	099E	0000	169
+
+main.c estimated size: 853
+
+LCD.c
+		_LCD_INITIAL   		CODE           	0760	0000	136
+		_LCD_BUSY      		CODE           	07E7	0000	20
+		_DISP_MENU     		CODE           	1524	0000	65
+		_DISP_C        		CODE           	131C	0000	48
+		_DISP_ENERGY   		CODE           	0B32	0000	271
+		_LCD_WRITE     		CODE           	14E7	0000	62
+		_LCD_WRITE_4   		CODE           	13AA	0000	49
+		_DISP_PRESENTTIME		CODE           	0A46	0000	237
+		_LCD_READ      		CODE           	137A	0000	49
+
+LCD.c estimated size: 937
+
